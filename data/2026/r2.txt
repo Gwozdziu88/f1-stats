@@ -1,0 +1,168 @@
+INFO=Chinese Grand Prix|Shanghai International Circuit|Shanghai|China|2026-03-15|07:00:00Z
+RES
+1|ANT|antonelli|Andrea Kimi|Antonelli|Mercedes|1|56|Finished|25|1:33:15.607|1|52|1:35.275
+2|RUS|russell|George|Russell|Mercedes|2|56|Finished|18|+5.515|2|56|1:35.400
+3|HAM|hamilton|Lewis|Hamilton|Ferrari|3|56|Finished|15|+25.267|5|55|1:36.092
+4|LEC|leclerc|Charles|Leclerc|Ferrari|4|56|Finished|12|+28.894|4|56|1:36.011
+5|BEA|bearman|Oliver|Bearman|Haas F1 Team|10|56|Finished|10|+57.268|8|56|1:36.429
+6|GAS|gasly|Pierre|Gasly|Alpine F1 Team|7|56|Finished|8|+59.647|9|53|1:36.505
+7|LAW|lawson|Liam|Lawson|RB F1 Team|14|56|Finished|6|+1:20.588|12|56|1:37.096
+8|HAD|hadjar|Isack|Hadjar|Red Bull|9|56|Finished|4|+1:27.247|13|46|1:37.311
+9|SAI|sainz|Carlos|Sainz|Williams|17|55|Lapped|2|+11.673|14|51|1:37.981
+10|COL|colapinto|Franco|Colapinto|Alpine F1 Team|12|55|Lapped|1|+12.403|10|35|1:36.783
+11|HUL|hulkenberg|Nico|Hülkenberg|Audi|11|55|Lapped|0|+21.109|7|38|1:36.180
+12|LIN|arvid_lindblad|Arvid|Lindblad|RB F1 Team|15|55|Lapped|0|+22.828|6|46|1:36.099
+13|BOT|bottas|Valtteri|Bottas|Cadillac F1 Team|19|55|Lapped|0|+56.158|15|55|1:38.393
+14|OCO|ocon|Esteban|Ocon|Haas F1 Team|13|55|Lapped|0|+1:06.256|3|54|1:35.964
+15|PER|perez|Sergio|Pérez|Cadillac F1 Team|21|55|Lapped|0|+1:14.641|16|50|1:38.523
+16|VER|max_verstappen|Max|Verstappen|Red Bull|8|45|Retired|0||11|39|1:37.046
+17|ALO|alonso|Fernando|Alonso|Aston Martin|18|32|Retired|0||17|25|1:39.721
+18|STR|stroll|Lance|Stroll|Aston Martin|20|9|Retired|0||18|9|1:40.883
+19|PIA|piastri|Oscar|Piastri|McLaren|5|0|Did not start|0||||
+20|NOR|norris|Lando|Norris|McLaren|6|0|Did not start|0||||
+21|BOR|bortoleto|Gabriel|Bortoleto|Audi|16|0|Did not start|0||||
+22|ALB|albon|Alexander|Albon|Williams|22|0|Did not start|0||||
+Q
+1|ANT|1:33.305|1:32.443|1:32.064
+2|RUS|1:33.262|1:32.523|1:32.286
+3|HAM|1:33.522|1:32.567|1:32.415
+4|LEC|1:33.175|1:32.486|1:32.428
+5|PIA|1:33.590|1:33.130|1:32.550
+6|NOR|1:33.535|1:32.910|1:32.608
+7|GAS|1:33.788|1:33.003|1:32.873
+8|VER|1:33.417|1:33.098|1:33.002
+9|HAD|1:33.632|1:33.352|1:33.121
+10|BEA|1:33.687|1:33.197|1:33.292
+11|HUL|1:34.116|1:33.354|
+12|COL|1:33.634|1:33.357|
+13|OCO|1:33.974|1:33.538|
+14|LAW|1:34.139|1:33.765|
+15|LIN|1:33.906|1:33.784|
+16|BOR|1:33.549|1:33.965|
+17|SAI|1:34.317||
+18|ALB|1:34.772||
+19|ALO|1:35.203||
+20|BOT|1:35.436||
+21|STR|1:35.995||
+22|PER|1:36.906||
+P
+HAD|1|1|15:06:01|23.062
+LAW|1|9|15:19:07|22.721
+VER|1|9|15:19:07|23.678
+SAI|1|9|15:19:10|23.106
+ANT|1|10|15:20:25|23.005
+RUS|1|10|15:20:32|23.390
+HAM|1|10|15:20:33|22.433
+LEC|1|10|15:20:36|25.633
+GAS|1|10|15:20:42|23.539
+BEA|1|10|15:20:59|22.967
+BOT|1|10|15:21:20|27.795
+HAD|2|10|15:21:40|25.748
+PER|1|11|15:23:41|26.213
+OCO|1|29|15:54:41|25.997
+ALO|1|31|15:58:29|23.291
+COL|1|32|15:59:34|23.195
+HUL|1|35|16:04:32|37.358
+LIN|1|42|16:16:19|23.290
+OCO|2|46|16:23:06|47.067
+S
+VER|1|SOFT|1|9
+PER|1|MEDIUM|1|11
+SAI|1|MEDIUM|1|9
+HAD|1|SOFT|1|1
+BOT|1|MEDIUM|1|10
+ANT|1|MEDIUM|1|10
+PIA|1|MEDIUM|1|1
+RUS|1|MEDIUM|1|10
+ALO|1|HARD|1|31
+BEA|1|MEDIUM|1|10
+STR|1|HARD|1|9
+OCO|1|HARD|1|29
+ALB|1|HARD|1|1
+LIN|1|HARD|1|42
+COL|1|HARD|1|32
+BOR|1|HARD|1|1
+LEC|1|MEDIUM|1|10
+HUL|1|HARD|1|35
+HAM|1|MEDIUM|1|10
+GAS|1|MEDIUM|1|10
+LAW|1|MEDIUM|1|9
+NOR|1|HARD|1|1
+HAD|2|HARD|2|10
+LAW|2|HARD|10|56
+SAI|2|HARD|10|55
+VER|2|HARD|10|45
+ANT|2|HARD|11|56
+HAM|2|HARD|11|56
+RUS|2|HARD|11|56
+LEC|2|HARD|11|56
+GAS|2|HARD|11|56
+BEA|2|HARD|11|56
+BOT|2|HARD|11|55
+HAD|3|HARD|11|56
+PER|2|HARD|12|55
+OCO|2|MEDIUM|30|46
+ALO|2|MEDIUM|32|32
+COL|2|MEDIUM|33|55
+HUL|2|MEDIUM|36|55
+LIN|2|MEDIUM|43|55
+OCO|3|SOFT|47|55
+DS
+1|RUS|George Russell|51|1|Mercedes
+2|ANT|Andrea Kimi Antonelli|47|1|Mercedes
+3|LEC|Charles Leclerc|34|0|Ferrari
+4|HAM|Lewis Hamilton|33|0|Ferrari
+5|BEA|Oliver Bearman|17|0|Haas F1 Team
+6|NOR|Lando Norris|15|0|McLaren
+7|GAS|Pierre Gasly|9|0|Alpine F1 Team
+8|VER|Max Verstappen|8|0|Red Bull
+9|LAW|Liam Lawson|8|0|RB F1 Team
+10|LIN|Arvid Lindblad|4|0|RB F1 Team
+11|HAD|Isack Hadjar|4|0|Red Bull
+12|PIA|Oscar Piastri|3|0|McLaren
+13|SAI|Carlos Sainz|2|0|Williams
+14|BOR|Gabriel Bortoleto|2|0|Audi
+15|COL|Franco Colapinto|1|0|Alpine F1 Team
+16|OCO|Esteban Ocon|0|0|Haas F1 Team
+17|HUL|Nico Hülkenberg|0|0|Audi
+18|ALB|Alexander Albon|0|0|Williams
+19|BOT|Valtteri Bottas|0|0|Cadillac F1 Team
+20|PER|Sergio Pérez|0|0|Cadillac F1 Team
+21|ALO|Fernando Alonso|0|0|Aston Martin
+22|STR|Lance Stroll|0|0|Aston Martin
+CS
+1|Mercedes|98|2
+2|Ferrari|67|0
+3|McLaren|18|0
+4|Haas F1 Team|17|0
+5|Red Bull|12|0
+6|RB F1 Team|12|0
+7|Alpine F1 Team|10|0
+8|Audi|2|0
+9|Williams|2|0
+10|Cadillac F1 Team|0|0
+11|Aston Martin|0|0
+SPR
+1|RUS|Mercedes|8|33:38.998|Finished|1
+2|LEC|Ferrari|7|+0.674|Finished|6
+3|HAM|Ferrari|6|+2.554|Finished|4
+4|NOR|McLaren|5|+4.433|Finished|3
+5|ANT|Mercedes|4|+5.688|Finished|2
+6|PIA|McLaren|3|+6.809|Finished|5
+7|LAW|RB F1 Team|2|+10.900|Finished|13
+8|BEA|Haas F1 Team|1|+11.271|Finished|9
+9|VER|Red Bull|0|+11.619|Finished|8
+10|OCO|Haas F1 Team|0|+13.887|Finished|12
+11|GAS|Alpine F1 Team|0|+14.780|Finished|7
+12|SAI|Williams|0|+15.753|Finished|17
+13|BOR|Audi|0|+15.858|Finished|14
+14|COL|Alpine F1 Team|0|+16.393|Finished|16
+15|HAD|Red Bull|0|+16.430|Finished|10
+16|ALB|Williams|0|+20.014|Finished|22
+17|ALO|Aston Martin|0|+21.599|Finished|18
+18|STR|Aston Martin|0|+21.971|Finished|19
+19|PER|Cadillac F1 Team|0|+28.241|Finished|21
+20|HUL|Audi|0||Retired|11
+21|BOT|Cadillac F1 Team|0||Retired|20
+22|LIN|RB F1 Team|0||Retired|15
+L cadbfjglnqiepmkroh acdbfjgnlpieqmkroh acbdfjgnlpiekqmroh abcdfjgnlpiekqmroh abcdfjnglpiekqmroh abcdfjnglpeikmqroh abcdfjnglpekimqroh abcdfjnglpekimqroh abcdfjnlekgpimqroh abcdfjnlkeqmogpih ajnbcldkfeqogpimh ajnbcldkfeqgpimoh ajnbcldkfeqgpimoh ajcnbdlekfpgihmqo acjdnblekfpgihmoq acdbjnelfkpgihmoq acdbjneflpkgihmqo acdbjnefplkgihmoq acdbjenfpklgihmoq acdbjenpfklgihmoq acdbejpnfkglihmoq acdbepjnkfglhimoq acdbepjnfkglhimoq adcbepjnfkglhimoq adcbepjnfkghlimoq acdbepjnfkghlimoq adbcepjnfkghilmoq adbcepnfjkghilmoq abdcepfjkghnilmoq abdcepfjkghilmnoq abdcepfjkghilnmoq abdcepfkghjilnmoq abdcepfkghiljmon abdcepfkghiljmno abcdepfghkiljmno abcdepfghiljnmok abcdepfghiljnmok abcdepfghiljnkmo abdcepfghiljnkmo abcdepfghiljnkmo abcdepfghijlnkmo abcdepfghijlnkmo abcdepfghijknlmo abcdepfghijknlmo abcdefghijknplmo abcdefghijklnmo abcdefghijklmon abcdefghijklmon abcdefghijklmon abcdefghijklmon abcdefghijklmon abcdefghijklmno abcdefghijklmno abcdefghijklmno abcdefghijklmno abcdefgh

@@ -1,0 +1,248 @@
+"""Turn the design-canvas pages (*.dc.html) into plain web pages in public/.
+
+The canvas pages use the canvas's own runtime ({{holes}}, <sc-if>, <sc-for>, a DCLogic class).
+A normal browser has none of that, so this script rewrites the few patterns our generators
+produce into ordinary HTML plus a small script, and fails loudly if anything is left over.
+
+Usage: python3 tools/build_site.py design/ public/
+"""
+import html, json, os, re, shutil, sys
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# canvas file -> address on the site
+RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'china'), 3: ('Race2026_03_Japan', 'japan'),
+         4: ('Race2026_04_Miami', 'miami'), 5: ('Race2026_05_Canada', 'canada'), 6: ('Race2026_06_Monaco', 'monaco'),
+         9: ('Race2026_09_Britain', 'great-britain')}
+URL = {'Main': '/', 'Season2026': '/2026'}
+URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
+
+FONTS = """<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">"""
+META = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+
+
+def fix_links(s):
+    def rep(m):
+        name = m.group(1)
+        return f'href="{URL.get(name, "/soon")}"'
+    return re.sub(r'href="([A-Za-z0-9_]+)\.dc\.html"', rep, s)
+
+
+def split_page(s):
+    title = re.search(r'<title>(.*?)</title>', s).group(1)
+    helmet = s[s.index('<helmet>') + 8:s.index('</helmet>')]
+    helmet = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\n?', '', helmet)
+    helmet = re.sub(r'<link href="https://fonts.googleapis.com/[^"]*" rel="stylesheet">\n?', '', helmet)
+    body = s[s.index('</helmet>') + 9:s.index('</x-dc>')]
+    script = s[s.index('<script type="text/x-dc"'):]
+    return title, helmet.strip(), body, script
+
+
+def page(title, helmet, body, js, desc=''):
+    d = f'<meta name="description" content="{html.escape(desc)}">\n' if desc else ''
+    return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n{META}\n<title>{title}</title>\n{d}{FONTS}\n'
+            f'{helmet}\n</head>\n<body>\n{body}\n<script>\n{js}\n</script>\n</body>\n</html>\n')
+
+
+def check(name, body):
+    left = re.findall(r'\{\{[^}]*\}\}|<sc-[a-z]+|</sc-[a-z]+|\son[A-Z][a-zA-Z]*=', body)
+    if left:
+        raise SystemExit(f'{name}: canvas-only code left over: {sorted(set(left))[:10]}')
+
+
+def sc_if(body):
+    """<sc-if value="{{x}}"> ... </sc-if>  ->  a layout-neutral wrapper that the script shows or hides."""
+    body = re.sub(r'<sc-if value="\{\{\s*([A-Za-z0-9_]+)\s*\}\}" hint-placeholder-val="\{\{ (?:true|false) \}\}">',
+                  r'<div data-if="\1" style="display:none">', body)
+    return body.replace('</sc-if>', '</div>')
+
+
+# ---------------------------------------------------------------- race pages
+CHEV0 = ('display:flex;width:44px;height:44px;border-radius:22px;background:#f5f5f7;align-items:center;'
+         'justify-content:center;flex:none;transition:transform 0.2s;transform:rotate(0deg)')
+
+RACE_JS = r"""(function () {
+  var KEYS = __KEYS__, PITS = __PITS__, LINES = __LINES__;
+  var open = {};
+  function q(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function setOpen(k, on) {
+    open[k] = on;
+    q('[data-acc="' + k + '"]').forEach(function (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    q('[data-chev="' + k + '"]').forEach(function (c) { c.style.transform = 'rotate(' + (on ? '180deg' : '0deg') + ')'; });
+    q('[data-if="open_' + k + '"]').forEach(function (p) { p.style.display = on ? 'contents' : 'none'; });
+    var all = KEYS.every(function (x) { return open[x]; });
+    var t = document.getElementById('toggle-all'); if (t) t.textContent = all ? 'Collapse all' : 'Expand all';
+  }
+  q('[data-acc]').forEach(function (b) { b.addEventListener('click', function () { setOpen(b.dataset.acc, !open[b.dataset.acc]); }); });
+  var ta = document.getElementById('toggle-all');
+  if (ta) ta.addEventListener('click', function () {
+    var all = KEYS.every(function (x) { return open[x]; });
+    KEYS.forEach(function (k) { setOpen(k, !all); });
+  });
+
+  // position chart: highlight one driver
+  var hlLine = document.getElementById('hl-line'), hlRect = document.getElementById('hl-rect');
+  function highlight(c) {
+    var L = c ? LINES[c] : null;
+    q('.ln-top').forEach(function (e) { e.style.opacity = L ? '0.15' : '1'; });
+    q('.ln-rest').forEach(function (e) { e.style.opacity = L ? '0.12' : '0.45'; });
+    q('[data-lab]').forEach(function (e) {
+      var me = e.getAttribute('data-lab') === c;
+      e.style.opacity = !L || me ? '1' : '0.25';
+      e.style.fill = L && me ? L.ink : '';
+      e.style.fontWeight = L && me ? '800' : '';
+    });
+    if (!hlLine) return;
+    if (L) {
+      hlLine.setAttribute('points', L.p); hlLine.setAttribute('style', 'stroke:' + L.c + ';stroke-width:4.5;pointer-events:none');
+      hlRect.setAttribute('x', L.lx - 7); hlRect.setAttribute('y', L.ly - 14); hlRect.setAttribute('width', L.t.length > 3 ? 50 : 38);
+      hlRect.setAttribute('style', 'fill:' + L.c + ';pointer-events:none');
+    } else {
+      hlLine.setAttribute('style', 'display:none'); hlRect.setAttribute('style', 'display:none');
+    }
+  }
+  q('[data-hv]').forEach(function (e) {
+    e.addEventListener('mouseenter', function () { highlight(e.getAttribute('data-hv')); });
+    e.addEventListener('mouseleave', function () { highlight(null); });
+  });
+
+  // pit stop markers
+  var tip = document.getElementById('tip');
+  var marks = q('[data-pit]');
+  function showTip(i) {
+    var p = PITS[i];
+    marks.forEach(function (m, j) {
+      m.firstChild.style.boxShadow = '0 0 0 1.2px #1d1d1f' + (j === i ? ',0 0 0 4px rgba(0,102,204,0.35)' : '');
+    });
+    tip.textContent = p.t;
+    tip.setAttribute('style', 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;transform:translate(' + (p.x > 70 ? '-100%' : '0') + ',-130%);margin-left:' + (p.x > 70 ? '-10px' : '10px') + ';background:#1d1d1f;color:#ffffff;font-size:13px;font-weight:500;padding:8px 12px;border-radius:10px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,0.18);z-index:3');
+    highlight(p.d);
+  }
+  function hideTip() {
+    marks.forEach(function (m) { m.firstChild.style.boxShadow = '0 0 0 1.2px #1d1d1f'; });
+    tip.setAttribute('style', 'display:none'); highlight(null);
+  }
+  marks.forEach(function (m) {
+    var i = +m.getAttribute('data-pit');
+    ['mouseenter', 'focus', 'click'].forEach(function (ev) { m.addEventListener(ev, function () { showTip(i); }); });
+    ['mouseleave', 'blur'].forEach(function (ev) { m.addEventListener(ev, hideTip); });
+  });
+})();"""
+
+
+def race(name):
+    s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    title, helmet, body, script = split_page(s)
+    get = lambda n: json.loads(re.search(r'const ' + n + r' = (.*);\n', script).group(1))
+    keys, pits, lines = get('keys'), get('PITS'), get('LINES')
+    b = body
+    b = re.sub(r'onClick="\{\{tog_(\w+)\}\}" aria-expanded="\{\{exp_\1\}\}"', r'data-acc="\1" aria-expanded="false" aria-controls="sec-\1"', b)
+    b = re.sub(r'style="\{\{chev_(\w+)\}\}"', lambda m: f'data-chev="{m.group(1)}" style="{CHEV0}"', b)
+    b = sc_if(b)
+    b = re.sub(r'<div data-if="open_(\w+)"', r'<div id="sec-\1" data-if="open_\1"', b)
+    b = b.replace('onClick="{{toggleAll}}"', 'id="toggle-all"').replace('{{allLabel}}', 'Expand all')
+    b = b.replace('style="{{opTop}}"', 'class="ln-top" style="opacity:1"').replace('style="{{opRest}}"', 'class="ln-rest" style="opacity:0.45"')
+    b = re.sub(r'style="\{\{lab_(\w+)\}\}"', r'data-lab="\1" style="opacity:1"', b)
+    b = re.sub(r'onMouseEnter="\{\{hv_(\w+)\}\}" onMouseLeave="\{\{hvOff\}\}"', r'data-hv="\1"', b)
+    b = b.replace('<rect x="{{hlRX}}" y="{{hlRY}}" width="{{hlRW}}" height="20" rx="10" style="{{hlRectStyle}}"></rect>',
+                  '<rect id="hl-rect" x="0" y="0" width="0" height="20" rx="10" style="display:none"></rect>')
+    b = b.replace('<polyline points="{{hlPoints}}" fill="none" stroke-linejoin="round" style="{{hlStyle}}"></polyline>',
+                  '<polyline id="hl-line" points="0,0" fill="none" stroke-linejoin="round" style="display:none"></polyline>')
+    # pit markers: the canvas built them from a list at run time; here they are written out once
+    btns = ''.join(
+        f'<button type="button" data-pit="{i}" aria-label="{html.escape(p["t"])}" style="position:absolute;left:{p["x"]}%;top:{p["y"]}%;width:{p["s"]+10}px;height:{p["s"]+10}px;transform:translate(-50%,-50%);border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">'
+        f'<span style="display:block;width:{p["s"]}px;height:{p["s"]}px;border-radius:50%;background:linear-gradient(90deg,{p["l"]} 50%,{p["r"]} 50%);box-shadow:0 0 0 1.2px #1d1d1f"></span></button>'
+        for i, p in enumerate(pits))
+    b, n = re.subn(r'<sc-for list="\{\{pitMarks\}\}".*?</sc-for>', lambda m: btns, b, flags=re.S)
+    assert n == 1, name
+    tipblk = '<div data-if="tipOn" style="display:none"><div role="status" style="{{tipStyle}}">{{tipText}}</div></div>'
+    assert b.count(tipblk) == 1, name
+    b = b.replace(tipblk, '<div id="tip" role="status" aria-live="polite" style="display:none"></div>')
+    b = fix_links(b)
+    check(name, b)
+    js = (RACE_JS.replace('__KEYS__', json.dumps(keys)).replace('__PITS__', json.dumps(pits, ensure_ascii=False))
+          .replace('__LINES__', json.dumps(lines, ensure_ascii=False)))
+    gp = re.sub(r'\s+—.*', '', title)
+    return page(html.escape(gp) + ' — race result, story and stats · Pit Lane Archive', helmet, b, js,
+                f'{gp}: podium, full result, position chart, qualifying, championship and pit stops.')
+
+
+# ---------------------------------------------------------------- season page
+SEASON_JS = r"""(function () {
+  var sel = null, N = __N__, LIVE = __LIVE__;
+  function tileStyle(i, on) {
+    var live = i === LIVE;
+    return 'display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px 22px;border-radius:20px;font-family:inherit;cursor:pointer;position:relative;overflow:hidden;background:' + (live ? '#F5F9FF' : '#ffffff') + ';box-shadow:0 2px 12px rgba(0,0,0,0.05);border:2px ' + (live && !on ? 'dashed #7FB2F0' : 'solid ' + (on ? '#1d1d1f' : 'transparent'));
+  }
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-sel]'));
+  function render() {
+    tiles.forEach(function (t) {
+      var i = +t.getAttribute('data-sel'), on = sel === i;
+      t.setAttribute('style', tileStyle(i, on));
+      t.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var d = document.querySelector('[data-if="open_' + i + '"]');
+      if (d) d.style.display = on ? 'contents' : 'none';
+    });
+  }
+  tiles.forEach(function (t) {
+    t.addEventListener('click', function () { var i = +t.getAttribute('data-sel'); sel = sel === i ? null : i; render(); });
+  });
+  render();
+})();"""
+
+
+def season(name):
+    s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    title, helmet, body, script = split_page(s)
+    n = int(re.search(r'for \(let i = 0; i < (\d+); i\+\+\)', script).group(1))
+    live = int(re.search(r'live = i === (\d+)', script).group(1))
+    def tile(m):
+        i = int(m.group(1))
+        st = ('display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px 22px;border-radius:20px;font-family:inherit;cursor:pointer;position:relative;overflow:hidden;background:'
+              + ('#F5F9FF' if i == live else '#ffffff') + ';box-shadow:0 2px 12px rgba(0,0,0,0.05);border:2px ' + ('dashed #7FB2F0' if i == live else 'solid transparent'))
+        return f'data-sel="{i}" aria-expanded="false" aria-controls="round-{i}" style="{st}"'
+    b = re.sub(r'onClick="\{\{sel_(\d+)\}\}" aria-expanded="\{\{exp_\1\}\}" style="\{\{tile_\1\}\}"', tile, body)
+    b = sc_if(b)
+    b = re.sub(r'<div data-if="open_(\d+)"', r'<div id="round-\1" data-if="open_\1"', b)
+    b = fix_links(b)
+    check(name, b)
+    return page('2026 Formula 1 season — every round · Pit Lane Archive', helmet, b,
+                SEASON_JS.replace('__N__', str(n)).replace('__LIVE__', str(live)),
+                'All 23 rounds of the 2026 season with podiums, winners and race pages.')
+
+
+def home():
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    from season2026_data import RACES as R
+    import datetime
+    pages = {r: f'/2026/{slug}' for r, (_, slug) in RACES.items()}
+    alias = {'UK': 'united kingdom great britain england', 'USA': 'united states america', 'UAE': 'united arab emirates', 'Monaco': 'monte carlo'}
+    out = []
+    for l in R.splitlines():
+        f = l.split('|')
+        r = int(f[0])
+        d = datetime.date.fromisoformat(f[6])
+        out.append(dict(round=r, name=f[1], circuit=f[2], place=f[3], country=f[4], alias=alias.get(f[4], ''),
+                        date=f'{d.day} {d.strftime("%b")}', url=pages.get(r)))
+    t = open(os.path.join(ROOT, 'templates', 'home.html'), encoding='utf-8').read()
+    return t.replace('__RACES__', json.dumps(out, ensure_ascii=False))
+
+
+def build():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    shutil.copytree(os.path.join(ROOT, 'static'), OUT)  # hand-written pages, fonts, favicon
+    os.makedirs(os.path.join(OUT, '2026'), exist_ok=True)
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home())
+    open(os.path.join(OUT, '2026.html'), 'w', encoding='utf-8').write(season('Season2026'))
+    for f, slug in RACES.values():
+        open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(race(f))
+    n = sum(len(fs) for _, _, fs in os.walk(OUT))
+    print(f'built {n} files into {OUT}')
+
+
+if __name__ == '__main__':
+    build()
