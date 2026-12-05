@@ -53,3 +53,36 @@ VIDEOS.update({
     ('Poland', 'MS', MS, 'Sokolim Okiem #148: Sezon nabiera rumieńców', '26 May · 32:07 · in Polish', YT + 'nQh4bEX8Hu8'),
     LC('Silver Wars | Canadian GP 2026', '9:19 · animated, no language needed', 'Damx5skEqJg')]},
 })
+
+# Rounds 7, 8, 10, 11, 12 (found 5 Dec 2026). Lollipopman made no Belgian GP 2026 episode.
+VIDEOS.update({
+7: {'highlights': (YT + 'Ey8j_BlLvFM', '8:02 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1 GRANDE HAMILTON. Polacy wygrywają w Le Mans. Russell znów pokonany!', 'Live after the race, 14 Jun · 52:58 · in Polish', YT + 'LBqLzHbAWN4'),
+    ('Poland', 'MJ', MJ, 'Hamilton powalczy o tytuł? | Wstyd dla F1 | Mercedes musi zareagować', '15 Jun · 23:00 · in Polish', YT + '46uJHThP6H8'),
+    ('Poland', 'MG', MG, 'Hamilton wygrywa w wielkim stylu / Pech Antonellego / Alonso odejdzie z Astona?', '15 Jun · 26:20 · in Polish', YT + 'sE1RhUwjwvM'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #151: Kulisy triumfu Hamiltona, sagi wokół GP Monako i ADUO', '18 Jun · 34:55 · in Polish', YT + 'pvI4aX7bEO0'),
+    LC('Hammertime | Barcelona GP 2026', '9:09 · animated, no language needed', '3hYbOhE8fhA')]},
+8: {'highlights': (YT + 'usP9O0zFVaA', '8:08 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1 – GP Austrii! Stracone zwycięstwo Verstappena! Czy odejdzie z Red Bulla? Comeback Russella', 'Live after the race, 28 Jun · 52:12 · in Polish', YT + 'AOrE61B1pVk'),
+    ('Poland', 'MJ', MJ, 'Spryt czy pomoc od sędziów? | Gdzie tempo Ferrari!? | Błędy Antonellego', '28 Jun · 24:23 · in Polish', YT + 'zL9x30c4w-0'),
+    ('Poland', 'MG', MG, 'Verstappen znów w grze / Kontrowersje wokół Russella / Co zawiodło w Ferrari?', '29 Jun · 25:36 · in Polish', YT + '6hrRr7B1RjU'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #152: Cwany George i szybki Kimi', '1 Jul · 33:11 · in Polish', YT + 'rB22rFDwOLg'),
+    LC('Peak Pace | Austrian GP 2026', '7:37 · animated, no language needed', 'QA6Lb566wAk')]},
+10: {'highlights': (YT + 'I6RfOY_7leA', '8:07 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1 – GP Belgii krok od sensacji… ale wygrał faworyt. Patologia F1 obnażona na Spa', 'Live after the race, 19 Jul · 44:36 · in Polish', YT + 'nEGYuH_Dqd0'),
+    ('Poland', 'MJ', MJ, 'Ile winy Russella? | Hamilton sam sobie winny | Czym zaimponował Antonelli w GP Belgii?', '19 Jul · 21:24 · in Polish', YT + 'H5WZVWQQ39Q'),
+    ('Poland', 'MG', MG, 'Antonelli wytrzyma presję? / Russell nie wie co się dzieje / F1 walczy z algorytmami', '20 Jul · 27:08 · in Polish', YT + '4xRg5fR4-CU'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #155: Kłopoty, kłopoty George’a Russella', '20 Jul · 35:18 · in Polish', YT + 'zDVi-66g3ZY')]},
+11: {'highlights': (YT + '_JeaXt_3Mhc', '8:15 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1 – GP Węgier: Ferrari zmarnowało zwycięstwo? McLaren wykiwał Piastriego? Bahrajn w Malezji', 'Live after the race, 26 Jul · 47:32 · in Polish', YT + 'QMlDWnQQj9g'),
+    ('Poland', 'MJ', MJ, 'Dlaczego Hamilton zjechał? | Jak odżył Norris? | Wraca Malezja…ale nie tylko?', '26 Jul · 28:57 · in Polish', YT + 'VGZ0YS7lFOw'),
+    ('Poland', 'MG', MG, 'Genialne tempo Norrisa / Ferrari zawaliło wyścig / Russell wciąż pechowy', '26 Jul · 28:37 · in Polish', YT + 'CwsLnUd6EyY'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #156: Emocje przed letnią przerwą', '27 Jul · 30:21 · in Polish', YT + 'l6okemNai1I'),
+    LC('Revolution | Hungarian GP 2026', '9:09 · animated, no language needed', 'lp6LWqq-Bko')]},
+12: {'highlights': (YT + '3OMLs3yI-KE', '8:09 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formuła 1 - Leclerc wykiwany przez Ferrari? Wielki dzwon Verstappena! Antonelli liderem Mercedesa', 'Live after the race, 23 Aug · 1:15:57 · in Polish', YT + 'jxla423nmR4'),
+    ('Poland', 'MJ', MJ, 'Dlaczego Russell to akceptuje? | Wściekły Hamilton | Norris włączy się do walki o tytuł?', '23 Aug · 24:04 · in Polish', YT + '4rdpEJrjS1o'),
+    ('Poland', 'MG', MG, 'Russell ma żal za polecenia zespołowe? / Hamilton wściekły na Ferrari / Kosztowny błąd Maxa', '24 Aug · 27:45 · in Polish', YT + 'hf-ar7KrRW4'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #161: Rozpędzony McLaren, polecenia zespołowe w Mercedesie i Ferrari', '25 Aug · 29:20 · in Polish', YT + 'SJ-P_Qao6g4'),
+    LC('The Last Race Review | Dutch GP 2026', '8:24 · animated, no language needed', 'u5v6bzeboFw')]},
+})

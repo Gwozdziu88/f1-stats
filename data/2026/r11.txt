@@ -1,0 +1,197 @@
+INFO=Hungarian Grand Prix|Hungaroring|Budapest|Hungary|2026-07-26|13:00:00Z
+RES
+1|NOR|norris|Lando|Norris|McLaren|1|70|Finished|25|1:39:56.180|4|64|1:22.491
+2|VER|max_verstappen|Max|Verstappen|Red Bull|4|70|Finished|18|+15.080|8|66|1:23.433
+3|ANT|antonelli|Andrea Kimi|Antonelli|Mercedes|7|70|Finished|15|+18.728|3|58|1:22.415
+4|LEC|leclerc|Charles|Leclerc|Ferrari|2|70|Finished|12|+23.840|1|58|1:22.000
+5|HAM|hamilton|Lewis|Hamilton|Ferrari|5|70|Finished|10|+24.540|2|59|1:22.300
+6|HAD|hadjar|Isack|Hadjar|Red Bull|8|70|Finished|8|+55.488|7|45|1:23.218
+7|RUS|russell|George|Russell|Mercedes|6|70|Finished|6|+57.503|5|58|1:22.589
+8|LAW|lawson|Liam|Lawson|RB F1 Team|11|69|Lapped|4|+28.033|11|64|1:23.900
+9|HUL|hulkenberg|Nico|Hülkenberg|Audi|10|69|Lapped|2|+30.382|12|67|1:23.964
+10|LIN|arvid_lindblad|Arvid|Lindblad|RB F1 Team|9|69|Lapped|1|+51.050|20|47|1:25.931
+11|BOR|bortoleto|Gabriel|Bortoleto|Audi|14|69|Lapped|0|+52.028|15|33|1:24.783
+12|GAS|gasly|Pierre|Gasly|Alpine F1 Team|12|69|Lapped|0|+53.429|6|57|1:22.871
+13|STR|stroll|Lance|Stroll|Aston Martin|20|69|Lapped|0|+1:03.828|14|57|1:24.718
+14|ALO|alonso|Fernando|Alonso|Aston Martin|16|69|Lapped|0|+1:06.052|9|57|1:23.679
+15|COL|colapinto|Franco|Colapinto|Alpine F1 Team|13|68|Lapped|0|+3.876|13|40|1:24.624
+16|OCO|ocon|Esteban|Ocon|Haas F1 Team|15|68|Lapped|0|+12.859|19|62|1:25.889
+17|ALB|albon|Alexander|Albon|Williams|19|68|Lapped|0|+52.729|17|57|1:25.403
+18|SAI|sainz|Carlos|Sainz|Williams|18|68|Lapped|0|+52.973|16|56|1:24.864
+19|BEA|bearman|Oliver|Bearman|Haas F1 Team|17|68|Lapped|0|+57.198|18|24|1:25.884
+20|PIA|piastri|Oscar|Piastri|McLaren|3|55|Retired|0||10|35|1:23.896
+21|PER|perez|Sergio|Pérez|Cadillac F1 Team|22|48|Retired|0||21|23|1:26.342
+22|BOT|bottas|Valtteri|Bottas|Cadillac F1 Team|21|13|Retired|0||22|4|1:27.959
+Q
+1|NOR|1:18.277|1:17.456|1:17.207
+2|HAM|1:18.730|1:17.803|1:17.219
+3|LEC|1:18.984|1:17.626|1:17.445
+4|ANT|1:18.726|1:18.393|1:17.479
+5|PIA|1:18.891|1:17.928|1:17.684
+6|VER|1:18.656|1:18.249|1:17.725
+7|RUS|1:18.856|1:18.445|1:17.760
+8|HAD|1:18.754|1:17.872|1:17.856
+9|LIN|1:19.233|1:18.360|1:18.281
+10|HUL|1:18.796|1:18.639|1:18.686
+11|LAW|1:19.161|1:18.765|
+12|GAS|1:19.741|1:18.844|
+13|COL|1:19.771|1:19.027|
+14|BOR|1:19.069|1:19.105|
+15|OCO|1:20.010|1:19.734|
+16|ALO|1:20.126|1:19.808|
+17|BEA|1:20.233||
+18|SAI|1:20.621||
+19|ALB|1:20.658||
+20|STR|1:20.659||
+21|BOT|1:20.886||
+22|PER|1:21.322||
+P
+STR|1|8|15:15:19|21.789
+HAM|1|13|15:21:59|21.748
+VER|1|14|15:23:24|21.625
+COL|1|15|15:25:31|22.995
+PIA|1|16|15:26:11|21.765
+LEC|1|16|15:26:19|21.931
+GAS|1|16|15:26:52|21.458
+NOR|1|17|15:27:37|22.147
+OCO|1|17|15:28:26|22.505
+SAI|1|18|15:30:00|21.614
+HAD|1|19|15:30:54|21.822
+HUL|1|19|15:31:08|21.420
+LIN|1|20|15:32:33|21.395
+LAW|1|21|15:33:58|21.923
+PER|1|21|15:34:51|23.212
+ANT|1|22|15:34:54|21.326
+BEA|1|22|15:35:53|22.504
+ALB|1|26|15:41:57|22.105
+RUS|1|27|15:42:33|22.247
+BOR|1|29|15:45:49|21.749
+HAM|2|30|15:46:33|21.693
+PIA|2|33|15:50:42|21.720
+ALO|1|34|15:53:26|22.175
+OCO|2|35|15:55:06|22.399
+LEC|2|36|15:55:09|21.763
+STR|2|37|15:57:53|24.241
+COL|2|37|15:57:57|22.206
+NOR|2|39|15:59:10|22.112
+HUL|2|39|16:00:18|22.186
+GAS|2|39|16:00:34|21.574
+VER|2|41|16:02:11|22.015
+HAD|2|42|16:04:09|22.211
+LAW|2|42|16:04:32|21.598
+BEA|2|42|16:05:42|22.336
+SAI|2|43|16:07:01|28.658
+PER|2|46|16:12:05|24.261
+ANT|2|53|16:19:12|21.358
+RUS|2|54|16:21:13|22.019
+ALB|2|54|16:23:16|22.757
+NOR|3|56|16:23:22|21.878
+SAI|3|54|16:23:24|22.082
+HAM|3|56|16:23:40|22.420
+LEC|3|56|16:23:55|21.945
+GAS|3|55|16:24:06|21.740
+ALO|2|55|16:24:15|22.613
+S
+PER|1|MEDIUM|1|1
+SAI|1|SOFT|1|18
+OCO|1|MEDIUM|1|17
+HAD|1|MEDIUM|1|19
+LIN|1|MEDIUM|1|20
+BOT|1|MEDIUM|1|13
+RUS|1|MEDIUM|1|27
+LAW|1|MEDIUM|1|21
+ANT|1|MEDIUM|1|22
+ALB|1|MEDIUM|1|26
+ALO|1|SOFT|1|34
+VER|1|MEDIUM|1|14
+HUL|1|MEDIUM|1|19
+STR|1|SOFT|1|8
+BOR|1|SOFT|1|29
+HAM|1|SOFT|1|13
+GAS|1|MEDIUM|1|16
+NOR|1|MEDIUM|1|17
+PIA|1|MEDIUM|1|16
+COL|1|MEDIUM|1|15
+LEC|1|SOFT|1|16
+BEA|1|MEDIUM|1|22
+PER|2|MEDIUM|2|46
+STR|2|MEDIUM|9|37
+HAM|2|HARD|14|30
+VER|2|HARD|15|41
+COL|2|HARD|16|37
+PIA|2|HARD|17|33
+LEC|2|HARD|17|36
+GAS|2|HARD|17|39
+NOR|2|HARD|18|39
+OCO|2|HARD|18|35
+SAI|2|MEDIUM|19|43
+HAD|2|HARD|20|42
+HUL|2|HARD|20|39
+LIN|2|HARD|21|69
+LAW|2|HARD|22|42
+ANT|2|HARD|23|53
+BEA|2|HARD|23|42
+ALB|2|HARD|27|54
+RUS|2|HARD|28|54
+BOR|2|HARD|30|69
+HAM|3|HARD|31|56
+PIA|3|HARD|34|55
+ALO|2|MEDIUM|35|55
+OCO|3|HARD|36|68
+LEC|3|HARD|37|56
+STR|3|SOFT|38|69
+COL|3|HARD|38|68
+NOR|3|HARD|40|56
+HUL|3|SOFT|40|69
+GAS|3|HARD|40|55
+VER|3|SOFT|42|70
+HAD|3|HARD|43|70
+LAW|3|SOFT|43|69
+BEA|3|HARD|43|68
+SAI|3|SOFT|44|54
+PER|3|SOFT|47|48
+ANT|3|HARD|54|70
+RUS|3|HARD|55|70
+ALB|3|SOFT|55|68
+SAI|4|SOFT|55|68
+NOR|4|SOFT|57|70
+HAM|4|SOFT|57|70
+LEC|4|SOFT|57|70
+GAS|4|SOFT|56|69
+ALO|3|SOFT|56|69
+DS
+1|ANT|Andrea Kimi Antonelli|219|6|Mercedes
+2|HAM|Lewis Hamilton|169|1|Ferrari
+3|RUS|George Russell|160|2|Mercedes
+4|LEC|Charles Leclerc|138|1|Ferrari
+5|NOR|Lando Norris|128|1|McLaren
+6|VER|Max Verstappen|109|0|Red Bull
+7|PIA|Oscar Piastri|94|0|McLaren
+8|HAD|Isack Hadjar|71|0|Red Bull
+9|LAW|Liam Lawson|45|0|RB F1 Team
+10|GAS|Pierre Gasly|33|0|Alpine F1 Team
+11|LIN|Arvid Lindblad|25|0|RB F1 Team
+12|COL|Franco Colapinto|19|0|Alpine F1 Team
+13|BEA|Oliver Bearman|18|0|Haas F1 Team
+14|BOR|Gabriel Bortoleto|10|0|Audi
+15|SAI|Carlos Sainz|6|0|Williams
+16|ALB|Alexander Albon|5|0|Williams
+17|OCO|Esteban Ocon|3|0|Haas F1 Team
+18|HUL|Nico Hülkenberg|2|0|Audi
+19|ALO|Fernando Alonso|1|0|Aston Martin
+20|STR|Lance Stroll|0|0|Aston Martin
+21|BOT|Valtteri Bottas|0|0|Cadillac F1 Team
+22|PER|Sergio Pérez|0|0|Cadillac F1 Team
+CS
+1|Mercedes|379|8
+2|Ferrari|307|2
+3|McLaren|222|1
+4|Red Bull|180|0
+5|RB F1 Team|70|0
+6|Alpine F1 Team|52|0
+7|Haas F1 Team|21|0
+8|Audi|12|0
+9|Williams|11|0
+10|Aston Martin|1|0
+11|Cadillac F1 Team|0|0
+L tabedcfhjilpkonsrqgmvu tabedcfhjilpkonsrgqvmu tabedcfhjilpkonsgrqmvu tabedcfhjilpkongsrqmvu tabedcfhjilpkognsrmqvu tabedcfhjilpkgonsrmqvu tabedcfhjilpkgonsrmqvu tabedcfhjilpgkonsrqmvu tabedcfhjilgpkonsrqvum tabedcfhjilgpkonsrqvum tabedcfhjilgpkonsrqvum tabedcfhjiglpkonsrqvum tabdecfhjiglpkonsrqvum tadbcfhejiglkponsrqum tadcfehbjiglkpnosrqum atcdfbehjigklpnsrqmou acftbedhjgiknpsrqlmou cftabedhgjiknsrqlmopu ctabedfhgjiknslqmopru ctabedhgjfknislqmopru ctabedghfknjislqmopru ctabedgfknhjilsqmopru tabedcgfknhjilqmoprsu tabedcgfkhnjilqmoprsu tabedcgfkhjnilmqoprsu tabedcgfkhjilnmoprqsu tabedcgfkhjilnmoprsqu tabedcfkghjilnmoprsqu tabedcfghkjilnmoprsqu tabdcefghjilnkmoprsqu tabdcfeghjilnkmoprsqu tabdcefghjilnkmoprsqu atbdcefghjilknmoprsqu abdctefghjilknmoprsqu abdctefghjilkmoprsnqu abcdtefghjilkmornsqpu abctefdghjilkmonrsqpu abctedfghjiklnrmosqpu abctedfghjiklnmrospqu bcatedfghjkilnmrospqu cbatedfghjkilnmorpsqu catebdfghjkilnmorpqsu catebdgfjkhilnmorpqsu catebdgfjkhilnmopqrsu catebdgfjkhilnmopqrsu actebdgfjkhilnmopqrsu actebdgfjkhilnmopqrsu actebdgfjkhilnmopqrsu actebdgfjkhilnmopqrs actebdgfjkhilnmopqrs actebdgfjkhilnmopqrs actebdgfjkhilnmopqrs actebdgfjkhilnmopqrs atebdcgfjkhilnmopqrs atebdcfgjkhilmnopsqr aebdcfgjkhimlonpsqr abecdfgjkhimlonpsqr abcedfgjkhimlonpsqr abcedfgjhikmlonpsqr abcedfgjhikmlnopsqr abcedfgjhiklmnopsqr abcedfghjiklmnopsqr abcedfghijklmnopsqr abcedfghijklmnopsqr abcedfghijklmnopsqr abcedfghijklmnopsqr abcedfghijklmnopsqr abcedfghijklmnopsqr abcedfghijklmn abcedfg

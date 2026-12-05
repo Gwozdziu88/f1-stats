@@ -14,7 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # canvas file -> address on the site
 RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'china'), 3: ('Race2026_03_Japan', 'japan'),
          4: ('Race2026_04_Miami', 'miami'), 5: ('Race2026_05_Canada', 'canada'), 6: ('Race2026_06_Monaco', 'monaco'),
-         9: ('Race2026_09_Britain', 'great-britain')}
+         7: ('Race2026_07_Barcelona', 'barcelona'), 8: ('Race2026_08_Austria', 'austria'), 9: ('Race2026_09_Britain', 'great-britain'),
+         10: ('Race2026_10_Belgium', 'belgium'), 11: ('Race2026_11_Hungary', 'hungary'), 12: ('Race2026_12_Netherlands', 'netherlands')}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 

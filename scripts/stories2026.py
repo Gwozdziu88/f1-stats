@@ -59,3 +59,46 @@ STORIES.update({
  ],
  wiki="https://en.wikipedia.org/wiki/2026_Canadian_Grand_Prix"),
 })
+
+STORIES.update({
+7: dict(
+ sub="Ferrari's three-stop gamble gives Hamilton his first win in red, and Antonelli's streak ends on the grass",
+ paras=[
+ "George Russell started from pole, 0.064 seconds faster than Lewis Hamilton, and kept the lead at the start of the hottest race of the year so far, with the track above 50°C before the formation lap. Lance Stroll was out on lap 6 with a gearbox problem.",
+ "Ferrari decided the race in the pit lane. They switched Hamilton to a three-stop plan, called him in early on lap 23, and he took the net lead once Mercedes reacted. When Fernando Alonso stopped at his home race and brought out a Virtual Safety Car, Hamilton made his last stop for free and stayed about three seconds ahead of Russell with 24 laps to go.",
+ "From there Hamilton pulled away to win by almost 20 seconds. It was his first win for Ferrari and the 106th of his career, and it ended Mercedes' unbeaten run in 2026. Russell and Lando Norris made it the first all-British podium since 1968. Kimi Antonelli had just passed Russell for second when he damaged an end plate, slowed and stopped on the grass with five laps left; Charles Leclerc went out with broken power steering. Pierre Gasly was seventh for Alpine, and a post-race penalty dropped Franco Colapinto to tenth.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Barcelona-Catalunya_Grand_Prix"),
+8: dict(
+ sub="Russell's first win since Melbourne, with Verstappen and Antonelli just behind at the flag",
+ paras=[
+ "Russell led cleanly from pole while Antonelli ran wide twice in the first laps and had to give a place back. Max Verstappen climbed from fifth to third early on, and Valtteri Bottas and Sergio Pérez were both out early with overheating brakes in their Cadillacs.",
+ "Verstappen and Hamilton swapped second place several times in the first stints before the Red Bull got clear. Carlos Sainz's Williams stopped on the main straight on lap 24 and brought out a Virtual Safety Car, and Antonelli had pitted just before it, so he missed the cheaper stop and fell to fifth.",
+ "Russell made his last stop on lap 44 and then had to hold off Verstappen, who closed to within about a second. At the flag the gap was 1.6 seconds, with Antonelli only 0.4 seconds behind Verstappen. It was Russell's first win since the season opener and cut Antonelli's lead to 40 points. Oscar Piastri was fourth and Leclerc dropped from the front row to eighth with tyre problems.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Austrian_Grand_Prix"),
+10: dict(
+ sub="Russell is out on the first lap, and Antonelli wins the fight with Leclerc",
+ paras=[
+ "Antonelli started from pole under dark clouds. On the first lap his team-mate Russell lost speed, dropped behind both Ferraris and ended up in the gravel at Turn 6 after contact with Hamilton, who got a five-second penalty. The safety car came out, and racing resumed on lap 5.",
+ "Two Virtual Safety Cars shaped the race. Antonelli pitted under the first one and kept the net lead, but the second let Ferrari stop Leclerc and Hamilton, and Leclerc came out in front. Verstappen passed Norris for third on lap 29 and kept it to the end.",
+ "With about ten laps to go Antonelli caught Leclerc and passed him, winning by 1.9 seconds for his sixth win of the season and the first Italian win at Spa since Alberto Ascari in 1953. Two drivers came through from engine-change grid penalties: Isack Hadjar from the back of the grid to sixth, and Norris from 13th to seventh. Gabriel Bortoleto was eighth for Audi.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Belgian_Grand_Prix"),
+11: dict(
+ sub="Norris wins for the first time in 2026 after his team-mate's race unravels",
+ paras=[
+ "Lando Norris started from pole, but Oscar Piastri passed Leclerc and then cut back past Norris at Turn 2 to lead the opening lap. Around lap 30 Norris told the team he was much faster and asked to be let through; McLaren told Piastri to use his pace instead.",
+ "Piastri made his second stop on lap 33 and later hit Carlos Sainz's Williams at Turn 2 while lapping him; Sainz got a five-second penalty. Norris stayed out longer, pitted at the end of lap 39 and came out ahead of his team-mate in the net lead.",
+ "Piastri's race ended about 15 laps from the finish with a gearbox failure. His stopped car brought out a Virtual Safety Car, and Norris made his final stop under it to win by 15 seconds from Verstappen. Antonelli stayed out on older tyres and finished third, which stretched his championship lead to 50 points before the summer break.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Hungarian_Grand_Prix"),
+12: dict(
+ sub="Verstappen crashes out of his last home race, and Norris wins F1's final race at Zandvoort",
+ paras=[
+ "Heavy rain fell before the start and left parts of the track damp, so most of the field started on soft tyres. Liam Lawson drove for Red Bull in place of Isack Hadjar, who had injured his wrist, and Yuki Tsunoda returned at Racing Bulls. At the end of the first lap Verstappen put a wheel over the white line, lost the rear and hit the wall hard. He was unhurt, but the race was red-flagged for almost half an hour.",
+ "At the standing restart Antonelli took the lead from Norris. Both stopped on lap 22, and Norris stayed within a second of the Mercedes. After his second stop on lap 48 Norris passed Antonelli and Hamilton on the same lap to take the lead, and a Virtual Safety Car for Esteban Ocon's stopped Haas let Antonelli make another stop.",
+ "Norris won by 11.5 seconds, his second win in a row, ahead of Antonelli and Russell; Mercedes swapped its cars late in the race to let Antonelli through. Lawson was seventh despite a 10-second penalty, and Nico Hülkenberg eighth for Audi. Tsunoda finished 11th on his return. Russell had won Saturday's Sprint.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Dutch_Grand_Prix"),
+})

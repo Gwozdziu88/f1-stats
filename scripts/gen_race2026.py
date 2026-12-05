@@ -8,13 +8,15 @@ TEAMNAME = {'RB F1 Team':'Racing Bulls','Alpine F1 Team':'Alpine','Haas F1 Team'
 TYRE = {'SOFT':'#E8202A','MEDIUM':'#FFD12E','HARD':'#FFFFFF','INTERMEDIATE':'#3FB24A','WET':'#1F6FD1'}
 TYRENAME = {'SOFT':'Soft','MEDIUM':'Medium','HARD':'Hard','INTERMEDIATE':'Intermediate','WET':'Wet'}
 GREY = '#C7C7CC'
-REDFLAG = {6}
+REDFLAG = {6, 12}
+# drive-through penalties: Jolpica lists them as pit stops (checked against race reports)
+DRIVETHROUGH = {(4, 'BOT', 30), (12, 'LIN', 5), (12, 'COL', 8)}
 GARAGE = {(1,'ALO',13):'garage, then rejoined', (1,'STR',34):'garage, then rejoined', (1,'STR',11):'', (1,'STR',26):''}
 PITNOTE = {1: 'Aston Martin really did park both cars in the garage for checks and adjustments, then sent them back out: Alonso spent about 16 minutes inside before rejoining (he retired for good after 21 laps), and Stroll about 18 minutes before going back out to finish 15 laps down.',
            6: 'They include the time cars sat in the pit lane while the race was red-flagged, plus the restart procedure.'}
 def fmt_long(sv): return f'{int(sv//60)} min'
 START_OVERRIDE = {4: '17:00:00Z'}  # Miami 2026 started 3 hours early because of storms; Jolpica still has the planned time
-TZ = {'Australia':11,'Monaco':2,'UK':1,'China':8,'Japan':9,'USA':-4,'Canada':-4}
+TZ = {'Australia':11,'Monaco':2,'UK':1,'China':8,'Japan':9,'USA':-4,'Canada':-4,'Spain':2,'Austria':2,'Belgium':2,'Hungary':2,'Netherlands':2}
 SPRINTS = [int(l.split('|')[0]) for l in SEASON.splitlines() if l.split('|')[8] == 'S']
 NROUNDS = len(SEASON.splitlines())
 
@@ -96,7 +98,7 @@ def build(r, videos=None):
     def podcard(p, lift):
         v = [x for x in D.values() if x['pos'] == p][0]; f, s, lab = TROPHY[p]
         gap = 'Winner · '+v['time'] if p == 1 else v['time']
-        return f'''<div style="flex: 1 1 200px; max-width: 260px; margin-top: {lift}px; background: #ffffff; border-radius: 24px; padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.05)">
+        return f'''<div class="pod pod-{p}" style="flex: 1 1 200px; max-width: 260px; margin-top: {lift}px; background: #ffffff; border-radius: 24px; padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.05)">
 <div style="display: flex; align-items: center; gap: 6px">{trophy(f,s,26,lab)}<span style="font-size: 15px; font-weight: 700; color: {s}">{ORD[p]}</span></div>
 {badge(v["code"],80 if p==1 else 68,24 if p==1 else 20)}
 <p style="margin: 4px 0 0; font-size: 19px; font-weight: 600; text-align: center">{E(v["name"])}</p>
@@ -114,8 +116,7 @@ def build(r, videos=None):
     fl = min([v for v in D.values() if v['flr']], key=lambda v: int(v['flr']))
     pits = d['P']
     normal = [p for p in pits if secs(p[4]) < 60]
-    med = sorted(secs(p[4]) for p in normal)[len(normal)//2]
-    odd = {(p[0], p[1]) for p in normal if secs(p[4]) < 0.85*med}  # far quicker than anyone: a timing glitch, not a real stop
+    odd = {(p[0], p[1]) for p in normal if (r, p[0], int(p[2])) in DRIVETHROUGH}  # no tyre change: not a pit stop
     normal = [p for p in normal if (p[0], p[1]) not in odd]
     fp = min(normal, key=lambda p: secs(p[4]))
     tiles = (tile('Laps led', f'{ledl[0][0]} {ledl[0][1]}', ledtxt if len(ledl) > 1 else 'Led every lap')
@@ -293,7 +294,7 @@ def build(r, videos=None):
         sv = secs(dur); tot[c] = tot.get(c, 0)+sv; v = D[c]
         best = (c, stop) == (fp[0], fp[1])
         long_ = sv >= 60
-        tag = ('red flag' if sv > 600 and r in REDFLAG else (GARAGE.get((r, c, int(lap)), 'in the garage') if long_ else ('timing looks wrong' if (c, stop) in odd else '')))
+        tag = ('red flag' if sv > 600 and r in REDFLAG else (GARAGE.get((r, c, int(lap)), 'in the garage') if long_ else ('drive-through penalty' if (c, stop) in odd else '')))
         dshow = dur + (f' <span style="font-size: 12px; color: #6e6e73; background: #f5f5f7; border-radius: 6px; padding: 2px 6px; margin-left: 4px">{tag}</span>' if tag else '')
         tt = tot[c]; ttxt = f'{tt:.3f}' if tt < 60 else f'{int(tt//60)}:{tt%60:06.3f}'
         prow += f'<tr><td style="{TD}">{stop}</td><td style="{TD}"><span style="display: inline-flex; align-items: center; gap: 10px">{badge(c,28,10)}<span style="font-weight: 500">{E(v["name"])}</span></span></td><td style="{TD}; color: #424245">{tname(v["team"])}</td><td style="{TD}; text-align: center">{lap}</td><td style="{TD}; font-variant-numeric: tabular-nums; color: #424245">{tod}</td><td style="{TD}; font-variant-numeric: tabular-nums{"; font-weight: 700; color: #6b2bd9" if best else ""}">{dshow}</td><td style="{TD}; text-align: right; font-variant-numeric: tabular-nums">{ttxt}</td></tr>\n'
@@ -301,7 +302,7 @@ def build(r, videos=None):
     if any(secs(p[4]) >= 60 for p in pits):
         pnote = f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">Times over a minute are not normal stops. {PITNOTE.get(r, "They include time in the garage.")} They are left out of the fastest pit lane time.</p>\n'
     if odd:
-        pnote += f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">A time marked “timing looks wrong” is several seconds quicker than any other stop, which the pit lane does not allow; it is probably a timing glitch in the data and is left out of the fastest pit lane time.</p>\n'
+        pnote += f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">A drive-through penalty is a pass through the pit lane without stopping, so it is listed here but left out of the fastest pit lane time.</p>\n'
     pvb = ''
     if 'pitstop' in videos:
         u, lab, m = videos['pitstop']; pvb = f'<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 16px">{vbtn(u, lab, m)}</div>\n'
@@ -369,6 +370,7 @@ def build(r, videos=None):
 body{{margin:0;background:#fbfbfd}}
 a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499;text-decoration:underline}}
 table{{border-collapse:collapse;width:100%}}
+@media (max-width: 700px){{.pod{{margin-top:0!important}}.pod-1{{order:-1}}}}
 </style>
 </helmet>
 <div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1d1d1f; background: #fbfbfd; padding-bottom: 80px">
@@ -470,12 +472,12 @@ JS = r"""class Component extends DCLogic {
 }"""
 
 if __name__ == '__main__':
-    NAMES = {1: 'Race2026_01_Australia', 2: 'Race2026_02_China', 3: 'Race2026_03_Japan', 4: 'Race2026_04_Miami', 5: 'Race2026_05_Canada', 6: 'Race2026_06_Monaco', 9: 'Race2026_09_Britain'}
+    NAMES = {1: 'Race2026_01_Australia', 2: 'Race2026_02_China', 3: 'Race2026_03_Japan', 4: 'Race2026_04_Miami', 5: 'Race2026_05_Canada', 6: 'Race2026_06_Monaco', 7: 'Race2026_07_Barcelona', 8: 'Race2026_08_Austria', 9: 'Race2026_09_Britain', 10: 'Race2026_10_Belgium', 11: 'Race2026_11_Hungary', 12: 'Race2026_12_Netherlands'}
     try:
         from videos2026 import VIDEOS
     except ImportError:
         VIDEOS = {}
-    for r in [int(a) for a in sys.argv[1:]] or [1, 2, 3, 4, 5, 6, 9]:
+    for r in [int(a) for a in sys.argv[1:]] or sorted(NAMES):
         pg = build(r, VIDEOS.get(r))
         open(OUT+NAMES[r]+'.dc.html', 'w', encoding='utf-8').write(pg)
         print(r, NAMES[r], len(pg))
