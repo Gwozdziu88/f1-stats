@@ -23,6 +23,7 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
 DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda"}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
+GETTY = {'DriverPiastri': 'getty_piastri.html'}  # driver page -> Getty Images embed code in templates/
 BLOBS = {
  "6263d36a4bd1a141d93b01a6085eda90": "/img/piastri-helmet-2024.webp",
  "14d15b85aa2e4531ea2528b528a462b1": "/img/hamilton-helmet-2013.webp",
@@ -237,6 +238,8 @@ def driver(name, desc):
     # no portrait photo on the live site yet: drop the canvas placeholder note and its dashed frame, keep the badge
     b = re.sub(r'<span style="font-size: 13px; text-align: center; padding: 0 20px">Photo: Getty Images embed<br>\(loads on the live site, with photographer credit\)</span>\n?', '', b)
     b = b.replace('background: #f5f5f7; border: 2px dashed #d2d2d7;', 'background: #f5f5f7;')
+    if name in GETTY:  # portrait photo: Getty Images embed (free for non-commercial sites, credit shown by Getty)
+        b = re.sub(r'<div style="aspect-ratio: 4 / 5;[^"]*">\n<span[^>]*>[A-Z]{3}</span>\n</div>', lambda m: open(os.path.join(ROOT, 'templates', GETTY[name]), encoding='utf-8').read().strip(), b, count=1)
     b = fix_links(b)
     check(name, b)
     return page(title + ' · Pit Lane Archive', helmet, b, '', desc)
