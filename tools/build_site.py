@@ -20,8 +20,18 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          16: ('Race2026_16_Malaysia', 'malaysia'), 17: ('Race2026_17_Singapore', 'singapore'),
          18: ('Race2026_18_USA', 'united-states'), 19: ('Race2026_19_Mexico', 'mexico'), 20: ('Race2026_20_Brazil', 'sao-paulo'),
          21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar')}
-URL = {'Main': '/', 'Season2026': '/2026', 'DriverPiastri': '/drivers/oscar-piastri'}
-BLOBS = {'6263d36a4bd1a141d93b01a6085eda90': '/img/piastri-helmet-2024.webp'}  # canvas uploads -> files in static/img
+DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda"}
+URL = {'Main': '/', 'Season2026': '/2026'}
+URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
+BLOBS = {
+ "6263d36a4bd1a141d93b01a6085eda90": "/img/piastri-helmet-2024.webp",
+ "14d15b85aa2e4531ea2528b528a462b1": "/img/hamilton-helmet-2013.webp",
+ "339f03eb2a8f863e3ad11ae6192679e4": "/img/norris-helmet-2024.webp",
+ "8c50dd60f480ace40296550d148b0256": "/img/schumacher-helmet-2001.webp",
+ "2febe5b6641c2aee143fae146fe29db6": "/img/lauda-helmet-1970s.webp",
+ "cef459ffe6e1fa3c4fc3be52e07a7581": "/img/norris-signature.png",
+ "b44b16e9c5fee0f6d93411d8f8e81023": "/img/schumacher-signature.png"
+}  # canvas uploads -> files in static/img
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 
 FONTS = """<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -257,8 +267,10 @@ def build():
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home())
     open(os.path.join(OUT, '2026.html'), 'w', encoding='utf-8').write(season('Season2026'))
     os.makedirs(os.path.join(OUT, 'drivers'), exist_ok=True)
-    open(os.path.join(OUT, 'drivers', 'oscar-piastri.html'), 'w', encoding='utf-8').write(
-        driver('DriverPiastri', 'Oscar Piastri: career numbers, junior titles, F1 highlights and his helmet.'))
+    for f, slug in DRIVERS.items():
+        nm = ' '.join(w.capitalize() for w in slug.split('-'))
+        open(os.path.join(OUT, 'drivers', slug + '.html'), 'w', encoding='utf-8').write(
+            driver(f, f'{nm}: career numbers, titles, every Formula 1 season, F1 highlights and helmet.'))
     for f, slug in RACES.values():
         open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(race(f))
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
