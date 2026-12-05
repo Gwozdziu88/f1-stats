@@ -184,11 +184,11 @@ def build(r, videos=None):
     # red flag: the lap on which the field came into the pit lane (the lap of the long red-flag stops)
     rfl = [int(p[2]) for p in d['P'] if r in REDFLAG and secs(p[4]) > 600]
     rf = max(set(rfl), key=rfl.count) if rfl else None
-    if rf: ticks = [n for n in ticks if abs(X(n)-X(rf)) > 22]
+    if rf: ticks = [n for n in ticks if abs(X(n)-X(rf)) > 34]
     xt = ''.join(f'<text x="{X(n):.1f}" y="{H-30}" text-anchor="middle" font-size="11" fill="#6e6e73">{n}</text>' for n in ticks)
     if rf:
         xt += (f'<g><title>Red flag on lap {rf}</title><line x1="{X(rf):.1f}" x2="{X(rf):.1f}" y1="{T-6}" y2="{H-B+6}" stroke="#E10600" stroke-width="2"></line>'
-               f'<text x="{X(rf):.1f}" y="{H-30}" text-anchor="middle" font-size="11" font-weight="700" fill="#E10600">RF</text></g>')
+               f'<text x="{X(rf):.1f}" y="{H-30}" text-anchor="middle" font-size="11" font-weight="700" fill="#E10600">{rf} (RF)</text></g>')
     xt += f'<text x="{(L+W-R)/2:.1f}" y="{H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="#424245">Lap</text>'
     LINES = {}; bg = ''; fg = ''; labels = ''; hits = ''
     POS = {}  # (code, lap) -> pos
