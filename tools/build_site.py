@@ -245,6 +245,32 @@ def driver(name, desc):
     return page(title + ' · Pit Lane Archive', helmet, b, '', desc)
 
 
+def nav_parts(active=None):
+    """The home page menu (hover to open, click to select) for every page; active = 'seasons' | 'gp' | 'drivers' | 'teams'."""
+    t = open(os.path.join(ROOT, 'templates', 'nav.html'), encoding='utf-8').read()
+    css = t[t.index('<!--CSS-->') + 10:t.index('<!--HTML-->')].strip()
+    hdr = t[t.index('<!--HTML-->') + 11:t.index('<!--JS-->')].strip()
+    js = t[t.index('<!--JS-->') + 9:].strip().replace('__NAVRACES__', json.dumps(nav_races(), ensure_ascii=False))
+    if active:
+        hdr = hdr.replace(f'class="navbtn" data-menu="{active}"', f'class="navbtn cur" data-menu="{active}"')
+    return css, hdr, js
+
+
+def nav_races():
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    from season2026_data import RACES as R
+    pages = {r: f'/2026/{slug}' for r, (_, slug) in RACES.items()}
+    return [dict(name=l.split('|')[1], url=pages.get(int(l.split('|')[0]))) for l in R.splitlines()]
+
+
+def with_nav(doc, active):
+    """Swap a page's static header for the shared menu."""
+    css, hdr, js = nav_parts(active)
+    doc = re.sub(r'<header style="background: rgba\(251,251,253,0.92\)[^"]*">.*?</header>', lambda m: hdr, doc, count=1, flags=re.S)
+    doc = doc.replace('</head>', '<style>\n' + css + '\n</style>\n</head>', 1)
+    return doc.replace('</body>', '<script>\n' + js + '\n</script>\n</body>', 1)
+
+
 def home():
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     from season2026_data import RACES as R
@@ -259,7 +285,8 @@ def home():
         out.append(dict(round=r, name=f[1], circuit=f[2], place=f[3], country=f[4], alias=alias.get(f[4], ''),
                         date=f'{d.day} {d.strftime("%b")}', url=pages.get(r)))
     t = open(os.path.join(ROOT, 'templates', 'home.html'), encoding='utf-8').read()
-    return t.replace('__RACES__', json.dumps(out, ensure_ascii=False))
+    css, hdr, js = nav_parts()
+    return t.replace('__NAVCSS__', css + '\n').replace('__NAVHTML__', hdr).replace('__NAVJS__', js).replace('__RACES__', json.dumps(out, ensure_ascii=False))
 
 
 def build():
@@ -268,14 +295,14 @@ def build():
     shutil.copytree(os.path.join(ROOT, 'static'), OUT)  # hand-written pages, fonts, favicon
     os.makedirs(os.path.join(OUT, '2026'), exist_ok=True)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home())
-    open(os.path.join(OUT, '2026.html'), 'w', encoding='utf-8').write(season('Season2026'))
+    open(os.path.join(OUT, '2026.html'), 'w', encoding='utf-8').write(with_nav(season('Season2026'), 'seasons'))
     os.makedirs(os.path.join(OUT, 'drivers'), exist_ok=True)
     for f, slug in DRIVERS.items():
         nm = ' '.join(w.capitalize() for w in slug.split('-'))
         open(os.path.join(OUT, 'drivers', slug + '.html'), 'w', encoding='utf-8').write(
-            driver(f, f'{nm}: career numbers, titles, every Formula 1 season, F1 highlights and helmet.'))
+            with_nav(driver(f, f'{nm}: career numbers, titles, every Formula 1 season, F1 highlights and helmet.'), 'drivers'))
     for f, slug in RACES.values():
-        open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(race(f))
+        open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(with_nav(race(f), 'gp'))
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f'built {n} files into {OUT}')
 
