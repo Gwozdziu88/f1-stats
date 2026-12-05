@@ -181,7 +181,14 @@ def build(r, videos=None):
     ticks = [1]+list(range(5, nl, 5))
     if nl-ticks[-1] < 3: ticks.pop()
     ticks.append(nl)
+    # red flag: the lap on which the field came into the pit lane (the lap of the long red-flag stops)
+    rfl = [int(p[2]) for p in d['P'] if r in REDFLAG and secs(p[4]) > 600]
+    rf = max(set(rfl), key=rfl.count) if rfl else None
+    if rf: ticks = [n for n in ticks if abs(X(n)-X(rf)) > 22]
     xt = ''.join(f'<text x="{X(n):.1f}" y="{H-30}" text-anchor="middle" font-size="11" fill="#6e6e73">{n}</text>' for n in ticks)
+    if rf:
+        xt += (f'<g><title>Red flag on lap {rf}</title><line x1="{X(rf):.1f}" x2="{X(rf):.1f}" y1="{T-6}" y2="{H-B+6}" stroke="#E10600" stroke-width="2"></line>'
+               f'<text x="{X(rf):.1f}" y="{H-30}" text-anchor="middle" font-size="11" font-weight="700" fill="#E10600">RF</text></g>')
     xt += f'<text x="{(L+W-R)/2:.1f}" y="{H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="#424245">Lap</text>'
     LINES = {}; bg = ''; fg = ''; labels = ''; hits = ''
     POS = {}  # (code, lap) -> pos
@@ -235,6 +242,7 @@ def build(r, videos=None):
                          l=TYRE.get(bc, GREY), r=TYRE.get(ac, GREY), d=c))
     legend = ('<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: -6px 0 16px; font-size: 14px; color: #424245"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,2 A6,6 0 0 0 8,14 Z" fill="#FFD12E"></path><path d="M8,2 A6,6 0 0 1 8,14 Z" fill="#FFFFFF"></path><circle cx="8" cy="8" r="6" fill="none" stroke="#1d1d1f" stroke-width="1.2"></circle></svg>Pit stop: tyre before (left) and after (right)</span>'
               + ''.join(f'<span style="display: inline-flex; align-items: center; gap: 5px; white-space: nowrap"><span style="width: 12px; height: 12px; border-radius: 50%; background: {col}; border: 1px solid #1d1d1f; box-sizing: border-box"></span>{nm}</span>' for nm, col in [('Soft','#E8202A'),('Medium','#FFD12E'),('Hard','#FFFFFF'),('Inter','#3FB24A'),('Wet','#1F6FD1'),('Not in data',GREY)])
+              + (f'<span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><span style="width: 2px; height: 14px; background: #E10600"></span><strong style="color: #E10600; font-weight: 700">RF</strong> Red flag on lap {rf}</span>' if rf else '')
               + '</div>')
     overlay = ('<sc-for list="{{pitMarks}}" as="pm" hint-placeholder-count="%d"><button type="button" aria-label="{{pm.label}}" onMouseEnter="{{pm.show}}" onMouseLeave="{{hideTip}}" onFocus="{{pm.show}}" onBlur="{{hideTip}}" onClick="{{pm.show}}" style="{{pm.style}}"><span style="{{pm.dot}}"></span></button></sc-for>\n'
                '<sc-if value="{{tipOn}}" hint-placeholder-val="{{ false }}"><div role="status" style="{{tipStyle}}">{{tipText}}</div></sc-if>') % len(PITS)
