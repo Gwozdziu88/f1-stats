@@ -1,0 +1,156 @@
+INFO=Las Vegas Grand Prix|Las Vegas Strip Street Circuit|Las Vegas|USA|2026-11-22|04:00:00Z
+RES
+1|VER|max_verstappen|Max|Verstappen|Red Bull|1|50|Finished|25|1:27:39.624|9|50|1:36.450
+2|NOR|norris|Lando|Norris|McLaren|3|50|Finished|18|+0.639|4|50|1:36.182
+3|PIA|piastri|Oscar|Piastri|McLaren|17|50|Finished|15|+1.529|8|44|1:36.334
+4|ANT|antonelli|Andrea Kimi|Antonelli|Mercedes|6|50|Finished|12|+2.574|6|43|1:36.235
+5|GAS|gasly|Pierre|Gasly|Alpine F1 Team|8|50|Finished|10|+2.927|3|49|1:36.057
+6|COL|colapinto|Franco|Colapinto|Alpine F1 Team|9|50|Finished|8|+7.955|5|44|1:36.207
+7|HAM|hamilton|Lewis|Hamilton|Ferrari|11|50|Finished|6|+12.795|10|44|1:36.452
+8|SAI|sainz|Carlos|Sainz|Williams|20|50|Finished|4|+12.938|12|49|1:36.716
+9|RUS|russell|George|Russell|Mercedes|2|50|Finished|2|+13.192|7|47|1:36.331
+10|LEC|leclerc|Charles|Leclerc|Ferrari|10|50|Finished|1|+17.554|11|44|1:36.601
+11|HUL|hulkenberg|Nico|Hülkenberg|Audi|12|50|Finished|0|+22.720|13|48|1:37.038
+12|BOR|bortoleto|Gabriel|Bortoleto|Audi|13|50|Finished|0|+28.602|14|44|1:37.087
+13|BEA|bearman|Oliver|Bearman|Haas F1 Team|22|50|Finished|0|+28.843|15|43|1:37.312
+14|LAW|lawson|Liam|Lawson|RB F1 Team|7|50|Finished|0|+36.588|1|50|1:35.591
+15|HAD|hadjar|Isack|Hadjar|Red Bull|4|50|Finished|0|+46.488|2|37|1:35.944
+16|CAM|rafael_camara|Rafael|Camara|Haas F1 Team|15|50|Finished|0|+47.814|17|49|1:37.900
+17|STR|stroll|Lance|Stroll|Aston Martin|21|50|Finished|0|+1:08.353|20|43|1:38.805
+18|BOT|bottas|Valtteri|Bottas|Cadillac F1 Team|19|50|Finished|0|+1:11.673|18|42|1:38.443
+19|ALO|alonso|Fernando|Alonso|Aston Martin|18|49|Retired|0||19|28|1:38.560
+20|LIN|arvid_lindblad|Arvid|Lindblad|RB F1 Team|5|19|Retired|0||16|15|1:37.883
+21|PER|perez|Sergio|Pérez|Cadillac F1 Team|16|17|Retired|0||21|10|1:39.296
+22|ALB|albon|Alexander|Albon|Williams|14|0|Did not start|0||||
+Q
+1|ANT|1:34.684|1:35.086|1:33.893
+2|VER|1:35.264|1:34.394|1:34.151
+3|RUS|1:34.664|1:34.617|1:34.224
+4|NOR|1:35.109|1:34.766|1:34.244
+5|HAD|1:35.413|1:35.064|1:34.592
+6|LIN|1:35.456|1:34.963|1:34.668
+7|PIA|1:35.491|1:34.763|1:34.899
+8|LAW|1:35.489|1:35.048|1:35.090
+9|GAS|1:35.718|1:34.559|1:35.105
+10|COL|1:35.930|1:34.982|1:35.314
+11|LEC|1:35.040|1:35.197|
+12|HAM|1:35.743|1:35.253|
+13|HUL|1:35.710|1:35.460|
+14|SAI|1:35.588|1:35.641|
+15|BOR|1:36.149|1:35.993|
+16|ALB|1:35.856|1:36.125|
+17|CAM|1:36.220||
+18|PER|1:37.383||
+19|ALO|1:37.400||
+20|STR|1:37.550||
+21|BOT|1:37.601||
+22|BEA|1:48.005||
+P
+CAM|1|18|20:34:42|27.768
+LAW|1|17|20:34:52|21.681
+VER|1|19|20:35:20|21.220
+HAD|1|19|20:35:25|23.338
+RUS|1|19|20:35:25|22.090
+ANT|1|19|20:35:28|26.297
+LIN|1|19|20:35:29|24.428
+GAS|1|19|20:35:29|22.645
+NOR|1|19|20:35:30|24.814
+PIA|1|19|20:35:34|27.475
+LEC|1|19|20:35:35|22.159
+COL|1|19|20:35:35|23.343
+BOR|1|19|20:35:36|21.781
+SAI|1|19|20:35:37|22.157
+HUL|1|19|20:35:45|21.894
+BEA|1|19|20:35:53|22.855
+ALO|1|19|20:36:01|21.488
+BOT|1|19|20:36:26|22.070
+HAM|1|20|20:37:59|32.472
+STR|1|20|20:38:43|22.307
+BOT|2|20|20:39:00|21.757
+CAM|2|21|20:41:13|22.599
+HAD|2|26|20:52:43|33.131
+S
+LAW|1|MEDIUM|1|1
+ALB|1|SOFT|1|1
+PER|1|SOFT|1|17
+CAM|1|SOFT|1|18
+VER|1|SOFT|1|19
+HAD|1|SOFT|1|19
+RUS|1|SOFT|1|19
+ANT|1|MEDIUM|1|19
+LIN|1|SOFT|1|19
+GAS|1|SOFT|1|19
+NOR|1|SOFT|1|19
+PIA|1|SOFT|1|19
+LEC|1|SOFT|1|19
+COL|1|SOFT|1|19
+BOR|1|SOFT|1|19
+SAI|1|SOFT|1|19
+HUL|1|SOFT|1|19
+BEA|1|MEDIUM|1|19
+ALO|1|SOFT|1|19
+LIN|2|MEDIUM|20|20
+BOT|1|SOFT|1|19
+HAM|1|SOFT|1|20
+STR|1|SOFT|1|20
+BOT|2|MEDIUM|20|20
+CAM|2|MEDIUM|19|21
+HAD|2|MEDIUM|20|26
+ALO|2|MEDIUM|20|49
+VER|2|MEDIUM|20|50
+NOR|2|MEDIUM|20|50
+PIA|2|MEDIUM|20|50
+ANT|2|SOFT|20|50
+GAS|2|MEDIUM|20|50
+LEC|2|MEDIUM|20|50
+COL|2|MEDIUM|20|50
+HAM|2|MEDIUM|21|50
+SAI|2|MEDIUM|20|50
+RUS|2|MEDIUM|20|50
+HUL|2|MEDIUM|20|50
+BOR|2|MEDIUM|20|50
+BEA|2|SOFT|20|50
+HAD|3|SOFT|27|50
+LAW|2|SOFT|2|50
+CAM|3|SOFT|22|50
+STR|2|MEDIUM|21|50
+BOT|3|SOFT|21|50
+DS
+1|ANT|Andrea Kimi Antonelli|402|9|Mercedes
+2|VER|Max Verstappen|304|4|Red Bull
+3|HAM|Lewis Hamilton|267|1|Ferrari
+4|RUS|George Russell|264|3|Mercedes
+5|NOR|Lando Norris|264|3|McLaren
+6|LEC|Charles Leclerc|250|1|Ferrari
+7|PIA|Oscar Piastri|167|0|McLaren
+8|HAD|Isack Hadjar|122|0|Red Bull
+9|LAW|Liam Lawson|89|0|Red Bull
+10|GAS|Pierre Gasly|52|0|Alpine F1 Team
+11|LIN|Arvid Lindblad|38|0|RB F1 Team
+12|COL|Franco Colapinto|35|0|Alpine F1 Team
+13|BEA|Oliver Bearman|23|0|Haas F1 Team
+14|BOR|Gabriel Bortoleto|14|0|Audi
+15|HUL|Nico Hülkenberg|14|0|Audi
+16|SAI|Carlos Sainz|11|0|Williams
+17|OCO|Esteban Ocon|7|0|Haas F1 Team
+18|ALO|Fernando Alonso|7|0|Aston Martin
+19|ALB|Alexander Albon|5|0|Williams
+20|TSU|Yuki Tsunoda|1|0|RB F1 Team
+21|HIR|Ryo Hirakawa|1|0|Haas F1 Team
+22|STR|Lance Stroll|0|0|Aston Martin
+23|BOT|Valtteri Bottas|0|0|Cadillac F1 Team
+24|PER|Sergio Pérez|0|0|Cadillac F1 Team
+25|CAM|Rafael Camara|0|0|Haas F1 Team
+CS
+1|Mercedes|666|12
+2|Ferrari|517|2
+3|Red Bull|440|4
+4|McLaren|431|3
+5|RB F1 Team|114|0
+6|Alpine F1 Team|87|0
+7|Haas F1 Team|31|0
+8|Audi|28|0
+9|Williams|16|0
+10|Aston Martin|7|0
+11|Cadillac F1 Team|0|0
+L aiobtfedgjhcklumspqrn aiobtedfgjhclkumspqrn aoibtedgjfchklumsprqn aoitbedgjfchklumsprqn aoitebdgjfchklmuspqrn aoitebgdjcfhklmupsrqn aoitebdgjcfhklmupsrqn aoitebdgjcfhlkmupsrqn aiotebdgjcfhlkmupsrqn aieotdbgjcfhlkmupsrqn aioedtbgjcfhlkmupsrqn aioedtgjfcbhlkmupsrqn aioedtjgcfbhlkmupsrqn aioedtgjcfbhlkmupsrqn aieodtgjcbfhlkmpusrqn aioedtgcjbfhlkmpusrqn aiodtegcbjfhlkmpusrqn aiodtegbcjflhkmsrqpn aoigdtebcjflhkmsqrpn aigoedbjlfhckmsqrpn aioedbjlfhckmgsqprn aioedbjlfhckmgsqrpn aioedbjlfhckmgsqrpn aioedbjlfhckmgsqrpn aioedbjlfhckmgsqrpn aiebdjfclghmksqrpon aiebdjfcglhkmsqrpno iaebdjcfghlkmspqrno aiebdjcgfhlkmsqprno aiebdjcgfhlmkspqrno iabedjcgfhmlkpsqrno aibedcjgfhlkmpqsrno aibdcejgfhkmlpqsrno abidcegjfhkmlpsqrno aibdcgjefhkmlpqrsno iadbcgjefhkmlpqrsno iadcbgjefhkmlpqrsno adibcefjhgkmlpsqron adibcejfhgkmlpsqron adibcejfhgkmlpsqorn adbicejfhgkmlponsrq adbicejfhgkmlponrsq dabicejfhgkmlponrqs adibcejfhgkmlponrqs adibcejfghkmlponsqr adibcejfghkmlponqsr adicbejfghkmlponsqr adcbejfgihkmlonprqs abcdejfgihkmlonpqsr abcdejfghiklmonpqr

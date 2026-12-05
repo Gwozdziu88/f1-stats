@@ -18,7 +18,7 @@ RACES = """1|Australian Grand Prix|Albert Park Grand Prix Circuit|Melbourne|Aust
 18|United States Grand Prix|Circuit of the Americas|Austin|USA|2026-10-23|2026-10-25|20:00:00Z||ANT,Mercedes,1:35:16.650|LEC,Ferrari,+13.078|VER,Red Bull,+17.485
 19|Mexico City Grand Prix|Autódromo Hermanos Rodríguez|Mexico City|Mexico|2026-10-30|2026-11-01|20:00:00Z||VER,Red Bull,2:20:28.772|HAM,Ferrari,+0.799|ANT,Mercedes,+4.006
 20|Brazilian Grand Prix|Autódromo José Carlos Pace|São Paulo|Brazil|2026-11-06|2026-11-08|17:00:00Z||NOR,McLaren,1:35:23.504|VER,Red Bull,+14.602|HAD,Red Bull,+24.485
-21|Las Vegas Grand Prix|Las Vegas Strip Street Circuit|Las Vegas|USA|2026-11-20|2026-11-22|04:00:00Z||VER,Red Bull,1:27:39.624|NOR,McLaren,+0.639|PIA,McLaren,+1.529
+21|Las Vegas Grand Prix|Las Vegas Strip Street Circuit|Las Vegas|USA|2026-11-19|2026-11-21|04:00:00Z||VER,Red Bull,1:27:39.624|NOR,McLaren,+0.639|PIA,McLaren,+1.529
 22|Qatar Grand Prix|Lusail International Circuit|Lusail|Qatar|2026-11-27|2026-11-29|16:00:00Z||ANT,Mercedes,1:23:58.209|RUS,Mercedes,+31.476|PIA,McLaren,+33.017
 23|Abu Dhabi Grand Prix|Yas Marina Circuit|Abu Dhabi|UAE|2026-12-04|2026-12-06|13:00:00Z||||"""
 NEWPATHS = {

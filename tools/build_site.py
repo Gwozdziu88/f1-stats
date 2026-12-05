@@ -17,7 +17,9 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          7: ('Race2026_07_Barcelona', 'barcelona'), 8: ('Race2026_08_Austria', 'austria'), 9: ('Race2026_09_Britain', 'great-britain'),
          10: ('Race2026_10_Belgium', 'belgium'), 11: ('Race2026_11_Hungary', 'hungary'), 12: ('Race2026_12_Netherlands', 'netherlands'),
          13: ('Race2026_13_Italy', 'italy'), 14: ('Race2026_14_Madrid', 'madrid'), 15: ('Race2026_15_Azerbaijan', 'azerbaijan'),
-         16: ('Race2026_16_Malaysia', 'malaysia'), 17: ('Race2026_17_Singapore', 'singapore')}
+         16: ('Race2026_16_Malaysia', 'malaysia'), 17: ('Race2026_17_Singapore', 'singapore'),
+         18: ('Race2026_18_USA', 'united-states'), 19: ('Race2026_19_Mexico', 'mexico'), 20: ('Race2026_20_Brazil', 'sao-paulo'),
+         21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar')}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 

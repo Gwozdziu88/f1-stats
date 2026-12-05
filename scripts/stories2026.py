@@ -145,3 +145,46 @@ STORIES.update({
  ],
  wiki="https://en.wikipedia.org/wiki/2026_Singapore_Grand_Prix"),
 })
+
+STORIES.update({
+18: dict(
+ sub="Antonelli wins from pole on a one-stop strategy, one step from the title",
+ paras=[
+ "Antonelli could have clinched the title in Austin, but only with a win, Hamilton outside the top four and Russell ninth or lower. Mercedes started him on mediums from pole, while Verstappen alongside him and both Ferraris started on softs.",
+ "Antonelli kept the lead and had Verstappen covered in the first stint. Most of the field stopped twice, but Antonelli made his only stop on lap 24 and rejoined fourth, with the cars ahead still to stop again. Verstappen fought gear-shift problems early on and lost time with a slow second stop on lap 32, and Antonelli passed Leclerc soon after to retake the lead.",
+ "Leclerc then passed Verstappen for second but could not close the gap. Antonelli won from Leclerc and Verstappen for his ninth win of the season, with Hamilton fourth and Norris fifth. Because Hamilton and Russell finished high enough, the title fight went on to Mexico, where Russell had to win to stay in it.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_United_States_Grand_Prix"),
+19: dict(
+ sub="Verstappen wins a red-flagged race, and third place makes Antonelli F1's youngest champion",
+ paras=[
+ "Hamilton started from pole and Verstappen from fifth. Hamilton and Leclerc clashed, and Leclerc was given a five-second penalty; Red Bull timed Verstappen's stop to match Leclerc's, and Verstappen came out ahead to take the net lead. Ryo Hirakawa made his debut for Haas.",
+ "On lap 44 Valtteri Bottas's Cadillac suffered a suspension failure and hit the barrier hard at the first corner. He walked away, but the race was red-flagged and restarted from a standing start with Verstappen ahead of Leclerc, Hamilton, Antonelli, Norris and Russell. Leclerc said afterwards he had wanted to give the place back to Hamilton, but Verstappen got between them.",
+ "A Safety Car for a collision between Arvid Lindblad and Oscar Piastri set up a final sprint with nine laps to go. Verstappen held off Hamilton by 0.799 seconds, and Antonelli passed Leclerc for third, enough to become world champion at 20 years and 68 days. Piastri's 10-second penalty for the collision dropped him out of the points, and Hirakawa scored a point on his debut.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix"),
+20: dict(
+ sub="Norris masters a wet-dry-wet race, Verstappen climbs from 21st to second, and Mercedes take the constructors' title",
+ paras=[
+ "Rain shaped the São Paulo Grand Prix from the start, and the track went from wet to dry and back to rain in the final laps. Norris started from pole, while Verstappen lined up 21st and Valtteri Bottas did not start.",
+ "New champion Antonelli led for a while before spinning out of the lead in the slippery conditions, which handed it to Norris. Verstappen charged through the field in the wet, and Hadjar ran near the front all race.",
+ "Norris won by 14.6 seconds from Verstappen, with Hadjar third for a Red Bull double podium. Antonelli let the faster Russell through, and their fourth and fifth places sealed the constructors' championship for Mercedes. Leclerc came from 14th to eighth, and Hamilton finished ninth after a late spin.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_S%C3%A3o_Paulo_Grand_Prix"),
+21: dict(
+ sub="Verstappen survives 35 lead changes on the Strip to win in Las Vegas for the third time",
+ paras=[
+ "The race ran on Saturday night. Alex Albon did not start after his brakes overheated and were damaged on the way to the grid. Verstappen led from pole, and Red Bull twice told Hadjar to back off when he moved up to second.",
+ "The slipstream on the long straights was so strong that the lead changed hands 35 times, most of them in the middle of a lap, so the lap-by-lap chart shows far fewer. Russell and Antonelli took turns at the front, and Verstappen kept passing them back while managing his battery energy. A collision between Sergio Pérez and Haas's Rafael Câmara brought out the Safety Car and ended Pérez's race, and the two Ferraris collided; Hamilton and Leclerc both got 10-second penalties.",
+ "Both Mercedes fell away from the podium in the final laps, and Verstappen won by 0.639 seconds from Norris, with Piastri third from 17th on the grid. Russell finished ninth after Carlos Sainz passed him, and Norris called it the most chaotic race in Formula 1 history.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Las_Vegas_Grand_Prix"),
+22: dict(
+ sub="Antonelli takes his tenth win after debris damage costs Russell the lead",
+ paras=[
+ "Russell started from pole and led Antonelli away. Arvid Lindblad went off on the first lap and damaged his floor; he retired later, and debris from his car brought out a Virtual Safety Car on lap 11. Hadjar also picked up damage on lap 1.",
+ "Antonelli chased Russell and closed an eight-second gap to under a second, even after Toto Wolff told him on the radio that there had been enough racing. A piece of polystyrene, possibly from Lindblad's off, had lodged in Russell's car, and Mercedes needed a longer stop to clear it. That handed Antonelli the lead.",
+ "Antonelli won by 31.5 seconds from Russell, with Piastri third; Antonelli had offered to give the win back to Russell, but the team did not take it. Verstappen's fourth place secured second in the championship. Both Aston Martins retired.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Qatar_Grand_Prix"),
+})

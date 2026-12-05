@@ -114,3 +114,30 @@ VIDEOS.update({
     ('Poland', 'MG', MG, 'Verstappen niepokonany / Hamilton pod obserwacją lekarzy / Poważne rozmowy w McLarenie', '11 Oct · 17:01 · in Polish', YT + 'OzjQdfs9M2c'),
     ('Poland', 'MS', MS, 'Sokolim Okiem #168: F1 w Afryce, Kimi o krok od tytułu', '14 Oct · 30:13 · in Polish (Singapore after the Africa topic)', YT + '3S5e3eqZOno')]},
 })
+
+# Rounds 18-22 (found 5 Dec 2026). Lollipopman made no episodes for these races; Sokolim Okiem had none about São Paulo or Qatar (#174 previews Abu Dhabi).
+VIDEOS.update({
+18: {'highlights': (YT + 'srLm23RUAH0', '8:03 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Antonelli (prawie) mistrzem świata. Hamilton pukał do Red Bulla! Czemu Russell przegrał', 'Live after the race, 25 Oct · 58:28 · in Polish', YT + 'a4sosoSDyBg'),
+    ('Poland', 'MJ', MJ, 'Alonso wściekły na poziom kierowców | Co się stało na starcie? | Antonelli zaraz to zrobi!', '26 Oct · 20:14 · in Polish', YT + 'ZP9Nxrt5TbE'),
+    ('Poland', 'MG', MG, 'Verstappen: To niedopuszczalne! / Russell wytrzyma presję? / Alonso krytykuje Albona', '26 Oct · 26:32 · in Polish', YT + 'fqGEKd6IG4I'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #170: Jeszcze dwa punkty', '28 Oct · 28:12 · in Polish', YT + 'M8KS-jFOGTs')]},
+19: {'highlights': (YT + 'tIiRK7hKScU', '8:08 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula1: GP Meksyku – płacze Hamiltona, mistrzostwo Antonellego, zmarnowana przewaga Ferrari', 'Live after the race, 1 Nov · 1:05:44 · in Polish', YT + 'qk4pCJre52U'),
+    ('Poland', 'MJ', MJ, 'Hamilton atakuje Leclerca! | Antonelli napisał historię. | “Rękoczynów nie było” - Haas szokuje', '2 Nov · 25:23 · in Polish', YT + 'KddGmlct0TQ'),
+    ('Poland', 'MG', MG, 'Hamilton oburzony jazdą Leclerca / Mamy najmłodszego mistrza / Russell mocno przeżywa porażkę', '2 Nov · 28:26 · in Polish', YT + 'hOEQxb6BCec'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #171: Nowy mistrz świata, GP MAXyku, zamieszanie w Ferrari i Haasie', '4 Nov · 36:46 · in Polish', YT + '4h1sNwU-dPg')]},
+20: {'highlights': (YT + 'lkb5kqDJYXk', '8:12 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Mercedes – mistrzowie mimo woli. Czemu Kubica zostawia żółte Ferrari. Odlot Toto Wolffa', 'Live after the race, 8 Nov · 1:01:59 · in Polish', YT + 'X-hGqNrbtbM'),
+    ('Poland', 'MJ', MJ, 'Kubica odchodzi - zespół milczał | Leclerc z karą! | Zaskakująca wypowiedź Verstappena', '9 Nov · 23:54 · in Polish', YT + 'vS-rfVP-91w'),
+    ('Poland', 'MG', MG, 'Tajemniczy milion Vasseura / Kimi walczy z bolidem / Bearman negocjuje z Ferrari', '9 Nov · 24:53 · in Polish', YT + 'AiFqTFlOeDg')]},
+21: {'highlights': (YT + 'Vyk_6bNm7lo', '8:14 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Yoyo racing jest OK! Leclerc przesadził. Russell zaorany.  Max pokazał, kto rządzi w F1', 'Live after the race, 22 Nov · 1:14:12 · in Polish', YT + 'SnHfxz7s2U0'),
+    ('Poland', 'MJ', MJ, 'Vasseur wściekły na Leclerca. Verstappen wyśmiewa Russella. Dziwne GP w Vegas!', '22 Nov · 23:11 · in Polish', YT + 'JwDeVyfN7bE'),
+    ('Poland', 'MG', MG, 'Verstappen: George nie dorasta do mojego poziomu / Vasseur wściekły na Leclerka', '22 Nov · 26:44 · in Polish', YT + 'o3udsSWESGE'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #173: Szaleństwo w Las Vegas, konflikty, przyspieszony powrót V8', '25 Nov · 48:05 · in Polish', YT + 'vVL1kcys_Ag')]},
+22: {'highlights': (YT + 'G_FfByX4QBI', '8:10 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Powrót dominacji Mercedesa! Wszystkie kolizje Russella z Verstappenem. George skończony?', 'Live after the race, 29 Nov · 1:11:39 · in Polish', YT + 'W_EiYpwFTwY'),
+    ('Poland', 'MJ', MJ, 'Dobroć vs kalkulacja Kimiego | Leclerc chciał wyjaśnień | Żenujący wyścig', '29 Nov · 21:37 · in Polish', YT + 'z6POLxgGhMA'),
+    ('Poland', 'MG', MG, 'Pech Russella / Bezsensowna jazda Leclerca / Uszkodzenia Maxa', '29 Nov · 24:56 · in Polish', YT + '9dbMgu8gzbU')]},
+})

@@ -1,0 +1,225 @@
+INFO=Mexico City Grand Prix|Autódromo Hermanos Rodríguez|Mexico City|Mexico|2026-11-01|20:00:00Z
+RES
+1|VER|max_verstappen|Max|Verstappen|Red Bull|5|71|Finished|25|2:20:28.772|2|50|1:19.328
+2|HAM|hamilton|Lewis|Hamilton|Ferrari|1|71|Finished|18|+0.799|1|50|1:19.268
+3|ANT|antonelli|Andrea Kimi|Antonelli|Mercedes|4|71|Finished|15|+4.006|3|64|1:19.427
+4|LEC|leclerc|Charles|Leclerc|Ferrari|3|71|Finished|12|+10.707|5|64|1:19.851
+5|NOR|norris|Lando|Norris|McLaren|6|71|Finished|10|+11.778|4|50|1:19.800
+6|RUS|russell|George|Russell|Mercedes|2|71|Finished|8|+12.263|6|51|1:20.147
+7|LAW|lawson|Liam|Lawson|RB F1 Team|22|71|Finished|6|+20.899|10|50|1:20.713
+8|BOR|bortoleto|Gabriel|Bortoleto|Audi|13|71|Finished|4|+22.041|14|55|1:20.872
+9|HAD|hadjar|Isack|Hadjar|Red Bull|7|71|Finished|2|+22.503|7|43|1:20.244
+10|HIR|ryo_hirakawa|Ryo|Hirakawa|Haas F1 Team|18|71|Finished|1|+25.373|15|71|1:20.984
+11|ALB|albon|Alexander|Albon|Williams|16|71|Finished|0|+27.562|17|50|1:21.114
+12|SAI|sainz|Carlos|Sainz|Williams|15|71|Finished|0|+28.638|19|51|1:21.339
+13|PIA|piastri|Oscar|Piastri|McLaren|12|71|Finished|0|+29.475|9|52|1:20.690
+14|HUL|hulkenberg|Nico|Hülkenberg|Audi|10|71|Finished|0|+29.977|11|70|1:20.732
+15|COL|colapinto|Franco|Colapinto|Alpine F1 Team|11|71|Finished|0|+30.204|12|50|1:20.750
+16|PER|perez|Sergio|Pérez|Cadillac F1 Team|20|71|Finished|0|+30.695|18|50|1:21.256
+17|GAS|gasly|Pierre|Gasly|Alpine F1 Team|9|71|Finished|0|+51.483|13|50|1:20.754
+18|LIN|arvid_lindblad|Arvid|Lindblad|RB F1 Team|8|58|Retired|0||8|50|1:20.555
+19|BEA|bearman|Oliver|Bearman|Haas F1 Team|14|47|Retired|0||16|43|1:21.068
+20|BOT|bottas|Valtteri|Bottas|Cadillac F1 Team|21|42|Retired|0||20|33|1:22.487
+21|STR|stroll|Lance|Stroll|Aston Martin|19|5|Retired|0||22|2|1:23.696
+22|ALO|alonso|Fernando|Alonso|Aston Martin|17|5|Retired|0||21|2|1:23.544
+Q
+1|HAM|1:17.341|1:16.953|1:16.514
+2|RUS|1:17.659|1:17.027|1:16.523
+3|LEC|1:17.506|1:16.944|1:16.633
+4|VER|1:17.942|1:16.876|1:16.692
+5|ANT|1:17.918|1:17.133|1:16.707
+6|NOR|1:17.733|1:16.728|1:16.824
+7|HAD|1:17.385|1:17.047|1:16.900
+8|LIN|1:18.210|1:17.135|1:17.117
+9|GAS|1:18.194|1:17.278|1:17.153
+10|HUL|1:17.868|1:17.306|
+11|COL|1:18.517|1:17.640|
+12|PIA|1:17.659|1:17.646|
+13|BOR|1:17.727|1:17.680|
+14|BEA|1:18.083|1:18.083|
+15|SAI|1:18.521|1:18.885|
+16|ALB|1:18.630||
+17|ALO|1:18.908||
+18|HIR|1:18.958||
+19|STR|1:19.072||
+20|PER|1:19.105||
+21|BOT|1:19.852||
+22|LAW|||
+P
+ALO|1|3|14:07:48|23.958
+STR|1|3|14:07:50|27.180
+HAD|1|7|14:13:49|23.989
+LAW|1|11|14:19:40|22.855
+GAS|1|17|14:27:47|22.965
+ALB|1|18|14:29:20|22.012
+PIA|1|26|14:39:52|22.681
+LEC|1|27|14:40:49|28.706
+VER|1|27|14:40:54|22.466
+HAM|1|28|14:42:19|22.734
+PER|1|30|14:46:03|28.905
+BOT|1|30|14:46:28|26.712
+HUL|1|31|14:47:04|21.929
+RUS|1|33|14:49:13|33.926
+COL|1|34|14:51:07|23.343
+LIN|1|35|14:52:22|22.823
+HIR|1|35|14:53:04|22.876
+SAI|1|36|14:54:24|22.572
+BOR|1|38|14:56:50|22.546
+NOR|1|39|14:57:25|24.708
+BEA|1|40|14:59:30|22.590
+HAD|2|41|15:01:02|22.611
+ALB|2|41|15:01:26|25.430
+LAW|2|42|15:02:34|22.581
+ANT|1|43|15:02:42|23.738
+HAM|2|44|15:04:19|23.806
+HIR|2|43|15:04:29|23.802
+PER|2|43|15:04:42|24.123
+RUS|2|44|15:04:50|22.264
+PIA|2|44|15:05:05|24.559
+GAS|2|44|15:05:39|22.833
+VER|2|45|15:06:29|38:34.937
+LEC|2|45|15:06:31|38:35.839
+LAW|3|44|15:06:33|36:31.626
+SAI|2|44|15:06:34|36:32.428
+ANT|2|45|15:06:36|38:35.345
+HAM|3|45|15:06:39|38:29.683
+NOR|2|45|15:06:42|38:32.404
+HIR|3|44|15:06:50|36:18.936
+ALB|3|44|15:06:54|36:21.874
+PER|3|44|15:06:59|36:12.945
+RUS|3|45|15:07:03|38:15.360
+LIN|2|45|15:07:19|38:04.660
+PIA|3|45|15:07:29|37:52.092
+COL|2|45|15:07:32|37:54.575
+HUL|2|45|15:07:39|37:52.902
+BEA|2|45|15:07:46|37:48.492
+BOR|2|45|15:07:50|37:50.027
+GAS|3|45|15:07:54|37:36.225
+HAD|3|45|15:07:57|37:45.561
+LAW|4|45|15:44:44|1:00.513
+SAI|3|45|15:44:48|58.647
+HIR|4|45|15:44:50|57.345
+PER|4|45|15:44:53|57.051
+ALB|4|45|15:44:57|54.818
+HUL|3|59|16:06:33|34.546
+PER|5|59|16:06:38|29.847
+HIR|5|59|16:06:40|22.971
+S
+LAW|1|MEDIUM|1|1
+HIR|1|MEDIUM|1|1
+ALO|1|SOFT|1|3
+STR|1|SOFT|1|3
+STR|2|UNKNOWN|4|5
+ALO|2|SOFT|4|5
+HAD|1|SOFT|1|7
+GAS|1|SOFT|1|17
+ALB|1|SOFT|1|18
+PIA|1|SOFT|1|26
+LEC|1|SOFT|1|27
+VER|1|MEDIUM|1|27
+HAM|1|SOFT|1|28
+PER|1|SOFT|1|30
+BOT|1|SOFT|1|30
+HUL|1|MEDIUM|1|31
+RUS|1|SOFT|1|33
+COL|1|MEDIUM|1|34
+LIN|1|SOFT|1|35
+SAI|1|SOFT|1|36
+BOR|1|MEDIUM|1|38
+NOR|1|SOFT|1|39
+BEA|1|SOFT|1|40
+HAD|2|MEDIUM|8|41
+ALB|2|SOFT|19|41
+LAW|2|SOFT|2|42
+ANT|1|SOFT|1|43
+BOT|2|MEDIUM|31|42
+HAM|2|MEDIUM|29|44
+HIR|2|SOFT|2|43
+PER|2|MEDIUM|31|43
+RUS|2|MEDIUM|34|44
+PIA|2|MEDIUM|27|44
+GAS|2|MEDIUM|18|44
+VER|2|SOFT|28|45
+LEC|2|MEDIUM|28|45
+LAW|3|SOFT|43|44
+SAI|2|MEDIUM|37|44
+ANT|2|MEDIUM|44|45
+HAM|3|SOFT|45|45
+NOR|2|MEDIUM|40|45
+HIR|3|SOFT|44|44
+ALB|3|MEDIUM|42|44
+PER|3|SOFT|44|44
+RUS|3|SOFT|45|45
+LIN|2|MEDIUM|36|45
+PIA|3|SOFT|45|45
+COL|2|SOFT|35|45
+HUL|2|SOFT|32|45
+BEA|2|MEDIUM|41|45
+BOR|2|SOFT|39|45
+GAS|3|SOFT|45|45
+HAD|3|SOFT|42|45
+LAW|4|SOFT|45|45
+SAI|3|SOFT|45|45
+HIR|4|SOFT|45|45
+PER|4|SOFT|45|45
+ALB|4|SOFT|45|45
+BEA|3|SOFT|46|47
+LIN|3|SOFT|46|58
+HUL|3|SOFT|46|59
+PER|5|SOFT|46|59
+HIR|5|SOFT|46|59
+VER|3|SOFT|46|71
+HAM|4|SOFT|46|71
+ANT|3|SOFT|46|71
+LEC|3|SOFT|46|71
+NOR|3|SOFT|46|71
+RUS|4|SOFT|46|71
+PIA|4|SOFT|46|71
+COL|3|SOFT|46|71
+LAW|5|SOFT|46|71
+GAS|4|SOFT|46|71
+BOR|3|SOFT|46|71
+HAD|4|SOFT|46|71
+HIR|6|SOFT|60|71
+ALB|5|SOFT|46|71
+SAI|4|SOFT|46|71
+HUL|4|SOFT|60|71
+PER|6|SOFT|60|71
+DS
+1|ANT|Andrea Kimi Antonelli|380|9|Mercedes
+2|VER|Max Verstappen|261|3|Red Bull
+3|HAM|Lewis Hamilton|259|1|Ferrari
+4|RUS|George Russell|250|3|Mercedes
+5|LEC|Charles Leclerc|245|1|Ferrari
+6|NOR|Lando Norris|221|2|McLaren
+7|PIA|Oscar Piastri|144|0|McLaren
+8|HAD|Isack Hadjar|107|0|Red Bull
+9|LAW|Liam Lawson|83|0|Red Bull
+10|GAS|Pierre Gasly|42|0|Alpine F1 Team
+11|LIN|Arvid Lindblad|38|0|RB F1 Team
+12|COL|Franco Colapinto|27|0|Alpine F1 Team
+13|BEA|Oliver Bearman|23|0|Haas F1 Team
+14|BOR|Gabriel Bortoleto|14|0|Audi
+15|HUL|Nico Hülkenberg|13|0|Audi
+16|OCO|Esteban Ocon|7|0|Haas F1 Team
+17|ALO|Fernando Alonso|7|0|Aston Martin
+18|SAI|Carlos Sainz|7|0|Williams
+19|ALB|Alexander Albon|5|0|Williams
+20|TSU|Yuki Tsunoda|1|0|RB F1 Team
+21|HIR|Ryo Hirakawa|1|0|Haas F1 Team
+22|STR|Lance Stroll|0|0|Aston Martin
+23|BOT|Valtteri Bottas|0|0|Cadillac F1 Team
+24|PER|Sergio Pérez|0|0|Cadillac F1 Team
+CS
+1|Mercedes|630|12
+2|Ferrari|504|2
+3|Red Bull|382|3
+4|McLaren|365|2
+5|RB F1 Team|108|0
+6|Alpine F1 Team|69|0
+7|Haas F1 Team|31|0
+8|Audi|27|0
+9|Williams|12|0
+10|Aston Martin|7|0
+11|Cadillac F1 Team|0|0
+L dabcfroemnhsqpkltjvugi dabcfroemnhsqpkltjvugi dabcfroemnhsqpkltjgivu dabcfroemnhsqpkltjgivu dabcfreomnhsqpkljgtiuv dabcfreomnhsqpkljgit dabcferomnhsqpkljgit dabcfermonhsqpkljgti dabcfermonhsqpkljgti dabcfermonhsqpkljgti dabcfermonhsqpkljgti dabcfemronhsqpkljtig dabcfemronhsqpkljitg dabcfemronhsqpkljitg dabcfemronhsqpkljitg dabcfemronhsqpkljitg dabcfemronhsqpkljitg dabcfemronhsplkjiqgt dabcfemronshplijqgtk dabcfemronshplijqgtk dabcfemronshplijqgtk dabcfemronshplijqgkt dabcfemronshpliqjgkt dabcfemronshpliqjgkt dabcfemronshpliqgjkt dabcfemronshpilqgjkt dbacferonshmpiqlgjkt cbfeadronshmpiqlgjkt cfeadbronsmhiqplgjkt cfeadbronsmhiqglpjkt cfeadbrosmnhiqgljkpt cfeadbrosmhiqngljkpt cefadbromshiqngljkpt ceadbrfomshiqngljkpt ceadbrfmshiqonglkjpt ceadbfmshriqonglkjpt ceadbfmshriqongkljpt ceadbfmsrhioqngkljpt cadebfmsrioqnghkljpt cadbefmsrioqnghkljpt cadbefmroiqngshkljpt cadbefmroqngshiljpkt cadbefmroqnshigljpk adbcefmroqnshigljkp adcbefrmonshqigljpk adbcefmroqnshigljpk abdcefrmoqghkpnlijs abcdefrmoqghkpnilj abcdefrmoqghkpnilj abcdefrmoqghkpinlj abcdefrmoqghkpinlj abcdefrmoqghkpinlj abcdefrmoqghkpinlj abcdefrmoqghkipnlj abcdefrmoqghkinplj abcdefrmoqghkinplj abcdefrmoqghkinplj abcdefrmoqghkinplj abcdefmoqghkinlpj abcdefmoqghkiljnp abcdefmoqghkiljnp abcdefmoqghkiljnp abcdefmogqhikljnp abcdefmogqhikljnp abcdefmogqhikljnp abcdefmogqhikljnp abcdefmogqhikjlnp abcdefmogqhikjlnp abcdefmogqhikjlnp abcdefmogqhijklnp abcdefmogqhijklnp
