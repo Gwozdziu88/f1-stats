@@ -20,7 +20,8 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          16: ('Race2026_16_Malaysia', 'malaysia'), 17: ('Race2026_17_Singapore', 'singapore'),
          18: ('Race2026_18_USA', 'united-states'), 19: ('Race2026_19_Mexico', 'mexico'), 20: ('Race2026_20_Brazil', 'sao-paulo'),
          21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar')}
-URL = {'Main': '/', 'Season2026': '/2026'}
+URL = {'Main': '/', 'Season2026': '/2026', 'DriverPiastri': '/drivers/oscar-piastri'}
+BLOBS = {'6263d36a4bd1a141d93b01a6085eda90': '/img/piastri-helmet-2024.webp'}  # canvas uploads -> files in static/img
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 
 FONTS = """<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -219,6 +220,18 @@ def season(name):
                 'All 23 rounds of the 2026 season with podiums, winners and race pages.')
 
 
+def driver(name, desc):
+    s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    title, helmet, body, script = split_page(s)
+    b = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: BLOBS[m.group(1)], body)
+    # no portrait photo on the live site yet: drop the canvas placeholder note and its dashed frame, keep the badge
+    b = re.sub(r'<span style="font-size: 13px; text-align: center; padding: 0 20px">Photo: Getty Images embed<br>\(loads on the live site, with photographer credit\)</span>\n?', '', b)
+    b = b.replace('background: #f5f5f7; border: 2px dashed #d2d2d7;', 'background: #f5f5f7;')
+    b = fix_links(b)
+    check(name, b)
+    return page(title + ' · Pit Lane Archive', helmet, b, '', desc)
+
+
 def home():
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     from season2026_data import RACES as R
@@ -243,6 +256,9 @@ def build():
     os.makedirs(os.path.join(OUT, '2026'), exist_ok=True)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home())
     open(os.path.join(OUT, '2026.html'), 'w', encoding='utf-8').write(season('Season2026'))
+    os.makedirs(os.path.join(OUT, 'drivers'), exist_ok=True)
+    open(os.path.join(OUT, 'drivers', 'oscar-piastri.html'), 'w', encoding='utf-8').write(
+        driver('DriverPiastri', 'Oscar Piastri: career numbers, junior titles, F1 highlights and his helmet.'))
     for f, slug in RACES.values():
         open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(race(f))
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
