@@ -8,15 +8,18 @@ TEAMNAME = {'RB F1 Team':'Racing Bulls','Alpine F1 Team':'Alpine','Haas F1 Team'
 TYRE = {'SOFT':'#E8202A','MEDIUM':'#FFD12E','HARD':'#FFFFFF','INTERMEDIATE':'#3FB24A','WET':'#1F6FD1'}
 TYRENAME = {'SOFT':'Soft','MEDIUM':'Medium','HARD':'Hard','INTERMEDIATE':'Intermediate','WET':'Wet'}
 GREY = '#C7C7CC'
-REDFLAG = {6, 12}
+REDFLAG = {6, 12, 13}
+# stops made behind the Safety Car whose pit lane times are far below any green-flag stop: listed, but kept out of the fastest time
+SCSTOPS = {15: {36}}
 # drive-through penalties: Jolpica lists them as pit stops (checked against race reports)
 DRIVETHROUGH = {(4, 'BOT', 30), (12, 'LIN', 5), (12, 'COL', 8)}
-GARAGE = {(1,'ALO',13):'garage, then rejoined', (1,'STR',34):'garage, then rejoined', (1,'STR',11):'', (1,'STR',26):''}
+GARAGE = {(16,'PIA',2):'', (16,'BOR',2):'', (16,'HUL',2):'', (16,'STR',2):'', (1,'ALO',13):'garage, then rejoined', (1,'STR',34):'garage, then rejoined', (1,'STR',11):'', (1,'STR',26):''}
 PITNOTE = {1: 'Aston Martin really did park both cars in the garage for checks and adjustments, then sent them back out: Alonso spent about 16 minutes inside before rejoining (he retired for good after 21 laps), and Stroll about 18 minutes before going back out to finish 15 laps down.',
-           6: 'They include the time cars sat in the pit lane while the race was red-flagged, plus the restart procedure.'}
+           6: 'They include the time cars sat in the pit lane while the race was red-flagged, plus the restart procedure.',
+           16: 'On lap 2 Piastri, Bortoleto, Stroll and Hülkenberg changed to intermediates while the race was being restarted after a lap behind the Safety Car, so their times are not comparable with normal stops.'}
 def fmt_long(sv): return f'{int(sv//60)} min'
-START_OVERRIDE = {4: '17:00:00Z'}  # Miami 2026 started 3 hours early because of storms; Jolpica still has the planned time
-TZ = {'Australia':11,'Monaco':2,'UK':1,'China':8,'Japan':9,'USA':-4,'Canada':-4,'Spain':2,'Austria':2,'Belgium':2,'Hungary':2,'Netherlands':2}
+START_OVERRIDE = {4: '17:00:00Z', 16: '08:33:00Z'}  # Miami 2026 started 3 hours early because of storms; Jolpica still has the planned time
+TZ = {'Australia':11,'Monaco':2,'UK':1,'China':8,'Japan':9,'USA':-4,'Canada':-4,'Spain':2,'Austria':2,'Belgium':2,'Hungary':2,'Netherlands':2,'Italy':2,'Azerbaijan':4,'Malaysia':8,'Singapore':8}
 SPRINTS = [int(l.split('|')[0]) for l in SEASON.splitlines() if l.split('|')[8] == 'S']
 NROUNDS = len(SEASON.splitlines())
 
@@ -117,7 +120,8 @@ def build(r, videos=None):
     pits = d['P']
     normal = [p for p in pits if secs(p[4]) < 60]
     odd = {(p[0], p[1]) for p in normal if (r, p[0], int(p[2])) in DRIVETHROUGH}  # no tyre change: not a pit stop
-    normal = [p for p in normal if (p[0], p[1]) not in odd]
+    scs = {(p[0], p[1]) for p in normal if int(p[2]) in SCSTOPS.get(r, ())}
+    normal = [p for p in normal if (p[0], p[1]) not in odd | scs]
     fp = min(normal, key=lambda p: secs(p[4]))
     tiles = (tile('Laps led', f'{ledl[0][0]} {ledl[0][1]}', ledtxt if len(ledl) > 1 else 'Led every lap')
              + tile('Biggest gain', f'{gain["code"]} +{(gain["grid"] or N)-gain["pos"]}', f'P{gain["grid"] or N} on the grid to P{gain["pos"]}')
@@ -213,7 +217,7 @@ def build(r, videos=None):
         before = next((s for s in sl if after and s[0] == after[0]-1), None)
         bc = before[1] if before else None; ac = after[1] if after else None
         sv = secs(dur)
-        why = (' (under the red flag)' if sv > 600 and r in REDFLAG else (f' (in the garage for {fmt_long(sv)})' if sv >= 60 else ''))
+        why = (' (under the red flag)' if sv > 600 and r in REDFLAG else (f' (in the garage for {fmt_long(sv)})' if sv >= 60 and GARAGE.get((r, c, lap)) != '' else ''))
         txt = f'{c} pit stop {stop}, lap {lap}: {TYRENAME.get(bc, "unknown")} → {TYRENAME.get(ac, "unknown")}' + why
         PITS.append(dict(t=txt, x=round(X(lap)/W*100, 3), y=round(Y(POS[(c, lap)])/H*100, 3), s=14 if D[c]['pos'] <= 3 else 12,
                          l=TYRE.get(bc, GREY), r=TYRE.get(ac, GREY), d=c))
@@ -294,13 +298,15 @@ def build(r, videos=None):
         sv = secs(dur); tot[c] = tot.get(c, 0)+sv; v = D[c]
         best = (c, stop) == (fp[0], fp[1])
         long_ = sv >= 60
-        tag = ('red flag' if sv > 600 and r in REDFLAG else (GARAGE.get((r, c, int(lap)), 'in the garage') if long_ else ('drive-through penalty' if (c, stop) in odd else '')))
+        tag = ('red flag' if sv > 600 and r in REDFLAG else (GARAGE.get((r, c, int(lap)), 'in the garage') if long_ else ('drive-through penalty' if (c, stop) in odd else ('behind the Safety Car' if (c, stop) in scs else ''))))
         dshow = dur + (f' <span style="font-size: 12px; color: #6e6e73; background: #f5f5f7; border-radius: 6px; padding: 2px 6px; margin-left: 4px">{tag}</span>' if tag else '')
         tt = tot[c]; ttxt = f'{tt:.3f}' if tt < 60 else f'{int(tt//60)}:{tt%60:06.3f}'
         prow += f'<tr><td style="{TD}">{stop}</td><td style="{TD}"><span style="display: inline-flex; align-items: center; gap: 10px">{badge(c,28,10)}<span style="font-weight: 500">{E(v["name"])}</span></span></td><td style="{TD}; color: #424245">{tname(v["team"])}</td><td style="{TD}; text-align: center">{lap}</td><td style="{TD}; font-variant-numeric: tabular-nums; color: #424245">{tod}</td><td style="{TD}; font-variant-numeric: tabular-nums{"; font-weight: 700; color: #6b2bd9" if best else ""}">{dshow}</td><td style="{TD}; text-align: right; font-variant-numeric: tabular-nums">{ttxt}</td></tr>\n'
     pnote = ''
     if any(secs(p[4]) >= 60 for p in pits):
-        pnote = f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">Times over a minute are not normal stops. {PITNOTE.get(r, "They include time in the garage.")} They are left out of the fastest pit lane time.</p>\n'
+        pnote = f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">Times over a minute are not normal stops. {PITNOTE.get(r, "They include the time cars sat in the pit lane while the race was red-flagged." if r in REDFLAG else "They include time in the garage.")} They are left out of the fastest pit lane time.</p>\n'
+    if scs:
+        pnote += f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">Stops marked “behind the Safety Car” were all made on lap{"s" if len(SCSTOPS[r]) > 1 else ""} {", ".join(map(str, sorted(SCSTOPS[r])))} and show pit lane times several seconds shorter than any stop at racing speed, which looks like a quirk of the timing data. They are left out of the fastest pit lane time.</p>\n'
     if odd:
         pnote += f'<p style="margin: -4px 0 16px; font-size: 14px; color: #6e6e73">A drive-through penalty is a pass through the pit lane without stopping, so it is listed here but left out of the fastest pit lane time.</p>\n'
     pvb = ''
@@ -472,7 +478,7 @@ JS = r"""class Component extends DCLogic {
 }"""
 
 if __name__ == '__main__':
-    NAMES = {1: 'Race2026_01_Australia', 2: 'Race2026_02_China', 3: 'Race2026_03_Japan', 4: 'Race2026_04_Miami', 5: 'Race2026_05_Canada', 6: 'Race2026_06_Monaco', 7: 'Race2026_07_Barcelona', 8: 'Race2026_08_Austria', 9: 'Race2026_09_Britain', 10: 'Race2026_10_Belgium', 11: 'Race2026_11_Hungary', 12: 'Race2026_12_Netherlands'}
+    NAMES = {1: 'Race2026_01_Australia', 2: 'Race2026_02_China', 3: 'Race2026_03_Japan', 4: 'Race2026_04_Miami', 5: 'Race2026_05_Canada', 6: 'Race2026_06_Monaco', 7: 'Race2026_07_Barcelona', 8: 'Race2026_08_Austria', 9: 'Race2026_09_Britain', 10: 'Race2026_10_Belgium', 11: 'Race2026_11_Hungary', 12: 'Race2026_12_Netherlands', 13: 'Race2026_13_Italy', 14: 'Race2026_14_Madrid', 15: 'Race2026_15_Azerbaijan', 16: 'Race2026_16_Malaysia', 17: 'Race2026_17_Singapore'}
     try:
         from videos2026 import VIDEOS
     except ImportError:

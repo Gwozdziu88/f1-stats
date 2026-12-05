@@ -30,7 +30,7 @@ def detail(f):
                    f'<span style="width: 30px; height: 30px; border-radius: 50%; background: {col}; color: {ink(col)}; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex: none">{c}</span>'
                    f'<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 700">{c}</span><span style="font-size: 12px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap">{t2}</span></span></div>')
         body=f'<div style="display: flex; gap: 8px">{pods}</div>'
-        RP={'1':'Race2026_01_Australia','2':'Race2026_02_China','3':'Race2026_03_Japan','4':'Race2026_04_Miami','5':'Race2026_05_Canada','7':'Race2026_07_Barcelona','8':'Race2026_08_Austria','10':'Race2026_10_Belgium','11':'Race2026_11_Hungary','12':'Race2026_12_Netherlands','6':'Race2026_06_Monaco','9':'Race2026_09_Britain'}
+        RP={'1':'Race2026_01_Australia','2':'Race2026_02_China','3':'Race2026_03_Japan','4':'Race2026_04_Miami','5':'Race2026_05_Canada','7':'Race2026_07_Barcelona','8':'Race2026_08_Austria','10':'Race2026_10_Belgium','11':'Race2026_11_Hungary','12':'Race2026_12_Netherlands','13':'Race2026_13_Italy','14':'Race2026_14_Madrid','15':'Race2026_15_Azerbaijan','16':'Race2026_16_Malaysia','17':'Race2026_17_Singapore','6':'Race2026_06_Monaco','9':'Race2026_09_Britain'}
         foot=(f'<a href="{RP[r]}.dc.html" style="font-size: 15px; font-weight: 600">Open race page ›</a>' if r in RP else '<span style="font-size: 14px; color: #8e8e93">Race page coming soon</span>')
     else:
         body=('<div style="display: flex; align-items: center; gap: 14px; background: #EAF3FF; border-radius: 12px; padding: 14px 16px">'

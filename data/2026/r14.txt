@@ -1,0 +1,156 @@
+INFO=Spanish Grand Prix|Madring|Madrid|Spain|2026-09-13|13:00:00Z
+RES
+1|ANT|antonelli|Andrea Kimi|Antonelli|Mercedes|2|57|Finished|25|1:34:23.754|2|57|1:36.030
+2|VER|max_verstappen|Max|Verstappen|Red Bull|3|57|Finished|18|+4.351|5|52|1:36.760
+3|NOR|norris|Lando|Norris|McLaren|1|57|Finished|15|+5.089|4|52|1:36.680
+4|LEC|leclerc|Charles|Leclerc|Ferrari|5|57|Finished|12|+29.116|3|50|1:36.063
+5|RUS|russell|George|Russell|Mercedes|6|57|Finished|10|+29.829|1|49|1:35.587
+6|LAW|lawson|Liam|Lawson|Red Bull|8|57|Finished|8|+1:26.746|6|49|1:36.846
+7|COL|colapinto|Franco|Colapinto|Alpine F1 Team|9|57|Finished|6|+1:34.281|9|52|1:37.321
+8|PIA|piastri|Oscar|Piastri|McLaren|7|57|Finished|4|+1:35.839|7|48|1:37.226
+9|LIN|arvid_lindblad|Arvid|Lindblad|RB F1 Team|10|56|Lapped|2|+10.408|14|40|1:38.211
+10|HUL|hulkenberg|Nico|Hülkenberg|Audi|11|56|Lapped|1|+11.298|11|50|1:38.114
+11|OCO|ocon|Esteban|Ocon|Haas F1 Team|13|56|Lapped|0|+15.143|12|49|1:38.119
+12|GAS|gasly|Pierre|Gasly|Alpine F1 Team|14|56|Lapped|0|+26.152|13|36|1:38.141
+13|BOR|bortoleto|Gabriel|Bortoleto|Audi|12|56|Lapped|0|+28.389|10|50|1:37.837
+14|TSU|tsunoda|Yuki|Tsunoda|RB F1 Team|15|56|Lapped|0|+1:00.163|15|54|1:38.396
+15|ALB|albon|Alexander|Albon|Williams|16|56|Lapped|0|+1:26.212|18|47|1:39.397
+16|BEA|bearman|Oliver|Bearman|Haas F1 Team|22|56|Lapped|0|+1:29.963|8|45|1:37.308
+17|ALO|alonso|Fernando|Alonso|Aston Martin|17|55|Lapped|0|+33.776|16|40|1:39.003
+18|BOT|bottas|Valtteri|Bottas|Cadillac F1 Team|19|54|Lapped|0|+49.246|17|45|1:39.130
+19|SAI|sainz|Carlos|Sainz|Williams|20|43|Retired|0||20|36|1:40.195
+20|PER|perez|Sergio|Pérez|Cadillac F1 Team|18|31|Retired|0||21|16|1:41.116
+21|STR|stroll|Lance|Stroll|Aston Martin|21|12|Retired|0||22|11|1:43.462
+22|HAM|hamilton|Lewis|Hamilton|Ferrari|4|6|Retired|0||19|3|1:39.839
+Q
+1|NOR|1:33.469|1:32.873|1:31.824
+2|ANT|1:33.267|1:32.591|1:31.835
+3|VER|1:33.381|1:32.431|1:31.964
+4|HAM|1:33.531|1:32.710|1:32.013
+5|LEC|1:33.532|1:32.755|1:32.019
+6|RUS|1:33.211|1:32.850|1:32.149
+7|PIA|1:33.829|1:33.204|1:32.294
+8|LAW|1:33.310|1:32.780|1:32.316
+9|COL|1:33.963|1:33.038|1:32.903
+10|LIN|1:34.340|1:33.204|1:33.041
+11|HUL|1:34.417|1:33.223|
+12|BOR|1:33.986|1:33.388|
+13|OCO|1:34.667|1:33.667|
+14|GAS|1:34.246|1:33.753|
+15|TSU|1:34.311|1:34.084|
+16|ALB|1:35.307|1:35.532|
+17|SAI|1:35.312||
+18|ALO|1:35.388||
+19|PER|1:35.913||
+20|BOT|1:38.011||
+P
+ANT|1|14|15:27:29|31.843
+VER|1|14|15:27:37|31.067
+RUS|1|14|15:27:44|30.740
+COL|1|14|15:28:23|31.671
+LIN|1|14|15:28:25|31.848
+OCO|1|14|15:28:27|32.173
+HUL|1|14|15:28:28|31.040
+ALB|1|14|15:28:47|31.158
+PER|1|14|15:28:54|32.217
+ALO|1|14|15:28:58|43.845
+NOR|1|15|15:29:45|35.134
+SAI|1|23|15:44:29|46.367
+RUS|2|28|15:51:33|30.622
+BOT|1|29|15:55:17|31.710
+SAI|2|31|15:58:56|31.428
+BEA|1|33|16:01:05|33.312
+TSU|1|36|16:06:00|31.414
+ALO|2|37|16:08:29|32.002
+PIA|1|42|16:15:01|31.408
+BEA|2|43|16:18:11|31.441
+LAW|1|44|16:18:17|30.972
+BOT|2|43|16:19:49|31.667
+BOR|1|47|16:23:45|30.836
+LEC|1|48|16:23:59|31.319
+GAS|1|55|16:36:47|31.483
+S
+RUS|1|HARD|1|14
+ANT|1|MEDIUM|1|14
+ALB|1|MEDIUM|1|14
+SAI|1|HARD|1|23
+COL|1|MEDIUM|1|14
+ALO|1|HARD|1|14
+GAS|1|HARD|1|55
+BOR|1|HARD|1|47
+PIA|1|HARD|1|42
+NOR|1|MEDIUM|1|15
+STR|1|HARD|1|12
+VER|1|SOFT|1|14
+LEC|1|HARD|1|48
+TSU|1|HARD|1|36
+HUL|1|SOFT|1|14
+BEA|1|HARD|1|33
+PER|1|MEDIUM|1|14
+OCO|1|MEDIUM|1|14
+HAM|1|SOFT|1|6
+LAW|1|HARD|1|44
+LIN|1|MEDIUM|1|14
+BOT|1|HARD|1|29
+ANT|2|HARD|15|57
+VER|2|HARD|15|57
+RUS|2|MEDIUM|15|28
+LIN|2|HARD|15|56
+COL|2|HARD|15|57
+HUL|2|HARD|15|56
+OCO|2|HARD|15|56
+ALB|2|HARD|15|56
+PER|2|HARD|15|31
+ALO|2|SOFT|15|37
+NOR|2|HARD|16|57
+SAI|2|MEDIUM|24|31
+RUS|3|HARD|29|57
+BOT|2|HARD|30|43
+SAI|3|HARD|32|43
+BEA|2|MEDIUM|34|43
+TSU|2|MEDIUM|37|56
+ALO|3|HARD|38|55
+PIA|2|MEDIUM|43|57
+BEA|3|HARD|44|56
+LAW|2|MEDIUM|45|57
+BOT|3|SOFT|44|54
+BOR|2|SOFT|48|56
+LEC|2|SOFT|49|57
+GAS|2|SOFT|56|56
+DS
+1|ANT|Andrea Kimi Antonelli|292|8|Mercedes
+2|RUS|George Russell|211|2|Mercedes
+3|HAM|Lewis Hamilton|191|1|Ferrari
+4|NOR|Lando Norris|186|2|McLaren
+5|LEC|Charles Leclerc|167|1|Ferrari
+6|VER|Max Verstappen|145|0|Red Bull
+7|PIA|Oscar Piastri|120|0|McLaren
+8|HAD|Isack Hadjar|71|0|Red Bull
+9|LAW|Liam Lawson|59|0|Red Bull
+10|GAS|Pierre Gasly|41|0|Alpine F1 Team
+11|LIN|Arvid Lindblad|31|0|RB F1 Team
+12|COL|Franco Colapinto|27|0|Alpine F1 Team
+13|BEA|Oliver Bearman|18|0|Haas F1 Team
+14|BOR|Gabriel Bortoleto|10|0|Audi
+15|HUL|Nico Hülkenberg|7|0|Audi
+16|SAI|Carlos Sainz|6|0|Williams
+17|ALB|Alexander Albon|5|0|Williams
+18|OCO|Esteban Ocon|3|0|Haas F1 Team
+19|ALO|Fernando Alonso|3|0|Aston Martin
+20|TSU|Yuki Tsunoda|1|0|RB F1 Team
+21|STR|Lance Stroll|0|0|Aston Martin
+22|BOT|Valtteri Bottas|0|0|Cadillac F1 Team
+23|PER|Sergio Pérez|0|0|Cadillac F1 Team
+CS
+1|Mercedes|503|10
+2|Ferrari|358|2
+3|McLaren|306|2
+4|Red Bull|230|0
+5|RB F1 Team|77|0
+6|Alpine F1 Team|68|0
+7|Haas F1 Team|21|0
+8|Audi|17|0
+9|Williams|11|0
+10|Aston Martin|3|0
+11|Cadillac F1 Team|0|0
+L cbavdegfihkjlomtnsuqrp cbavdegfihkjlmotnsuqpr cbavdegfihkjlmotnsqupr cavbdegfihkjlmotnsqupr cabdegfihvkjlmotnsqupr cabdegfihkjlmotnsquprv cabdegfihkjlmotnsqupr cabdegfihkjlmotnsqpur cabdegfihkjlmotnsqpur cabdefgihkjlmotnsqpur cabdefgihkjlmotnsqpur cabdefgihkjlmotnsqpur cabdefgihkjlmotnsqpr cabdefgihkjlmontsqpr cdabefhlmgijknsportq dabecfhlmgijknspotrq dabecfhlmgijknspotrq dabecfhlmgijknspotrq dabecfhlmgijknspotrq dabecfhlmgijknspotrq dabecfhlmgijknspotrq dabecfhlmgijknspotrq dabecfhlmgijknpsotrq dabecfhlmgijknpotqrs dabecfhlmgijknpotqrs dabecfhlmgijknpotqrs dabecfhlmgijknpotqrs dabcefhlmgijknpotqrs dabcfehlmgijknpotqrs dabcfehlmgijknpoqtsr dabcfehlmgijknpoqtsr dabcfehlmgijknpoqrs dabcfehlmgijknpoqrs dabcfehlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabcefhlmgijknopqrs dabceflmgihjknopqrs dabceflmghijknopqr dabcelfmghijknopqr dabcelfmghijknopqr dabcelfghijmknopqr abcdelfghijkmnopqr abcdelfghijkmnopqr abcdelfghijkmnopqr abcdelfghijkmnopqr abcdelfghijkmnopqr abcdelfghijkmnopqr abcdeflghijkmnopqr abcdefghlijkmnopq abcdefghijklmnop abcdefgh

@@ -86,3 +86,31 @@ VIDEOS.update({
     ('Poland', 'MS', MS, 'Sokolim Okiem #161: Rozpędzony McLaren, polecenia zespołowe w Mercedesie i Ferrari', '25 Aug · 29:20 · in Polish', YT + 'SJ-P_Qao6g4'),
     LC('The Last Race Review | Dutch GP 2026', '8:24 · animated, no language needed', 'u5v6bzeboFw')]},
 })
+
+# Rounds 13-17 (found 5 Dec 2026). Lollipopman made an episode only for Malaysia; Sokolim Okiem had no episode about Madrid or Baku.
+VIDEOS.update({
+13: {'highlights': (YT + 'uptj3to1l7o', '8:21 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1 – Mistrz Antonelli pogrążył Russella i zmiótł Ferrari! Leclerc wstrząśnięty w GP Włoch', 'Live after the race, 6 Sep · 1:11:18 · in Polish', YT + '8srT4yyzXM0'),
+    ('Poland', 'MJ', MJ, 'Hamilton uderza w Ferrari. Leclerc miał problem ze wzrokiem. Załatwili Russella w GP Włoch?', '6 Sep · 26:29 · in Polish', YT + 'J1RU1YAsaGk'),
+    ('Poland', 'MG', MG, 'Włosi pokochali Kimiego / Smutek w Ferrari / Verstappen bez szans na zwycięstwa?', '7 Sep · 23:56 · in Polish', YT + 'izvOE5zxVeM'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #163: Grande Kimi!', '7 Sep · 33:05 · in Polish', YT + '4EVFXzn2kMk')]},
+14: {'highlights': (YT + 'NK7AfP_wi8M', '8:05 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1 – Antonelli na farcie. Verstappen: mogę naprawić Madring. Leclerc vs Hamilton: komentarz', 'Live after the race, 13 Sep · 49:58 · in Polish', YT + 'J8SDi6JIntQ'),
+    ('Poland', 'MJ', MJ, 'Wstyd dla Formuły 1 | “NIE ZATRZYMAMY ICH” | Norris proponuje zmienę przepisów', '13 Sep · 25:15 · in Polish', YT + 'JPW3Jiah-Gc'),
+    ('Poland', 'MG', MG, 'Norris stracił zwycięstwo / Znamy wady Madringu / Jak Russell znosi porażki?', '14 Sep · 23:56 · in Polish', YT + '_r6BLEYIOTk')]},
+15: {'highlights': (YT + 'I9oahfzac0I', '8:07 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Wielki comeback Hadjara, Verstappen włos od zwycięstwa. Żenujący Colapinto i Lindblad', 'Live after the race, 26 Sep · 1:03:44 · in Polish', YT + '2mSsAJhNEys'),
+    ('Poland', 'MJ', MJ, 'Wściekły Norris | Kto podmienił Antonellego? | Verstappen stracił ostatnią szansę?', '26 Sep · 18:10 · in Polish', YT + 'Tn8x_W0LqaQ'),
+    ('Poland', 'MG', MG, 'Norris wściekły na Colapinto / Russell niepokonany / Alonso traci nadzieję', '27 Sep · 22:59 · in Polish', YT + 'RH2ct-Ve0vQ')]},
+16: {'highlights': (YT + 'U-V7IfBwN1I', '8:07 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula1: Verstappen i Red Bull wracają do gry! Mistrz Hamilton i wtopa Ferrari. Antonelli już TO ma', 'Live after the race, 4 Oct · 1:09:16 · in Polish', YT + '4s646_osf5g'),
+    ('Poland', 'MJ', MJ, 'Chaos w Malezji! Dlaczego nie działały bolidy? Verstappen bez auta z papieru!', '4 Oct · 19:08 · in Polish', YT + 'zz_C9oWJA3s'),
+    ('Poland', 'MG', MG, 'Gigantyczne zamieszanie w Malezji / Dlaczego bolidy traciły moc? / Problemy strategiczne Ferrari', '4 Oct · 24:59 · in Polish', YT + 'kwkAFWAZQvM'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #167: Farsa i trzej królowie', '7 Oct · 26:14 · in Polish', YT + 'SAE6FMNOS5M'),
+    LC('Software bugs at the Bahrain GP 2026 in Malaysia', '4:40 · animated, no language needed', 'E_0_b1ArlqA')]},
+17: {'highlights': (YT + 'ohgEehLtucc', '8:02 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula1: Verstappen dominator! Smutki Hamiltona. Teletubisie Wolffa. Antonelli KROK od tytułu!', 'Live after the race, 11 Oct · 1:04:14 · in Polish', YT + 'QSvGYCSYvDs'),
+    ('Poland', 'MJ', MJ, 'Wściekłość na Norrisa |Wypaczone wyniki | Problem Antonellego | GP Singapuru', '11 Oct · 20:22 · in Polish', YT + 'u0p3ovVoYIM'),
+    ('Poland', 'MG', MG, 'Verstappen niepokonany / Hamilton pod obserwacją lekarzy / Poważne rozmowy w McLarenie', '11 Oct · 17:01 · in Polish', YT + 'OzjQdfs9M2c'),
+    ('Poland', 'MS', MS, 'Sokolim Okiem #168: F1 w Afryce, Kimi o krok od tytułu', '14 Oct · 30:13 · in Polish (Singapore after the Africa topic)', YT + '3S5e3eqZOno')]},
+})

@@ -102,3 +102,46 @@ STORIES.update({
  ],
  wiki="https://en.wikipedia.org/wiki/2026_Dutch_Grand_Prix"),
 })
+
+STORIES.update({
+13: dict(
+ sub="Antonelli wins his home race from 19th on the grid, the first Italian winner at Monza since 1966",
+ paras=[
+ "Pierre Gasly put his Alpine on pole, while Antonelli started 19th after an engine penalty. Leclerc and Hamilton went side by side into the first chicane and Hamilton was pushed into the gravel. On lap 2 Leclerc lost the rear on the exit of the last corner and hit the barrier hard. He was unhurt, but the race was red-flagged so the barrier could be repaired.",
+ "The cars restarted from a standing start, which had to be taken twice because Yuki Tsunoda missed his grid slot. Russell led, and Antonelli carved through the field: by lap 18 he had passed Verstappen and taken the lead from Russell. The two Mercedes swapped the lead several times at the chicanes and nearly touched through Curva Grande. Antonelli made an extra stop under a Virtual Safety Car for Lance Stroll's stopped Aston Martin; Russell stayed out.",
+ "Antonelli caught Russell again, ran through the gravel at the first chicane on lap 49 and still passed him on lap 50, winning by 3.9 seconds. He became the first Italian to win the Italian Grand Prix since Ludovico Scarfiotti in 1966. Verstappen was third, Gasly dropped to seventh, and Fernando Alonso and Stroll also retired.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Italian_Grand_Prix"),
+14: dict(
+ sub="F1's first race at the Madring: a Virtual Safety Car costs Norris the lead, and Antonelli wins",
+ paras=[
+ "Formula 1's first race at the new Madring circuit in Madrid started with a track temperature of 53°C. Norris kept the lead from pole, while Antonelli twice ran wide and cut the first chicane, which let Verstappen into second. Verstappen and Hamilton then clashed, and Verstappen gave the place back on his engineer's advice. Hamilton retired after seven laps with brake problems.",
+ "Norris built a lead of about 4.5 seconds. When Lance Stroll stopped with brake problems, the Virtual Safety Car let Antonelli, Russell and Verstappen pit cheaply, but it ended before Norris could come in. A slow stop of about seven seconds then dropped him to fifth. Leclerc, who had not stopped, led until he pitted at the end of lap 48 and handed the lead to Antonelli.",
+ "Antonelli won by 4.4 seconds from Verstappen, with Norris third, for his eighth win of the season and an 81-point lead. At their home race Carlos Sainz and Fernando Alonso collided on lap 13; Sainz got a five-second penalty and later retired. Sergio Pérez retired too.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Spanish_Grand_Prix"),
+15: dict(
+ sub="Russell beats Verstappen by 0.196 seconds after two Safety Cars in Baku",
+ paras=[
+ "The race ran on a Saturday this year. Russell started from pole, set 0.837 seconds clear in qualifying, and led away; Piastri jumped to second, and Verstappen and Isack Hadjar, back after a wrist injury, both got past Leclerc. Antonelli started only 16th.",
+ "Russell was in full control until Alex Albon locked up at Turn 6 and hit the barrier, bringing out the Safety Car. At the restart Franco Colapinto locked up into Turn 1 and hit Pierre Gasly, who hit Lando Norris; all three retired and the Safety Car came out again. Most of the field changed tyres behind it on lap 36.",
+ "Piastri spun at the next restart and fell down the order. Verstappen hunted Russell down over the final laps and pulled alongside on the run to the line, but Russell held on by 0.196 seconds; he said lifting for yellow flags after Valtteri Bottas's crash had left him without turbo boost. Hadjar's third place gave Red Bull its first double podium since 2024, and Antonelli finished fifth.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Azerbaijan_Grand_Prix"),
+16: dict(
+ sub="Verstappen wins his first race of 2026 after a rain delay of more than 90 minutes at Sepang",
+ paras=[
+ "The Bahrain Grand Prix was moved to Malaysia because of the war involving Iran, making it F1's first race at Sepang since 2017. Heavy rain and a thunderstorm delayed the start. When the cars finally left on intermediates, Hadjar spun, Verstappen and Hamilton reported power problems and Hamilton stopped on the straight, so the start was abandoned under a red flag.",
+ "The race finally began after a lap behind the Safety Car, with a standing start. Hamilton gambled on soft tyres while most drivers were on intermediates. When Valtteri Bottas spun at the end of lap 8, the intermediate runners switched to slicks under the Safety Car, and Hamilton climbed from outside the top ten to fifth by around lap 21.",
+ "Late on, a Virtual Safety Car and then a Safety Car for Alex Albon's stopped Williams bunched the field, and Russell, running third, stopped with an engine failure. Hamilton passed Hadjar for third at the restart, and Verstappen won by 2.3 seconds from Antonelli, his and Red Bull's first win of the season. Arvid Lindblad came from 22nd on the grid to tenth.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Bahrain_Grand_Prix"),
+17: dict(
+ sub="Verstappen leads every lap for his first Singapore win, on his 250th start",
+ paras=[
+ "Verstappen won Saturday's rain-hit Sprint, the last of the season, in which Norris and Piastri collided, and then took pole for the Grand Prix. Russell started 19th after an engine penalty. Leclerc got alongside at the start, but Verstappen cut across to keep the lead into Turn 1.",
+ "Leclerc stayed within a second early on before Verstappen pulled away; he made his only stop on lap 33, for mediums. Most drivers stopped once. Lance Stroll's Aston Martin stopped at Turn 15 with a suspected clutch problem, bringing out a Virtual Safety Car, and Gabriel Bortoleto's Audi caught fire with a gearbox problem.",
+ "Hamilton pitted on lap 19 and then tried to make his softs last to the flag; Leclerc passed him on lap 46 and he faded to sixth, apologising over the radio. Verstappen won by 7.3 seconds from Leclerc, with Antonelli third. Russell recovered to ninth, and Hadjar came from the back of the grid to take the last point.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Singapore_Grand_Prix"),
+})
