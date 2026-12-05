@@ -23,7 +23,7 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
 DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda"}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
-GETTY = {'DriverPiastri': 'getty_piastri.html', 'DriverHamilton': 'getty_hamilton.html'}  # driver page -> Getty Images embed code in templates/
+GETTY = {'DriverPiastri': 'getty_piastri.html', 'DriverHamilton': 'getty_hamilton.html', 'DriverNorris': 'getty_norris.html'}  # driver page -> Getty Images embed code in templates/
 BLOBS = {
  "6263d36a4bd1a141d93b01a6085eda90": "/img/piastri-helmet-2024.webp",
  "14d15b85aa2e4531ea2528b528a462b1": "/img/hamilton-helmet-2013.webp",
