@@ -3,9 +3,11 @@ Usage: python3 fetch2026.py 2 3 4 5
 Format matches the files built in the browser earlier (INFO, RES, Q, P, S, DS, CS, L)."""
 import json, sys, time, urllib.request, urllib.parse
 
-J = 'https://api.jolpi.ca/ergast/f1/2026/'
+import os
+YEAR = os.environ.get('F1YEAR', '2026')
+J = f'https://api.jolpi.ca/ergast/f1/{YEAR}/'
 O = 'https://api.openf1.org/v1/'
-OUT = '/home/claude/d2026/'
+OUT = f'/home/claude/d{YEAR}/'
 
 def get(url, tries=6):
     for i in range(tries):
@@ -53,7 +55,7 @@ def fetch(rnd):
         lines.append('|'.join([did2code[x['driverId']], x['stop'], x['lap'], x['time'], x['duration']]))
     # OpenF1 tyre stints for the race session
     lines.append('S')
-    sess = [s for s in get(f"{O}sessions?year=2026&session_name=Race&date_start>={race['date']}T00:00:00&date_start<={race['date']}T23:59:59")]
+    sess = [s for s in get(f"{O}sessions?year={YEAR}&session_name=Race&date_start>={race['date']}T00:00:00&date_start<={race['date']}T23:59:59")]
     if sess:
         sk = sess[0]['session_key']
         num2code = {d['driver_number']: d['name_acronym'] for d in get(f'{O}drivers?session_key={sk}')}

@@ -143,4 +143,5 @@ VIDEOS.update({
 })
 
 # Round 23: videos still to be added (the browser was not available on race night).
-VIDEOS.update({23: {}})
+VIDEOS.update({23: {'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Wygrał prawdziwy THE GOAT! Musk zaorał Hamiltona? Tymek Kucharczyk pojedzie w Barbórce!', 'Live after the race, 6 Dec · 1:16:47 · in Polish', YT + 'rWfOkX6ASNk')]}})
