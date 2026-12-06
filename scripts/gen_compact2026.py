@@ -80,7 +80,7 @@ champs=(champ('2026 Drivers’ Champion','Andrea Kimi Antonelli (ANT)','Mercedes
 tpl=re.search(r"page=f'''(.*?)'''\nopen", open('gen_season.py').read(), re.S).group(1)
 tpl=tpl.replace('<title>2025 Season</title>','<title>2026 Season</title>')
 tpl=tpl.replace('› 2020s › 2025</p>','› 2020s › 2026</p>').replace('>2025 Season</h1>','>2026 Season</h1>')
-tpl=tpl.replace("24 rounds · this draft shows rounds 13 to 15","23 rounds · season complete · final standings")
+tpl=tpl.replace("24 rounds · this draft shows rounds 13 to 15","23 rounds · season complete")
 tpl=tpl.replace('a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499}}','a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499}}\n@keyframes dIn{{from{{opacity:0;transform:translateY(-6px)}}to{{opacity:1;transform:none}}}}')
 tpl=tpl.replace('<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 20px; margin-top: 40px">\n{cards}\n</div>',
  '<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px">{champs}</div>\n<div style="margin-top: 16px">{rows}</div>')
