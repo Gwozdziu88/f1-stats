@@ -19,7 +19,7 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          13: ('Race2026_13_Italy', 'italy'), 14: ('Race2026_14_Madrid', 'madrid'), 15: ('Race2026_15_Azerbaijan', 'azerbaijan'),
          16: ('Race2026_16_Malaysia', 'malaysia'), 17: ('Race2026_17_Singapore', 'singapore'),
          18: ('Race2026_18_USA', 'united-states'), 19: ('Race2026_19_Mexico', 'mexico'), 20: ('Race2026_20_Brazil', 'sao-paulo'),
-         21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar')}
+         21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar'), 23: ('Race2026_23_AbuDhabi', 'abu-dhabi')}
 DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda"}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
@@ -215,7 +215,8 @@ def season(name):
     s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
     title, helmet, body, script = split_page(s)
     n = int(re.search(r'for \(let i = 0; i < (\d+); i\+\+\)', script).group(1))
-    live = int(re.search(r'live = i === (\d+)', script).group(1))
+    m = re.search(r'live = i === (\d+)', script)  # the race weekend in progress, if any
+    live = int(m.group(1)) if m else -1
     def tile(m):
         i = int(m.group(1))
         st = ('display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px 22px;border-radius:20px;font-family:inherit;cursor:pointer;position:relative;overflow:hidden;background:'

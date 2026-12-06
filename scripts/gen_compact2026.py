@@ -30,7 +30,7 @@ def detail(f):
                    f'<span style="width: 30px; height: 30px; border-radius: 50%; background: {col}; color: {ink(col)}; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex: none">{c}</span>'
                    f'<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 700">{c}</span><span style="font-size: 12px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap">{t2}</span></span></div>')
         body=f'<div style="display: flex; gap: 8px">{pods}</div>'
-        RP={'1':'Race2026_01_Australia','2':'Race2026_02_China','3':'Race2026_03_Japan','4':'Race2026_04_Miami','5':'Race2026_05_Canada','7':'Race2026_07_Barcelona','8':'Race2026_08_Austria','10':'Race2026_10_Belgium','11':'Race2026_11_Hungary','12':'Race2026_12_Netherlands','13':'Race2026_13_Italy','14':'Race2026_14_Madrid','15':'Race2026_15_Azerbaijan','16':'Race2026_16_Malaysia','17':'Race2026_17_Singapore','18':'Race2026_18_USA','19':'Race2026_19_Mexico','20':'Race2026_20_Brazil','21':'Race2026_21_LasVegas','22':'Race2026_22_Qatar','6':'Race2026_06_Monaco','9':'Race2026_09_Britain'}
+        RP={'1':'Race2026_01_Australia','2':'Race2026_02_China','3':'Race2026_03_Japan','4':'Race2026_04_Miami','5':'Race2026_05_Canada','7':'Race2026_07_Barcelona','8':'Race2026_08_Austria','10':'Race2026_10_Belgium','11':'Race2026_11_Hungary','12':'Race2026_12_Netherlands','13':'Race2026_13_Italy','14':'Race2026_14_Madrid','15':'Race2026_15_Azerbaijan','16':'Race2026_16_Malaysia','17':'Race2026_17_Singapore','18':'Race2026_18_USA','19':'Race2026_19_Mexico','20':'Race2026_20_Brazil','21':'Race2026_21_LasVegas','22':'Race2026_22_Qatar','23':'Race2026_23_AbuDhabi','6':'Race2026_06_Monaco','9':'Race2026_09_Britain'}
         foot=(f'<a href="{RP[r]}.dc.html" style="font-size: 15px; font-weight: 600">Open race page ›</a>' if r in RP else '<span style="font-size: 14px; color: #8e8e93">Race page coming soon</span>')
     else:
         body=('<div style="display: flex; align-items: center; gap: 14px; background: #EAF3FF; border-radius: 12px; padding: 14px 16px">'
@@ -75,12 +75,12 @@ def champ(title,name,sub):
     return (f'<div style="flex: 1 1 300px; display: flex; align-items: center; gap: 14px; background: #FBF3DC; border: 2px solid #E3B53C; border-radius: 16px; padding: 14px 18px">{trophy(32)}'
             f'<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9A7413">{title}</span>'
             f'<span style="font-size: 19px; font-weight: 700">{name}</span><span style="font-size: 14px; color: #6e5a1e">{sub}</span></span></div>')
-champs=(champ('2026 Drivers’ Champion','Andrea Kimi Antonelli (ANT)','Mercedes · 427 pts, 10 wins · title secured with a round to spare')
-        +champ('2026 Constructors’ Champion','Mercedes','709 pts · title secured with a round to spare'))
+champs=(champ('2026 Drivers’ Champion','Andrea Kimi Antonelli (ANT)','Mercedes · 442 pts, 10 wins · title secured with a round to spare')
+        +champ('2026 Constructors’ Champion','Mercedes','736 pts · title secured with a round to spare'))
 tpl=re.search(r"page=f'''(.*?)'''\nopen", open('gen_season.py').read(), re.S).group(1)
 tpl=tpl.replace('<title>2025 Season</title>','<title>2026 Season</title>')
 tpl=tpl.replace('› 2020s › 2025</p>','› 2020s › 2026</p>').replace('>2025 Season</h1>','>2026 Season</h1>')
-tpl=tpl.replace("24 rounds · this draft shows rounds 13 to 15","23 rounds · 22 raced · season finale in Abu Dhabi this weekend · points after round 22")
+tpl=tpl.replace("24 rounds · this draft shows rounds 13 to 15","23 rounds · season complete · final standings")
 tpl=tpl.replace('a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499}}','a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499}}\n@keyframes dIn{{from{{opacity:0;transform:translateY(-6px)}}to{{opacity:1;transform:none}}}}')
 tpl=tpl.replace('<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 20px; margin-top: 40px">\n{cards}\n</div>',
  '<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px">{champs}</div>\n<div style="margin-top: 16px">{rows}</div>')
@@ -89,7 +89,7 @@ js='''class Component extends DCLogic {{
   renderVals() {{
     const v = {{}};
     for (let i = 0; i < 23; i++) {{
-      const on = this.state.sel === i, live = i === 22;
+      const on = this.state.sel === i, live = false;
       v['open_' + i] = on;
       v['exp_' + i] = on ? 'true' : 'false';
       v['sel_' + i] = () => this.setState({{ sel: this.state.sel === i ? null : i }});

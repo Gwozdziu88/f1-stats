@@ -8,6 +8,9 @@ TEAMNAME = {'RB F1 Team':'Racing Bulls','Alpine F1 Team':'Alpine','Haas F1 Team'
 TYRE = {'SOFT':'#E8202A','MEDIUM':'#FFD12E','HARD':'#FFFFFF','INTERMEDIATE':'#3FB24A','WET':'#1F6FD1'}
 TYRENAME = {'SOFT':'Soft','MEDIUM':'Medium','HARD':'Hard','INTERMEDIATE':'Intermediate','WET':'Wet'}
 GREY = '#C7C7CC'
+# notes under the race result, e.g. for post-race penalties we applied ourselves (corrections2026.py)
+FINAL = 23  # last round of the season: the standings are final
+RESNOTE = {23: 'Includes Lando Norris’s five-second post-race penalty, which moved him from fourth to fifth behind George Russell. The lap-by-lap chart shows the order on track.'}
 REDFLAG = {6, 12, 13, 19}
 # per-round UTC offset where the country default is wrong (US daylight time ends in early November; Austin is Central time)
 TZR = {18: -5, 21: -8}
@@ -25,7 +28,7 @@ PITNOTE = {1: 'Aston Martin really did park both cars in the garage for checks a
            16: 'On lap 2 Piastri, Bortoleto, Stroll and Hülkenberg changed to intermediates while the race was being restarted after a lap behind the Safety Car, so their times are not comparable with normal stops.'}
 def fmt_long(sv): return f'{int(sv//60)} min'
 START_OVERRIDE = {4: '17:00:00Z', 16: '08:33:00Z'}  # Miami 2026 started 3 hours early because of storms; Jolpica still has the planned time
-TZ = {'Australia':11,'Monaco':2,'UK':1,'China':8,'Japan':9,'USA':-4,'Canada':-4,'Spain':2,'Austria':2,'Belgium':2,'Hungary':2,'Netherlands':2,'Italy':2,'Azerbaijan':4,'Malaysia':8,'Singapore':8,'Mexico':-6,'Brazil':-3,'Qatar':3}
+TZ = {'Australia':11,'Monaco':2,'UK':1,'China':8,'Japan':9,'USA':-4,'Canada':-4,'Spain':2,'Austria':2,'Belgium':2,'Hungary':2,'Netherlands':2,'Italy':2,'Azerbaijan':4,'Malaysia':8,'Singapore':8,'Mexico':-6,'Brazil':-3,'Qatar':3,'UAE':4}
 SPRINTS = [int(l.split('|')[0]) for l in SEASON.splitlines() if l.split('|')[8] == 'S']
 NROUNDS = len(SEASON.splitlines())
 
@@ -166,7 +169,7 @@ def build(r, videos=None):
     if 'fastestlap' in videos:
         u, lab, m = videos['fastestlap']; rvb = f'<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 16px">{vbtn(u, lab, m)}</div>\n'
     res_body = f"""<p style="{SUB}">Fastest lap of the race in purple. ▲▼ shows places gained or lost from the grid. PL = started from the pit lane.</p>
-{rvb}<div style="{CARD}; overflow-x: auto"><table>
+{(f'<p style="{SUB}; color: #bf4800">{E(RESNOTE[r])}</p>' + chr(10)) if r in RESNOTE else ''}{rvb}<div style="{CARD}; overflow-x: auto"><table>
 <thead><tr><th {TH}>Pos</th><th {TH}>Driver</th><th {TH}>Team</th><th style="text-align: center; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 10px 12px; border-bottom: 1px solid #d2d2d7">Grid</th><th {TH}>+/–</th><th {TH}>Laps</th><th {TH}>Time / gap</th><th {TH}>Fastest lap</th><th {TH}>Pts</th></tr></thead>
 <tbody>
 {rows}</tbody></table></div>"""
@@ -376,7 +379,7 @@ def build(r, videos=None):
                 + acc('result', 'Race result', f'All {N} drivers · {winner["fn"]} wins from {"pole position" if winner["grid"]==1 else "P"+str(winner["grid"])+" on the grid"}', res_body)
                 + acc('chart', 'How the race unfolded', f'Lap-by-lap positions · ' + (f'the lead changed {changes} {plural(changes,"time","times")}' if changes else 'the leader never changed'), chart_body)
                 + acc('quali', 'Qualifying', f'Pole position: {E(D[pole[1]]["name"])}, {pole[4]}', q_body)
-                + acc('champ', 'Championship after the weekend', f'{E(st0[2].split()[-1])} leads {E(st1[2].split()[-1])} by {gapc} {plural(gapc,"point","points")}', ch_body)
+                + acc('champ', 'Final championship standings' if r == FINAL else 'Championship after the weekend', (f'{E(st0[2])} is champion, {gapc} points clear of {E(st1[2].split()[-1])}' if r == FINAL else f'{E(st0[2].split()[-1])} leads {E(st1[2].split()[-1])} by {gapc} {plural(gapc,"point","points")}'), ch_body)
                 + acc('pits', 'Pit stops', f'{len(pits)} stops · fastest {secs(fp[4]):.3f} s by {fp[0]}', pit_body)
                 + jb)
     js = JS.replace('__KEYS__', json.dumps(keys)).replace('__PITS__', json.dumps(PITS, ensure_ascii=False)).replace('__LINES__', json.dumps(LINES, ensure_ascii=False))
@@ -498,7 +501,7 @@ JS = r"""class Component extends DCLogic {
 }"""
 
 if __name__ == '__main__':
-    NAMES = {1: 'Race2026_01_Australia', 2: 'Race2026_02_China', 3: 'Race2026_03_Japan', 4: 'Race2026_04_Miami', 5: 'Race2026_05_Canada', 6: 'Race2026_06_Monaco', 7: 'Race2026_07_Barcelona', 8: 'Race2026_08_Austria', 9: 'Race2026_09_Britain', 10: 'Race2026_10_Belgium', 11: 'Race2026_11_Hungary', 12: 'Race2026_12_Netherlands', 13: 'Race2026_13_Italy', 14: 'Race2026_14_Madrid', 15: 'Race2026_15_Azerbaijan', 16: 'Race2026_16_Malaysia', 17: 'Race2026_17_Singapore', 18: 'Race2026_18_USA', 19: 'Race2026_19_Mexico', 20: 'Race2026_20_Brazil', 21: 'Race2026_21_LasVegas', 22: 'Race2026_22_Qatar'}
+    NAMES = {1: 'Race2026_01_Australia', 2: 'Race2026_02_China', 3: 'Race2026_03_Japan', 4: 'Race2026_04_Miami', 5: 'Race2026_05_Canada', 6: 'Race2026_06_Monaco', 7: 'Race2026_07_Barcelona', 8: 'Race2026_08_Austria', 9: 'Race2026_09_Britain', 10: 'Race2026_10_Belgium', 11: 'Race2026_11_Hungary', 12: 'Race2026_12_Netherlands', 13: 'Race2026_13_Italy', 14: 'Race2026_14_Madrid', 15: 'Race2026_15_Azerbaijan', 16: 'Race2026_16_Malaysia', 17: 'Race2026_17_Singapore', 18: 'Race2026_18_USA', 19: 'Race2026_19_Mexico', 20: 'Race2026_20_Brazil', 21: 'Race2026_21_LasVegas', 22: 'Race2026_22_Qatar', 23: 'Race2026_23_AbuDhabi'}
     try:
         from videos2026 import VIDEOS
     except ImportError:

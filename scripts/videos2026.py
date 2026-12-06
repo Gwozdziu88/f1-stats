@@ -141,3 +141,6 @@ VIDEOS.update({
     ('Poland', 'MJ', MJ, 'Dobroć vs kalkulacja Kimiego | Leclerc chciał wyjaśnień | Żenujący wyścig', '29 Nov · 21:37 · in Polish', YT + 'z6POLxgGhMA'),
     ('Poland', 'MG', MG, 'Pech Russella / Bezsensowna jazda Leclerca / Uszkodzenia Maxa', '29 Nov · 24:56 · in Polish', YT + '9dbMgu8gzbU')]},
 })
+
+# Round 23: videos still to be added (the browser was not available on race night).
+VIDEOS.update({23: {}})

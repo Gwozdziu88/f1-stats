@@ -188,3 +188,14 @@ STORIES.update({
  ],
  wiki="https://en.wikipedia.org/wiki/2026_Qatar_Grand_Prix"),
 })
+
+STORIES.update({
+23: dict(
+ sub="Verstappen passes Piastri on the penultimate lap, and a post-race penalty hands Red Bull third in the constructors’ championship",
+ paras=[
+ "Isack Hadjar took his first pole position, but champion Antonelli beat him away at the start. Verstappen, fourth on the grid, passed Russell on the opening lap and then Hadjar to run second, before Red Bull switched him to a two-stop strategy.",
+ "McLaren tried to make one stop work, and both Piastri and Norris led the race, but the soft tyre proved faster than the medium. Verstappen closed in over the final stint and passed Piastri at Turn 9 on lap 57 to win by 1.672 seconds, in his last race with engineer Gianpiero Lambiase. Antonelli finished third.",
+ "Norris had dropped to fourth and spent the last laps fighting Russell. On lap 57 he cut the Turn 6/7 chicane to stay ahead; Russell passed him on the last lap, Norris passed back and crossed the line fourth. Hours later the stewards gave him five seconds, dropping him to fifth. The two lost points meant Red Bull, helped by Hadjar’s eighth place, took third in the constructors’ championship by a single point, 485 to 484.",
+ ],
+ wiki="https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix"),
+})
