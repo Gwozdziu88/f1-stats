@@ -5,7 +5,7 @@ BYSA3 = 'https://creativecommons.org/licenses/by-sa/3.0/'
 OPEN_NOTE = '* 2026 after round 22 of 23.'
 SPECS = {
 'hamilton': dict(
-    id='hamilton', file='DriverHamilton', code='HAM', color='#DC2B31', open_season='2026',
+    id='hamilton', file='DriverHamilton', code='HAM', color='#DC2B31',
     sub='<span style="font-weight: 700; color: #DC2B31">#44</span> · Ferrari',
     facts=[('Team', 'Ferrari'), ('Car number', '44'), ('Code', 'HAM'), ('Nationality', 'British'), ('Born', '7 January 1985 (age 41)'),
            ('Birthplace', 'Stevenage, England'), ('F1 debut', '2007 Australian GP'), ('Teams', 'McLaren, Mercedes, Ferrari')],
@@ -15,7 +15,6 @@ SPECS = {
              'records for most wins and most pole positions. He joined Ferrari in 2025 and won his first Grand Prix for the team in 2026.'),
     wiki='https://en.wikipedia.org/wiki/Lewis_Hamilton',
     number_notes=['Grands Prix started, from Jolpica F1. Pole positions count the driver who started from P1, as the official statistics do.'],
-    table_notes=[OPEN_NOTE],
     helmet=('hamilton-helmet-2013.webp', 'Lewis Hamilton’s 2013 Mercedes helmet: yellow with green, red and blue stripes and Petronas branding',
             CC('Morio', 'https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2013_helmet_2017_Museo_Fernando_Alonso.jpg', 'CC BY-SA 4.0', BYSA4, '2013 design')),
     junior=[('1995', 'British cadet karting champion', 'At ten; that winter he told Ron Dennis he wanted to race for McLaren'),
@@ -33,20 +32,19 @@ SPECS = {
                 ('2021', '100th win; title lost on the last lap', 'Abu Dhabi decider against Max Verstappen'),
                 ('2024', 'Record ninth British GP win', 'Then left Mercedes after 12 seasons'),
                 ('2025', 'Joined Ferrari', 'Won the Sprint in China'),
-                ('2026', 'First Grand Prix win for Ferrari', 'Barcelona; 4th before the finale')],
-    footer='Data: Jolpica F1, as of round 22 of 2026. Helmet photo: Wikimedia Commons.', height=1900),
+                ('2026', 'First Grand Prix win for Ferrari', 'Barcelona; 5th in the championship, one point behind Norris')],
+    footer='Data: Jolpica F1, after the 2026 season. Helmet photo: Wikimedia Commons.', height=1900),
 'norris': dict(
-    id='norris', file='DriverNorris', code='NOR', color='#FF8A1F', ink='#1d1d1f', open_season='2026',
+    id='norris', file='DriverNorris', code='NOR', color='#FF8A1F', ink='#1d1d1f',
     sub='<span style="font-weight: 700; color: #FF8A1F">#1</span> · McLaren',
     facts=[('Team', 'McLaren'), ('Car number', '1 (4 until 2025)'), ('Code', 'NOR'), ('Nationality', 'British'), ('Born', '13 November 1999 (age 27)'),
            ('Birthplace', 'Bristol, England'), ('F1 debut', '2019 Australian GP')],
     profile=('Lando Norris became the youngest world karting champion at 14 and won four junior single-seater titles in two years. McLaren signed him as a '
              'test driver and gave him a race seat in 2019, and he has driven only for McLaren in Formula 1. His first win came in Miami in 2024, the year he '
              'finished runner-up. In 2025 he won seven races and beat Max Verstappen and teammate Oscar Piastri to the title at the Abu Dhabi finale, '
-             'and in 2026 he races with number 1.'),
+             'and in 2026 he raced with number 1, finishing 4th.'),
     wiki='https://en.wikipedia.org/wiki/Lando_Norris',
     number_notes=['Grands Prix started, from Jolpica F1. Points include Sprint points.'],
-    table_notes=[OPEN_NOTE],
     signature=('norris-signature.png', 64),
     helmet=('norris-helmet-2024.webp', 'Lando Norris’s 2024 McLaren helmet: neon yellow with black swirling lines',
             CC('Liauzh', 'https://commons.wikimedia.org/wiki/File:Lando_Norris_Helmet_2024.jpg', 'CC BY-SA 4.0', BYSA4, '2024 design')),
@@ -60,8 +58,8 @@ SPECS = {
                 ('2021', 'First pole position', 'Russia, where late rain took the win away'),
                 ('2024', 'First Grand Prix win', 'Miami; runner-up in the championship'),
                 ('2025', 'World champion', 'Seven wins; settled at the Abu Dhabi finale'),
-                ('2026', 'Racing with number 1', 'Wins in Hungary, the Netherlands and São Paulo')],
-    footer='Data: Jolpica F1, as of round 22 of 2026. Signature: Wikimedia Commons (CC0). Helmet photo: Wikimedia Commons.', height=1700),
+                ('2026', 'Racing with number 1', 'Wins in Hungary, the Netherlands and São Paulo; 4th in the championship')],
+    footer='Data: Jolpica F1, after the 2026 season. Signature: Wikimedia Commons (CC0). Helmet photo: Wikimedia Commons.', height=1700),
 'schumacher': dict(
     id='michael_schumacher', file='DriverSchumacher', code='MSC', color='#DC2B31',
     sub='Retired · Ferrari, Benetton, Mercedes, Jordan',
