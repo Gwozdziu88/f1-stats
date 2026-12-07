@@ -21,7 +21,9 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          18: ('Race2026_18_USA', 'united-states'), 19: ('Race2026_19_Mexico', 'mexico'), 20: ('Race2026_20_Brazil', 'sao-paulo'),
          21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar'), 23: ('Race2026_23_AbuDhabi', 'abu-dhabi')}
 DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda"}
+TEAMS = {'TeamFerrari': 'ferrari'}
 URL = {'Main': '/', 'Season2026': '/2026'}
+URL.update({f: '/teams/' + slug for f, slug in TEAMS.items()})
 URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
 GETTY = {'DriverPiastri': 'getty_piastri.html', 'DriverHamilton': 'getty_hamilton.html', 'DriverNorris': 'getty_norris.html', 'DriverSchumacher': 'getty_schumacher.html', 'DriverLauda': 'getty_lauda.html'}  # driver page -> Getty Images embed code in templates/
 BLOBS = {
@@ -31,7 +33,8 @@ BLOBS = {
  "8c50dd60f480ace40296550d148b0256": "/img/schumacher-helmet-2001.webp",
  "2febe5b6641c2aee143fae146fe29db6": "/img/lauda-helmet-1970s.webp",
  "cef459ffe6e1fa3c4fc3be52e07a7581": "/img/norris-signature.png",
- "b44b16e9c5fee0f6d93411d8f8e81023": "/img/schumacher-signature.png"
+ "b44b16e9c5fee0f6d93411d8f8e81023": "/img/schumacher-signature.png",
+ "213e43c9db834cfb72f771e1fea62b84": "/img/teams/ferrari-logo.svg"
 }  # canvas uploads -> files in static/img
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 
@@ -246,6 +249,42 @@ def driver(name, desc):
     return page(title + ' · Pit Lane Archive', helmet, b, '', desc)
 
 
+TEAM_JS = r"""(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('[data-if^="car_"]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-car]'));
+  var n = slides.length, cur = n - 1, COL = '__COL__';
+  function chipStyle(on) {
+    return 'padding:6px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:' + (on ? '700' : '500') + ';font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid ' + (on ? COL : '#d2d2d7') + ';background:' + (on ? COL : '#ffffff') + ';color:' + (on ? '#ffffff' : '#424245');
+  }
+  function show(i) {
+    cur = (i + n) % n;
+    slides.forEach(function (s) { s.style.display = s.getAttribute('data-if') === 'car_' + cur ? 'contents' : 'none'; });
+    chips.forEach(function (c) { var on = +c.getAttribute('data-car') === cur; c.setAttribute('style', chipStyle(on)); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { show(+c.getAttribute('data-car')); }); });
+  var p = document.querySelector('[data-step="-1"]'), x = document.querySelector('[data-step="1"]');
+  if (p) p.addEventListener('click', function () { show(cur - 1); });
+  if (x) x.addEventListener('click', function () { show(cur + 1); });
+  if (n) show(cur);
+})();"""
+
+
+def team(name, desc):
+    s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    title, helmet, body, script = split_page(s)
+    col = re.search(r"\? '([#0-9A-Fa-f]{7})' : '#d2d2d7'", script).group(1)
+    b = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: BLOBS[m.group(1)], body)
+    b = re.sub(r'onClick="\{\{pick_(\d+)\}\}" style="\{\{chip_\1\}\}"', r'data-car="\1" aria-pressed="false"', b)
+    b = b.replace('onClick="{{prev}}"', 'data-step="-1"').replace('onClick="{{next}}"', 'data-step="1"')
+    # Getty photos: the canvas shows a marked placeholder, the live site the embed from templates/
+    b = re.sub(r'<div data-getty="([a-z0-9_]+\.html)"[^>]*>.*?</div>',
+               lambda m: open(os.path.join(ROOT, 'templates', m.group(1)), encoding='utf-8').read().strip(), b, flags=re.S)
+    b = sc_if(b)
+    b = fix_links(b)
+    check(name, b)
+    return page(title + ' · Pit Lane Archive', helmet, b, TEAM_JS.replace('__COL__', col), desc)
+
+
 def nav_parts(active=None):
     """The home page menu (hover to open, click to select) for every page; active = 'seasons' | 'gp' | 'drivers' | 'teams'."""
     t = open(os.path.join(ROOT, 'templates', 'nav.html'), encoding='utf-8').read()
@@ -302,6 +341,10 @@ def build():
         nm = ' '.join(w.capitalize() for w in slug.split('-'))
         open(os.path.join(OUT, 'drivers', slug + '.html'), 'w', encoding='utf-8').write(
             with_nav(driver(f, f'{nm}: career numbers, titles, every Formula 1 season, F1 highlights and helmet.'), 'drivers'))
+    os.makedirs(os.path.join(OUT, 'teams'), exist_ok=True)
+    for f, slug in TEAMS.items():
+        open(os.path.join(OUT, 'teams', slug + '.html'), 'w', encoding='utf-8').write(
+            with_nav(team(f, f'{slug.capitalize()}: every Formula 1 season, titles, wins, champions and cars through the eras.'), 'teams'))
     for f, slug in RACES.values():
         open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(with_nav(race(f), 'gp'))
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
