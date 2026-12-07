@@ -38,11 +38,11 @@ SPECS = {
     # Car specs for "Compare": year -> rows of (label, value, score). score = number to rank on (higher is better), or None
     spec_rows=['Engine', 'Power', 'Max revs', 'Turbo', 'Hybrid', 'Weight', 'Gearbox', 'Fuel tank', 'Refuelling', 'Halo', 'Tyres', 'Downforce'],
     specs={
-      '1975': ['3.0 L flat-12 (Tipo 015)', ('495 hp', 495), ('12,200 rpm', 12200), 'No', 'No', '575 kg¹', '5-speed manual', '200 L',
+      '1975': ['3.0 L flat-12', ('495 hp', 495), ('12,200 rpm', 12200), 'No', 'No', '575 kg¹', '5-speed manual', '200 L',
                'No', 'No', 'Goodyear, 13″', 'Not published'],
-      '2007': ['2.4 L V8 (Tipo 056)', ('≈800 hp', 800), ('19,000 rpm (limit)', 19000), 'No', 'No', '600 kg²', '7-speed semi-automatic', 'Not published',
+      '2007': ['2.4 L V8', ('≈800 hp', 800), ('19,000 rpm (limit)', 19000), 'No', 'No', '600 kg²', '7-speed semi-automatic', 'Not published',
                'Yes (allowed 1994–2009)', 'No', 'Bridgestone, 13″', 'Not published'],
-      '2026': ['1.6 L V6 turbo hybrid (067/6)', ('≈1,000 hp³', 1000), ('15,000 rpm (limit)', 15000), 'Yes, single turbo', 'Yes, 350 kW electric motor',
+      '2026': ['1.6 L V6 turbo hybrid', ('≈1,000 hp³', 1000), ('15,000 rpm (limit)', 15000), 'Yes, single turbo', 'Yes, 350 kW electric motor',
                '770 kg²', '8-speed semi-automatic', 'Not published', 'No (banned since 2010)', 'Yes (since 2018)', 'Pirelli, 18″', 'Not published'],
     },
     spec_notes=['¹ With water and oil, without the driver. ² With water, oil and the driver. Weights were measured differently, so they are not ranked.',
