@@ -132,14 +132,34 @@ def build(key):
     arrow = lambda d, h: (f'<button type="button" onClick="{{{{{h}}}}}" aria-label="{"Previous" if d < 0 else "Next"} car" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d2d2d7; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit">'
                           f'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 5l-7 7 7 7" if d < 0 else "M9 5l7 7-7 7"}" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
     chips_y = ''.join(f'<button type="button" onClick="{{{{pick_{i}}}}}" style="{{{{chip_{i}}}}}">{y}</button>' for i, (y, *_ ) in enumerate(cars))
+    specs, rows_l = sp.get('specs', {}), sp.get('spec_rows', [])
+    cards = ''
+    for i, (y, car, *_ ) in enumerate(cars):
+        if y not in specs: continue
+        li = ''
+        for r, (lab, v) in enumerate(zip(rows_l, specs[y])):
+            txt, score = (v if isinstance(v, tuple) else (v, None))
+            vstyle = f'{{{{cv_{i}_{r}}}}}' if score is not None else 'font-weight: 600; text-align: right'
+            li += (f'<li style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0f2; font-size: 14px">'
+                   f'<span style="color: #6e6e73">{lab}</span><span style="{vstyle}">{txt}</span></li>')
+        cards += (f'<sc-if value="{{{{cmp_{i}}}}}" hint-placeholder-val="{{{{ false }}}}"><section style="{CARD}; flex: 1 1 280px; min-width: 0; background: #fbfbfd">'
+                  f'<h2 style="{H2}">{y} · {E(car)}</h2><ul style="list-style: none; margin: 0; padding: 0">{li}</ul></section></sc-if>')
+    notes_c = ''.join(f'<p style="margin: 6px 0 0; font-size: 13px; color: #6e6e73">{n}</p>' for n in sp.get('spec_notes', []))
+    compare = (f'<sc-if value="{{{{cmp_on}}}}" hint-placeholder-val="{{{{ false }}}}"><p style="margin: 16px 0 0; font-size: 14px; color: #6e6e73; text-align: center">'
+               f'Pick up to three cars in the years above. Only cars with data can be picked.</p>'
+               f'<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px">{cards}</div>{notes_c}</sc-if>') if specs else ''
+    cbtn = ('<button type="button" onClick="{{cmp_toggle}}" style="{{cmp_btn}}">'
+            '<sc-if value="{{cmp_off}}" hint-placeholder-val="{{ true }}">Compare cars</sc-if>'
+            '<sc-if value="{{cmp_on}}" hint-placeholder-val="{{ false }}">Done comparing</sc-if></button>') if specs else ''
     gallery = f'''<section style="{CARD}; margin-top: 20px">
-<h2 style="{H2}">Cars through the eras</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px"><h2 style="{H2}; margin: 0">Cars through the eras</h2>{cbtn}</div>
 {slides}
 <div style="display: flex; align-items: center; gap: 12px; margin-top: 16px">
 {arrow(-1, "prev")}
 <div style="flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; justify-content: center; flex-wrap: wrap">{chips_y}</div>
 {arrow(1, "next")}
 </div>
+{compare}
 </section>''' if cars else ''
     champs = tl([(y, n, '') for y, n in dt])
     bottom = gallery + f'''<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; margin-top: 20px">
@@ -149,6 +169,12 @@ def build(key):
 </div>
 <section style="{CARD}; margin-top: 20px"><h2 style="{H2}">Highlights</h2>{tl(sp["highlights"])}</section>'''
     ncars = len(cars)
+    has = [i for i, c in enumerate(cars) if c[0] in specs]
+    scores = {}
+    for r in range(len(rows_l)):
+        cs = {i: specs[cars[i][0]][r][1] for i in has if isinstance(specs[cars[i][0]][r], tuple)}
+        if cs: scores[r] = cs
+    sel0, has, scores = json.dumps(has[-3:]), json.dumps(has), json.dumps({str(r): {str(i): v for i, v in d.items()} for r, d in scores.items()})
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -188,16 +214,30 @@ table{{border-collapse:collapse;width:100%}}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":{sp.get("height", 2400)}}}}}'>
 class Component extends DCLogic {{
-  constructor(props) {{ super(props); this.state = {{ car: {ncars} - 1 }}; }}
+  constructor(props) {{ super(props); this.state = {{ car: {ncars} - 1, cmp: false, sel: {sel0} }}; }}
   renderVals() {{
-    const n = {ncars}, c = this.state.car, v = {{}};
+    const n = {ncars}, c = this.state.car, cmp = this.state.cmp, sel = this.state.sel, HAS = {has}, SCORES = {scores}, COL = '{col}', v = {{}};
     v.prev = () => this.setState({{ car: (c - 1 + n) % n }});
     v.next = () => this.setState({{ car: (c + 1) % n }});
+    v.cmp_on = cmp; v.cmp_off = !cmp;
+    v.cmp_toggle = () => this.setState({{ cmp: !cmp }});
+    v.cmp_btn = 'padding:8px 14px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid ' + (cmp ? COL : '#d2d2d7') + ';background:' + (cmp ? COL : '#ffffff') + ';color:' + (cmp ? '#ffffff' : '#1d1d1f');
     for (let i = 0; i < n; i++) {{
+      const on = cmp ? sel.includes(i) : i === c, off = cmp && !HAS.includes(i);
       v['car_' + i] = i === c;
-      v['pick_' + i] = () => this.setState({{ car: i }});
-      v['chip_' + i] = 'padding:6px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:' + (i === c ? '700' : '500') + ';font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid ' + (i === c ? '{col}' : '#d2d2d7') + ';background:' + (i === c ? '{col}' : '#ffffff') + ';color:' + (i === c ? '#ffffff' : '#424245');
+      v['cmp_' + i] = cmp && sel.includes(i);
+      v['pick_' + i] = () => {{
+        if (!cmp) return this.setState({{ car: i }});
+        if (!HAS.includes(i)) return;
+        if (sel.includes(i)) return this.setState({{ sel: sel.filter(x => x !== i) }});
+        if (sel.length < 3) this.setState({{ sel: sel.concat([i]).sort((a, b) => a - b) }});
+      }};
+      v['chip_' + i] = 'padding:6px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:' + (on ? '700' : '500') + ';font-variant-numeric:tabular-nums;cursor:' + (off ? 'default' : 'pointer') + ';opacity:' + (off ? '0.35' : '1') + ';border:1px solid ' + (on ? COL : '#d2d2d7') + ';background:' + (on ? COL : '#ffffff') + ';color:' + (on ? '#ffffff' : '#424245');
     }}
+    Object.keys(SCORES).forEach(r => {{
+      const vals = sel.filter(i => SCORES[r][i] != null).map(i => SCORES[r][i]), best = Math.max(...vals);
+      HAS.forEach(i => {{ const top = vals.length > 1 && SCORES[r][i] === best; v['cv_' + i + '_' + r] = 'text-align:right;font-weight:' + (top ? '800' : '600') + ';color:' + (top ? COL : '#1d1d1f'); }});
+    }});
     return v;
   }}
 }}

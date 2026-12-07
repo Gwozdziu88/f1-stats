@@ -253,37 +253,63 @@ def driver(name, desc):
 TEAM_JS = r"""(function () {
   var slides = Array.prototype.slice.call(document.querySelectorAll('[data-if^="car_"]'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('[data-car]'));
-  var n = slides.length, cur = n - 1, COL = '__COL__';
-  function chipStyle(on) {
-    return 'padding:6px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:' + (on ? '700' : '500') + ';font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid ' + (on ? COL : '#d2d2d7') + ';background:' + (on ? COL : '#ffffff') + ';color:' + (on ? '#ffffff' : '#424245');
+  var n = slides.length, cur = n - 1, COL = '__COL__', HAS = __HAS__, SCORES = __SCORES__, cmp = false, sel = HAS.slice(-3);
+  function q(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function chipStyle(on, off) {
+    return 'padding:6px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:' + (on ? '700' : '500') + ';font-variant-numeric:tabular-nums;cursor:' + (off ? 'default' : 'pointer') + ';opacity:' + (off ? '0.35' : '1') + ';border:1px solid ' + (on ? COL : '#d2d2d7') + ';background:' + (on ? COL : '#ffffff') + ';color:' + (on ? '#ffffff' : '#424245');
   }
-  function show(i) {
-    cur = (i + n) % n;
+  function render() {
     slides.forEach(function (s) { s.style.display = s.getAttribute('data-if') === 'car_' + cur ? 'contents' : 'none'; });
-    chips.forEach(function (c) { var on = +c.getAttribute('data-car') === cur; c.setAttribute('style', chipStyle(on)); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    chips.forEach(function (c) {
+      var i = +c.getAttribute('data-car'), on = cmp ? sel.indexOf(i) >= 0 : i === cur, off = cmp && HAS.indexOf(i) < 0;
+      c.setAttribute('style', chipStyle(on, off)); c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    q('[data-if="cmp_on"]').forEach(function (e) { e.style.display = cmp ? 'contents' : 'none'; });
+    q('[data-if="cmp_off"]').forEach(function (e) { e.style.display = cmp ? 'none' : 'contents'; });
+    q('[data-if^="cmp_"]').forEach(function (e) { var m = /^cmp_(\d+)$/.exec(e.getAttribute('data-if')); if (m) e.style.display = cmp && sel.indexOf(+m[1]) >= 0 ? 'contents' : 'none'; });
+    var b = document.querySelector('[data-cmp]');
+    if (b) { b.setAttribute('style', 'padding:8px 14px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid ' + (cmp ? COL : '#d2d2d7') + ';background:' + (cmp ? COL : '#ffffff') + ';color:' + (cmp ? '#ffffff' : '#1d1d1f')); b.setAttribute('aria-pressed', cmp ? 'true' : 'false'); }
+    Object.keys(SCORES).forEach(function (r) {
+      var vals = sel.filter(function (i) { return SCORES[r][i] != null; }).map(function (i) { return SCORES[r][i]; }), best = Math.max.apply(null, vals);
+      HAS.forEach(function (i) {
+        var top = vals.length > 1 && SCORES[r][i] === best, e = document.querySelector('[data-cv="' + i + '_' + r + '"]');
+        if (e) e.setAttribute('style', 'text-align:right;font-weight:' + (top ? '800' : '600') + ';color:' + (top ? COL : '#1d1d1f'));
+      });
+    });
   }
-  chips.forEach(function (c) { c.addEventListener('click', function () { show(+c.getAttribute('data-car')); }); });
-  var p = document.querySelector('[data-step="-1"]'), x = document.querySelector('[data-step="1"]');
-  if (p) p.addEventListener('click', function () { show(cur - 1); });
-  if (x) x.addEventListener('click', function () { show(cur + 1); });
-  if (n) show(cur);
+  chips.forEach(function (c) { c.addEventListener('click', function () {
+    var i = +c.getAttribute('data-car');
+    if (!cmp) { cur = i; return render(); }
+    if (HAS.indexOf(i) < 0) return;
+    var k = sel.indexOf(i);
+    if (k >= 0) sel.splice(k, 1); else if (sel.length < 3) { sel.push(i); sel.sort(function (a, b) { return a - b; }); }
+    render();
+  }); });
+  var p = document.querySelector('[data-step="-1"]'), x = document.querySelector('[data-step="1"]'), cb = document.querySelector('[data-cmp]');
+  if (p) p.addEventListener('click', function () { cur = (cur - 1 + n) % n; render(); });
+  if (x) x.addEventListener('click', function () { cur = (cur + 1) % n; render(); });
+  if (cb) cb.addEventListener('click', function () { cmp = !cmp; render(); });
+  if (n) render();
 })();"""
 
 
 def team(name, desc):
     s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
     title, helmet, body, script = split_page(s)
-    col = re.search(r"\? '([#0-9A-Fa-f]{7})' : '#d2d2d7'", script).group(1)
+    col = re.search(r"COL = '([#0-9A-Fa-f]{7})'", script).group(1)
     b = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: BLOBS[m.group(1)], body)
     b = re.sub(r'onClick="\{\{pick_(\d+)\}\}" style="\{\{chip_\1\}\}"', r'data-car="\1" aria-pressed="false"', b)
     b = b.replace('onClick="{{prev}}"', 'data-step="-1"').replace('onClick="{{next}}"', 'data-step="1"')
+    b = b.replace('onClick="{{cmp_toggle}}" style="{{cmp_btn}}"', 'data-cmp="1" aria-pressed="false"')
+    b = re.sub(r'style="\{\{cv_(\d+)_(\d+)\}\}"', r'data-cv="\1_\2" style="text-align:right;font-weight:600"', b)
+    has = re.search(r'HAS = (\[[^\]]*\])', script); sc = re.search(r'SCORES = (\{.*?\}\}), COL', script)
     # Getty photos: the canvas shows a marked placeholder, the live site the embed from templates/
     b = re.sub(r'<div data-getty="([a-z0-9_]+\.html)"[^>]*>.*?</div>',
                lambda m: open(os.path.join(ROOT, 'templates', m.group(1)), encoding='utf-8').read().strip(), b, flags=re.S)
     b = sc_if(b)
     b = fix_links(b)
     check(name, b)
-    return page(title + ' · Pit Lane Archive', helmet, b, TEAM_JS.replace('__COL__', col), desc)
+    return page(title + ' · Pit Lane Archive', helmet, b, TEAM_JS.replace('__COL__', col).replace('__HAS__', has.group(1) if has else '[]').replace('__SCORES__', sc.group(1) if sc else '{}'), desc)
 
 
 def nav_parts(active=None):
