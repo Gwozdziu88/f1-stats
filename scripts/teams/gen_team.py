@@ -113,8 +113,9 @@ def build(key):
     slides = ''
     for i, (y, car, note, img, credit) in enumerate(cars):
         if img and img.startswith('getty:'):
-            box = (f'<div data-getty="{img[6:]}" style="min-height: 300px; border-radius: 16px; background: #f5f5f7; display: flex; align-items: center; justify-content: center; text-align: center; color: #86868b; font-size: 15px; padding: 20px">'
-                   f'Photo: Getty Images embed<br>(loads on the live site, with photographer credit)</div>')
+            box = (f'<div style="aspect-ratio: 16 / 9; border-radius: 16px; background: #f5f5f7; overflow: hidden; display: flex; align-items: center; justify-content: center">'
+                   f'<div data-getty="{img[6:]}" style="text-align: center; color: #86868b; font-size: 15px; padding: 20px">'
+                   f'Photo: Getty Images embed<br>(loads on the live site, with photographer credit)</div></div>')
         elif img:
             pic = f'<img src="{img}" alt="Ferrari {E(car)} ({y})" style="display: block; width: 100%; height: 100%; object-fit: cover">'
         else:
@@ -126,8 +127,8 @@ def build(key):
             box = f'<div style="aspect-ratio: 16 / 9; border-radius: 16px; background: #f5f5f7; overflow: hidden">{pic}</div>'
         slides += (f'<sc-if value="{{{{car_{i}}}}}" hint-placeholder-val="{{{{ {"true" if i == len(cars) - 1 else "false"} }}}}">'
                    f'{box}'
-                   f'<p style="margin: 14px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{y} · Ferrari {E(car)}</p>'
-                   f'<p style="margin: 2px 0 0; font-size: 15px; color: #6e6e73">{note}{cap}</p></sc-if>')
+                   f'<div style="height: 92px; overflow: hidden"><p style="margin: 14px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{y} · Ferrari {E(car)}</p>'
+                   f'<p style="margin: 2px 0 0; font-size: 15px; color: #6e6e73">{note}{cap}</p></div></sc-if>')
     arrow = lambda d, h: (f'<button type="button" onClick="{{{{{h}}}}}" aria-label="{"Previous" if d < 0 else "Next"} car" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d2d2d7; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit">'
                           f'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 5l-7 7 7 7" if d < 0 else "M9 5l7 7-7 7"}" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
     chips_y = ''.join(f'<button type="button" onClick="{{{{pick_{i}}}}}" style="{{{{chip_{i}}}}}">{y}</button>' for i, (y, *_ ) in enumerate(cars))
