@@ -113,7 +113,7 @@ def build(key):
     slides = ''
     for i, (y, car, note, img, credit) in enumerate(cars):
         if img and img.startswith('getty:'):
-            box = (f'<div style="aspect-ratio: 16 / 9; border-radius: 16px; background: #f5f5f7; overflow: hidden; display: flex; align-items: center; justify-content: center">'
+            box = (f'<div class="carframe" style="border-radius: 16px; background: #f5f5f7; overflow: hidden; display: flex; align-items: center; justify-content: center">'
                    f'<div data-getty="{img[6:]}" style="text-align: center; color: #86868b; font-size: 15px; padding: 20px">'
                    f'Photo: Getty Images embed<br>(loads on the live site, with photographer credit)</div></div>')
         elif img:
@@ -124,7 +124,7 @@ def build(key):
                    f'<span style="font-size: 15px">Photo to come</span></div>')
         cap = f'<span style="display: block; margin-top: 2px; font-size: 12px; color: #86868b">{credit}</span>' if credit else ''
         if not (img and img.startswith('getty:')):
-            box = f'<div style="aspect-ratio: 16 / 9; border-radius: 16px; background: #f5f5f7; overflow: hidden">{pic}</div>'
+            box = f'<div class="carframe" style="border-radius: 16px; background: #f5f5f7; overflow: hidden">{pic}</div>'
         slides += (f'<sc-if value="{{{{car_{i}}}}}" hint-placeholder-val="{{{{ {"true" if i == len(cars) - 1 else "false"} }}}}">'
                    f'{box}'
                    f'<div style="height: 92px; overflow: hidden"><p style="margin: 14px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{y} · Ferrari {E(car)}</p>'
@@ -165,6 +165,7 @@ def build(key):
 body{{margin:0;background:#fbfbfd}}
 a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499}}
 table{{border-collapse:collapse;width:100%}}
+.carframe{{aspect-ratio:16/9}}@media (max-width:600px){{.carframe{{aspect-ratio:4/3}}}}
 </style>
 </helmet>
 <div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1d1d1f; background: #fbfbfd; padding-bottom: 56px">
