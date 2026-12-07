@@ -142,6 +142,8 @@ VIDEOS.update({
     ('Poland', 'MG', MG, 'Pech Russella / Bezsensowna jazda Leclerca / Uszkodzenia Maxa', '29 Nov · 24:56 · in Polish', YT + '9dbMgu8gzbU')]},
 })
 
-# Round 23: videos still to be added (the browser was not available on race night).
-VIDEOS.update({23: {'journal': [
-    ('Poland', 'CG', CG, 'Formula 1: Wygrał prawdziwy THE GOAT! Musk zaorał Hamiltona? Tymek Kucharczyk pojedzie w Barbórce!', 'Live after the race, 6 Dec · 1:16:47 · in Polish', YT + 'rWfOkX6ASNk')]}})
+# Round 23: videos added as they come out.
+VIDEOS.update({23: {'highlights': (YT + 'gYVEQWkpIMA', '8:12 · FORMULA 1'), 'journal': [
+    ('Poland', 'CG', CG, 'Formula 1: Wygrał prawdziwy THE GOAT! Musk zaorał Hamiltona? Tymek Kucharczyk pojedzie w Barbórce!', 'Live after the race, 6 Dec · 1:16:47 · in Polish', YT + 'rWfOkX6ASNk'),
+    ('Poland', 'MJ', MJ, 'Max o Piastrim - „inaczej byłby w bandzie” | Kara, Mclaren traci! | Leclerc zdradził swoją słabość', '6 Dec · 24:23 · in Polish', YT + 'g6aBjKQ1tK8'),
+    ('Poland', 'MG', MG, 'Sędziowie zdecydują o klasyfikacji / Super Max powrócił / Niespodzianka dla Kimiego', '6 Dec · 25:01 · in Polish', YT + 'S1STmZCtdDw')]}})
