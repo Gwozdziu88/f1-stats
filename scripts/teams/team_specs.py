@@ -33,7 +33,7 @@ SPECS = {
           ('1990', '641', 'Alain Prost’s title fight with Senna', None, ''),
           ('2000', 'F1-2000', 'Schumacher’s first Ferrari title', None, ''),
           ('2004', 'F2004', '15 wins from 18 races', None, ''),
-          ('2007', 'F2007', 'Räikkönen champion by one point', None, ''),
+          ('2007', 'F2007', 'Räikkönen champion by one point', 'getty:getty_ferrari_2007.html', ''),
           ('2026', 'SF-26', 'Leclerc and Hamilton; runner-up', 'getty:getty_ferrari_2026.html', '')],
     footer='Data: Jolpica F1, after the 2026 season.', height=3500),
 }
