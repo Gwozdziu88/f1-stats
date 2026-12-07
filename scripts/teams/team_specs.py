@@ -28,7 +28,7 @@ SPECS = {
     cars=[('1952', '500 F2', 'Ascari’s first title car', None, ''),
           ('1961', '156 “Sharknose”', 'Phil Hill champion; first constructors’ title', None, ''),
           ('1964', '158', 'John Surtees, champion on two and four wheels', None, ''),
-          ('1975', '312T', 'Niki Lauda’s first title', None, ''),
+          ('1975', '312T', 'Niki Lauda’s first title', '/_blob/0693b72c92a2e59ca1ef7d7a2b78730a', 'Photo <a href="https://www.flickr.com/people/23739231@N00">edvvc</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ferrari_312T_1975.jpg">Wikimedia Commons</a>, cropped'),
           ('1979', '312T4', 'Jody Scheckter champion', None, ''),
           ('1990', '641', 'Alain Prost’s title fight with Senna', None, ''),
           ('2000', 'F1-2000', 'Schumacher’s first Ferrari title', None, ''),

@@ -116,14 +116,14 @@ def build(key):
             box = (f'<div data-getty="{img[6:]}" style="min-height: 300px; border-radius: 16px; background: #f5f5f7; display: flex; align-items: center; justify-content: center; text-align: center; color: #86868b; font-size: 15px; padding: 20px">'
                    f'Photo: Getty Images embed<br>(loads on the live site, with photographer credit)</div>')
         elif img:
-            pic = f'<img src="{img}" alt="Ferrari {E(car)} ({y})" style="display: block; width: 100%; height: 100%; object-fit: contain">'
+            pic = f'<img src="{img}" alt="Ferrari {E(car)} ({y})" style="display: block; width: 100%; height: 100%; object-fit: cover">'
         else:
             pic = (f'<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #86868b">'
                    f'<svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8.6l3.5-3.5 3 3 4-4.5L19 14V7H5zm3 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="#c7c7cc"/></svg>'
                    f'<span style="font-size: 15px">Photo to come</span></div>')
         cap = f'<span style="display: block; margin-top: 2px; font-size: 12px; color: #86868b">{credit}</span>' if credit else ''
         if not (img and img.startswith('getty:')):
-            box = f'<div style="aspect-ratio: 21 / 8; border-radius: 16px; background: #f5f5f7; overflow: hidden">{pic}</div>'
+            box = f'<div style="aspect-ratio: 16 / 9; border-radius: 16px; background: #f5f5f7; overflow: hidden">{pic}</div>'
         slides += (f'<sc-if value="{{{{car_{i}}}}}" hint-placeholder-val="{{{{ {"true" if i == len(cars) - 1 else "false"} }}}}">'
                    f'{box}'
                    f'<p style="margin: 14px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{y} · Ferrari {E(car)}</p>'

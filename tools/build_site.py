@@ -34,7 +34,8 @@ BLOBS = {
  "2febe5b6641c2aee143fae146fe29db6": "/img/lauda-helmet-1970s.webp",
  "cef459ffe6e1fa3c4fc3be52e07a7581": "/img/norris-signature.png",
  "b44b16e9c5fee0f6d93411d8f8e81023": "/img/schumacher-signature.png",
- "213e43c9db834cfb72f771e1fea62b84": "/img/teams/ferrari-logo.svg"
+ "213e43c9db834cfb72f771e1fea62b84": "/img/teams/ferrari-logo.svg",
+ "0693b72c92a2e59ca1ef7d7a2b78730a": "/img/teams/ferrari-312t-1975.webp"
 }  # canvas uploads -> files in static/img
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 
