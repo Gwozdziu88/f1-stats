@@ -352,6 +352,9 @@ def track(name, desc):
     s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
     title, helmet, body, script = split_page(s)
     b = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: BLOBS[m.group(1)], body)
+    # webcam: the canvas shows a marked placeholder, the live site the Windy embed from templates/
+    b = re.sub(r'<div data-webcam="([a-z0-9_]+\.html)"[^>]*>.*?</div>',
+               lambda m: open(os.path.join(ROOT, 'templates', m.group(1)), encoding='utf-8').read().strip(), b, flags=re.S)
     b = fix_links(b)
     check(name, b)
     return page(title + ' · Pit Lane Archive', helmet, b, TRACK_JS, desc)

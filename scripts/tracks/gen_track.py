@@ -46,6 +46,14 @@ def build(key):
             (wn, f'Most wins: {lead(t["topw"])}', False), (tn, f'Most wins: {tm}', False), (pn, f'Most poles: {lead(t["topp"])}', False)]
     numbers = ''.join(tile(n, l, g) for n, l, g in nums)
     W = 'font-size: 13px; color: #6e6e73'
+    if sp.get('webcam'):
+        wf, wcap = sp['webcam']
+        webcam = (f'<div style="flex: 2 1 320px; border-radius: 14px; overflow: hidden; background: #f5f5f7; display: flex; flex-direction: column">'
+                  f'<div data-webcam="{wf}" style="flex: 1; min-height: 220px; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 15px; text-align: center; padding: 20px">'
+                  f'Webcam timelapse of today<br>(loads on the website)</div>'
+                  f'<p style="margin: 0; padding: 8px 12px; font-size: 12px; color: #6e6e73">Webcam: {wcap} · today’s timelapse</p></div>')
+    else:
+        webcam = ''
     now = f'''<section style="{CARD}">
 <h2 style="{H2}">Right now at {E(sp["short"])}</h2>
 <div style="display: flex; gap: 16px; flex-wrap: wrap">
@@ -57,9 +65,10 @@ def build(key):
 <p data-w="time" style="margin: 2px 0 0; {W}"></p>
 <p style="margin: 10px 0 0; font-size: 11px; color: #86868b">Weather: <a href="https://open-meteo.com/">Open-Meteo</a></p>
 </div>
-<div style="flex: 2 1 320px; min-height: 260px; border-radius: 14px; overflow: hidden; background: #f5f5f7" data-osm="{lat},{lon}" data-bbox="{sp["bbox"]}">
-<div style="height: 100%; min-height: 260px; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 15px; text-align: center; padding: 20px">Live map of the circuit<br>(loads on the website)</div>
+{webcam}
 </div>
+<div style="margin-top: 16px; min-height: 260px; border-radius: 14px; overflow: hidden; background: #f5f5f7" data-osm="{lat},{lon}" data-bbox="{sp["bbox"]}">
+<div style="height: 100%; min-height: 260px; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 15px; text-align: center; padding: 20px">Live map of the circuit<br>(loads on the website)</div>
 </div>
 <p style="margin: 10px 0 0; {W}">{sp["webcam_note"]}</p>
 </section>'''

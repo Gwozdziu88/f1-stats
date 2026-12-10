@@ -14,7 +14,8 @@ SPECS = {
              'eleven corners make it the fastest track on the calendar, so teams bring their lowest-downforce wings. The old banked oval still stands in the '
              'woods inside the circuit, and at Ferrari’s home race the tifosi flood the main straight after the finish to stand under the podium.'),
     wiki='https://en.wikipedia.org/wiki/Monza_Circuit',
-    webcam_note='No public live webcam of the circuit was found, so the map shows the circuit as it is today instead. We will add a webcam if one appears.',
+    webcam=('webcam_monza.html', 'Bresso Airport, 7.4 km south-west of the circuit'),
+    webcam_note='There is no public webcam at the circuit itself; the nearest one is at Bresso Airport. Webcam provided by <a href="https://www.windy.com/">windy.com</a> (<a href="https://www.windy.com/webcams/add">add a webcam</a>).',
     records=[('1:20.901', 'Race lap record', 'Lando Norris, McLaren, 2025'),
              ('1:18.887', 'Fastest qualifying lap', 'Lewis Hamilton, Mercedes, 2020: 264.362 km/h, the fastest lap in F1 history'),
              ('372.2 km/h', 'Top speed', 'Juan Pablo Montoya, McLaren-Mercedes, 2005 (circuit record)'),
