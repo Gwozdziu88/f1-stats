@@ -434,7 +434,7 @@ a.gp{color:#1d1d1f;font-weight:500}a.gp:hover{color:#0066cc}
   function setMenu(m) {
     cur = m;
     document.querySelectorAll('[data-menu]').forEach(function (b) { b.setAttribute('aria-expanded', b.dataset.menu === m ? 'true' : 'false'); });
-    ['seasons', 'gp', 'drivers', 'teams'].forEach(function (k) { document.getElementById('menu-' + k).hidden = k !== m; });
+    document.querySelectorAll('[data-menu]').forEach(function (b) { var p = document.getElementById('menu-' + b.dataset.menu); if (p) p.hidden = b.dataset.menu !== m; });
     dim.hidden = !m;
   }
   document.querySelectorAll('[data-menu]').forEach(function (b) {
