@@ -25,7 +25,7 @@ TEAMS = {'TeamFerrari': 'ferrari'}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/teams/' + slug for f, slug in TEAMS.items()})
 URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
-GETTY = {'DriverPiastri': 'getty_piastri.html', 'DriverHamilton': 'getty_hamilton.html', 'DriverNorris': 'getty_norris.html', 'DriverSchumacher': 'getty_schumacher.html', 'DriverLauda': 'getty_lauda.html', 'DriverAntonelli': 'getty_antonelli.html', 'DriverVerstappen': 'getty_verstappen.html'}  # driver page -> Getty Images embed code in templates/
+GETTY = {'DriverPiastri': 'getty_piastri.html', 'DriverHamilton': 'getty_hamilton.html', 'DriverNorris': 'getty_norris.html', 'DriverSchumacher': 'getty_schumacher.html', 'DriverLauda': 'getty_lauda.html', 'DriverAntonelli': 'getty_antonelli.html', 'DriverVerstappen': 'getty_verstappen.html', 'DriverRussell': 'getty_russell.html'}  # driver page -> Getty Images embed code in templates/
 BLOBS = {
  "6263d36a4bd1a141d93b01a6085eda90": "/img/piastri-helmet-2024.webp",
  "14d15b85aa2e4531ea2528b528a462b1": "/img/hamilton-helmet-2013.webp",
