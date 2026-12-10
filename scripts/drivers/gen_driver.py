@@ -90,7 +90,15 @@ def build(key):
 <tbody>{trs}</tbody></table></div>
 {notes}
 </section>'''
-    hf, halt, hcap = sp['helmet']
+    if sp.get('helmet'):
+        hf, halt, hcap = sp['helmet']
+        helmet_card = f'''<section style="flex: 1 1 300px; {CARD}; display: flex; flex-direction: column; box-sizing: border-box">
+<h2 style="{H2}">Helmet</h2>
+<img src="{BLOBS[hf]}" alt="{E(halt)}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px">
+<p style="margin: auto 0 0; padding-top: 8px; font-size: 12px; line-height: 1.4; color: #6e6e73">{hcap}</p>
+</section>'''
+    else:
+        helmet_card = ''
     main = f'''<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <section style="{CARD}">
 <h2 style="{H2}">Profile</h2>
@@ -107,11 +115,7 @@ def build(key):
 {seasons}
 </main>'''
     bottom = f'''<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch; margin-top: 20px">
-<section style="flex: 1 1 300px; {CARD}; display: flex; flex-direction: column; box-sizing: border-box">
-<h2 style="{H2}">Helmet</h2>
-<img src="{BLOBS[hf]}" alt="{E(halt)}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px">
-<p style="margin: auto 0 0; padding-top: 8px; font-size: 12px; line-height: 1.4; color: #6e6e73">{hcap}</p>
-</section>
+{helmet_card}
 <div style="flex: 999 1 560px; min-width: 0; display: flex; gap: 20px; flex-wrap: wrap">
 <section style="{CARD}; flex: 1 1 300px">
 <h2 style="{H2}">{sp.get("junior_title", "Junior career")}</h2>

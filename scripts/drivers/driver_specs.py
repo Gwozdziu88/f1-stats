@@ -123,3 +123,109 @@ SPECS = {
                 ('1985', 'Last win and retirement', 'Dutch Grand Prix at Zandvoort')],
     footer='Data: Jolpica F1. Helmet photo: Wikimedia Commons.', height=1800),
 }
+
+# --- 2026 batch: Antonelli, Verstappen, Russell, Leclerc, Hadjar (no helmet photos yet) ---
+SPECS.update({
+'antonelli': dict(
+    id='antonelli', file='DriverAntonelli', code='ANT', color='#1FC7B0', ink='#0b3b35',
+    sub='Mercedes · #12 · 2026 World Champion',
+    facts=[('Nationality', 'Italian'), ('Born', '25 August 2006 (age 20)'), ('Birthplace', 'Bologna, Italy'),
+           ('F1 debut', '2025 Australian GP'), ('Team', 'Mercedes (since 2025)'), ('Number', '12')],
+    profile=('Kimi Antonelli, born in Bologna, joined the Mercedes junior programme in 2019 while still in karting. '
+             'He won four single-seater titles in two seasons, then skipped Formula 3 and went straight to Formula 2 in 2024. '
+             'Mercedes promoted him to Formula 1 in 2025 to replace Lewis Hamilton, and in his second season he won ten races and the 2026 title, '
+             'clinching it in Mexico City at 20 years and 68 days old, the youngest champion in the history of the sport.'),
+    wiki='https://en.wikipedia.org/wiki/Kimi_Antonelli',
+    number_notes=['Grands Prix started, from Jolpica F1. Points include sprint races.'],
+    junior=[('2019', 'Mercedes junior programme', 'Signed while still racing karts'),
+            ('2022', 'Italian and ADAC F4 champion', 'Both titles in his first full season in cars, with Prema'),
+            ('2023', 'Formula Regional champion', 'Won the Middle East series and the European series'),
+            ('2024', 'Formula 2 with Prema', 'Skipped F3; won at Silverstone and Budapest, sixth overall')],
+    highlights=[('2025', 'F1 debut in Melbourne', 'Mercedes team-mate to George Russell'),
+                ('2025', 'First podium', 'Third in the Canadian Grand Prix'),
+                ('2026', 'First pole and first win', 'Both at the Chinese Grand Prix'),
+                ('2026', 'Ten wins', 'Including Monaco, Monza and Austin'),
+                ('2026', 'World Champion', 'Clinched in Mexico City: the youngest champion ever, at 20')],
+    footer='Data: Jolpica F1, after the 2026 season. Youngest-champion age from Kerbside.', height=1700),
+'max_verstappen': dict(
+    id='max_verstappen', file='DriverVerstappen', code='VER', color='#3B5BBF',
+    sub='Red Bull · #3 · 4× World Champion',
+    facts=[('Nationality', 'Dutch'), ('Born', '30 September 1997 (age 29)'), ('Birthplace', 'Hasselt, Belgium'),
+           ('F1 debut', '2015 Australian GP'), ('Teams', 'Toro Rosso, Red Bull'), ('Number', '3 (2026)')],
+    profile=('Max Verstappen, son of former F1 driver Jos Verstappen, was a karting world champion in 2013 and spent a single season in Formula 3 before '
+             'Toro Rosso put him in Formula 1 in 2015 at 17, the youngest driver ever to start a Grand Prix. Promoted to Red Bull in 2016, he won on his first '
+             'race for the team. He won four titles in a row from 2021 to 2024, including a record 19 wins in 2023, lost the 2025 title by two points, '
+             'and finished runner-up again in 2026 with five wins.'),
+    wiki='https://en.wikipedia.org/wiki/Max_Verstappen',
+    number_notes=['Grands Prix started, from Jolpica F1. Points include sprint races.'],
+    junior=[('2013', 'Karting world champion', 'KZ class; also European champion'),
+            ('2014', 'European Formula 3', 'Ten wins, third overall in his only car season before F1'),
+            ('2014', 'Red Bull junior', 'Signed during his F3 season')],
+    highlights=[('2015', 'Debut at 17 with Toro Rosso', 'The youngest Grand Prix starter ever'),
+                ('2016', 'Won on his Red Bull debut', 'Spanish Grand Prix, the youngest winner at 18'),
+                ('2019', 'First pole', 'Hungarian Grand Prix'),
+                ('2021', 'First world title', 'Decided at the final race in Abu Dhabi'),
+                ('2023', '19 wins in one season', 'His third title; a record for one season'),
+                ('2024', 'Fourth title in a row', ''),
+                ('2025', 'Runner-up by two points', 'Lando Norris won the title'),
+                ('2026', 'Runner-up again', 'Five wins, including the finale in Abu Dhabi')],
+    footer='Data: Jolpica F1, after the 2026 season.', height=1800),
+'russell': dict(
+    id='russell', file='DriverRussell', code='RUS', color='#1FC7B0', ink='#0b3b35',
+    sub='Mercedes · #63',
+    facts=[('Nationality', 'British'), ('Born', '15 February 1998 (age 28)'), ('Birthplace', 'King’s Lynn, England'),
+           ('F1 debut', '2019 Australian GP'), ('Teams', 'Williams, Mercedes'), ('Number', '63')],
+    profile=('George Russell won the GP3 title in 2017 and Formula 2 in 2018 as a Mercedes junior, then spent three seasons learning at Williams. '
+             'Standing in for Lewis Hamilton at the 2020 Sakhir Grand Prix, he nearly won for Mercedes on his first try. '
+             'He joined Mercedes full time in 2022, won his first race in São Paulo that year, and won races again in 2024, 2025 and 2026. '
+             'In 2026 he finished third, with three wins, behind his champion team-mate Kimi Antonelli.'),
+    wiki='https://en.wikipedia.org/wiki/George_Russell_(racing_driver)',
+    number_notes=['Grands Prix started, from Jolpica F1. Points include sprint races.'],
+    junior=[('2017', 'GP3 champion', 'Signed by the Mercedes junior programme the same year'),
+            ('2018', 'Formula 2 champion', 'Title in his rookie season')],
+    highlights=[('2019', 'Debut with Williams', 'Three seasons with the team'),
+                ('2020', 'Mercedes stand-in at Sakhir', 'Replaced Hamilton and led until a pit-stop mix-up and a puncture'),
+                ('2021', 'First podium', 'Second in the rain-shortened Belgian Grand Prix'),
+                ('2022', 'First pole and first win', 'Pole in Hungary; win in São Paulo'),
+                ('2026', 'Third in the championship', 'Wins in Australia, Austria and Azerbaijan')],
+    footer='Data: Jolpica F1, after the 2026 season.', height=1750),
+'leclerc': dict(
+    id='leclerc', file='DriverLeclerc', code='LEC', color='#DC2B31',
+    sub='Ferrari · #16',
+    facts=[('Nationality', 'Monégasque'), ('Born', '16 October 1997 (age 29)'), ('Birthplace', 'Monte Carlo, Monaco'),
+           ('F1 debut', '2018 Australian GP'), ('Teams', 'Sauber, Ferrari'), ('Number', '16')],
+    profile=('Charles Leclerc won GP3 in 2016 and Formula 2 in 2017, both in his first season, as a member of the Ferrari Driver Academy. '
+             'After one year at Sauber he joined Ferrari in 2019 and won at Spa and Monza that summer. He was runner-up in 2022, '
+             'won his home Grand Prix in Monaco in 2024, and is one of the strongest qualifiers of his era. '
+             'In 2026 he won the British Grand Prix and finished sixth, alongside Lewis Hamilton.'),
+    wiki='https://en.wikipedia.org/wiki/Charles_Leclerc',
+    number_notes=['Grands Prix started, from Jolpica F1. Points include sprint races.'],
+    table_notes=['Disqualified from the 2025 Chinese Grand Prix: his car was under the minimum weight.'],
+    junior=[('2016', 'GP3 champion', 'Joined the Ferrari Driver Academy the same year'),
+            ('2017', 'Formula 2 champion', 'Title in his rookie season')],
+    highlights=[('2018', 'Debut with Sauber', 'Points in ten races'),
+                ('2019', 'First pole, first wins', 'Pole in Bahrain; wins at Spa and Monza for Ferrari'),
+                ('2022', 'Runner-up', 'Three wins, second to Verstappen'),
+                ('2024', 'Home win in Monaco', 'Third in the championship'),
+                ('2026', 'British Grand Prix win', 'Sixth in the championship')],
+    footer='Data: Jolpica F1, after the 2026 season.', height=1800),
+'hadjar': dict(
+    id='hadjar', file='DriverHadjar', code='HAD', color='#3B5BBF',
+    sub='Red Bull · #6',
+    facts=[('Nationality', 'French'), ('Born', '28 September 2004 (age 22)'), ('Birthplace', 'Paris, France'),
+           ('F1 debut', '2025 Australian GP'), ('Teams', 'Racing Bulls, Red Bull'), ('Number', '6')],
+    profile=('Isack Hadjar caught Red Bull’s eye with a Formula Regional win in Monaco in 2021 and joined its junior team in 2022. '
+             'He finished runner-up in Formula 2 in 2024, nicknamed “le Petit Prost” in France, and made his F1 debut with Racing Bulls in 2025, '
+             'where he took a first podium at Zandvoort. Promoted to Red Bull alongside Max Verstappen for 2026, he finished eighth, '
+             'took three podiums and ended the season with pole position in Abu Dhabi.'),
+    wiki='https://en.wikipedia.org/wiki/Isack_Hadjar',
+    number_notes=['Grands Prix started, from Jolpica F1, which counts his 2025 Melbourne debut (he crashed on the formation lap). Points include sprint races.'],
+    junior=[('2021', 'Formula Regional European', 'Rookie champion, fifth overall; won in Monaco'),
+            ('2022', 'Red Bull junior, FIA F3', 'Four wins, fourth overall'),
+            ('2024', 'Formula 2 runner-up', 'Four feature-race wins with Campos')],
+    highlights=[('2025', 'Debut with Racing Bulls', 'Melbourne, the first of 24 races that year'),
+                ('2025', 'First podium', 'Third in the Dutch Grand Prix'),
+                ('2026', 'Promoted to Red Bull', 'Team-mate to Max Verstappen'),
+                ('2026', 'First pole', 'Abu Dhabi, the season finale')],
+    footer='Data: Jolpica F1, after the 2026 season.', height=1700),
+})

@@ -20,7 +20,7 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          16: ('Race2026_16_Malaysia', 'malaysia'), 17: ('Race2026_17_Singapore', 'singapore'),
          18: ('Race2026_18_USA', 'united-states'), 19: ('Race2026_19_Mexico', 'mexico'), 20: ('Race2026_20_Brazil', 'sao-paulo'),
          21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar'), 23: ('Race2026_23_AbuDhabi', 'abu-dhabi')}
-DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda"}
+DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda", "DriverAntonelli": "kimi-antonelli", "DriverVerstappen": "max-verstappen", "DriverRussell": "george-russell", "DriverLeclerc": "charles-leclerc", "DriverHadjar": "isack-hadjar"}
 TEAMS = {'TeamFerrari': 'ferrari'}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/teams/' + slug for f, slug in TEAMS.items()})
@@ -244,7 +244,7 @@ def driver(name, desc):
     b = re.sub(r'<span style="font-size: 13px; text-align: center; padding: 0 20px">Photo: Getty Images embed<br>\(loads on the live site, with photographer credit\)</span>\n?', '', b)
     b = b.replace('background: #f5f5f7; border: 2px dashed #d2d2d7;', 'background: #f5f5f7;')
     if name in GETTY:  # portrait photo: Getty Images embed (free for non-commercial sites, credit shown by Getty)
-        b = re.sub(r'<div style="aspect-ratio: 4 / 5;[^"]*">\n<span[^>]*>[A-Z]{3}</span>\n</div>', lambda m: open(os.path.join(ROOT, 'templates', GETTY[name]), encoding='utf-8').read().strip(), b, count=1)
+        b = re.sub(r'<div style="aspect-ratio: 4 / 5;[^"]*">\n<span[^>]*>[A-Z]{3}</span>\n</div>', lambda m: open(os.path.join(ROOT, 'templates', GETTY[name]), encoding='utf-8').read().strip(), b, count=1) if name in GETTY else b
     b = fix_links(b)
     check(name, b)
     return page(title + ' · Pit Lane Archive', helmet, b, '', desc)

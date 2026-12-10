@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Kimi Antonelli — Driver profile · Pit Lane Archive</title>
+<meta name="description" content="Kimi Antonelli: career numbers, titles, every Formula 1 season, F1 highlights and helmet.">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:#fbfbfd}
+a{color:#0066cc;text-decoration:none}a:hover{color:#004499}
+table{border-collapse:collapse;width:100%}
+</style>
+<style>
+@keyframes menuGrow{from{opacity:0;transform:scaleY(0.92)}to{opacity:1;transform:none}}
+.navbtn{background:none;border:0;font-size:14px;padding:0 14px;height:44px;border-radius:22px;color:#424245}
+.navbtn[aria-expanded="true"]{color:#1d1d1f;font-weight:600;background:#ececf0}
+.panel{position:absolute;top:100%;left:0;right:0;background:#ffffff;border-top:1px solid #f0f0f2;box-shadow:0 24px 40px rgba(0,0,0,0.08);transform-origin:top center;animation:menuGrow 240ms cubic-bezier(0.2,0.8,0.2,1)}
+.panel-in{max-width:1024px;margin:0 auto;padding:32px 22px 40px;display:flex;gap:48px;flex-wrap:wrap}
+.lbl{margin:0 0 10px;font-size:12px;color:#6e6e73}
+.dec{text-align:left;background:none;border:0;font-size:21px;padding:6px 0;min-height:44px;font-weight:500;color:#6e6e73}
+.dec[aria-pressed="true"]{font-weight:700;color:#1d1d1f}
+.years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.year{font-size:24px;font-weight:600;padding:10px 0;color:#c7c7cc}
+a.year{color:#0066cc}
+.gplist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px}
+.gp{font-size:15px;padding:6px 0;min-height:24px;color:#8e8e93}
+a.gp{color:#1d1d1f;font-weight:500}a.gp:hover{color:#0066cc}
+.dim{position:fixed;inset:0;z-index:5;background:rgba(29,29,31,0.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.navbtn.cur{color:#1d1d1f;font-weight:600}
+#hdr button{font-family:inherit;cursor:pointer}
+#hdr a{text-decoration:none}
+@media (max-width:700px){#hdr nav{flex-wrap:wrap;height:auto!important;padding:4px 12px!important;gap:0!important}#hdr .navwrap{order:3;width:100%;justify-content:space-between;gap:0!important}.navbtn{padding:0 10px;height:40px}.years{grid-template-columns:repeat(3,minmax(0,1fr))}.gplist{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-in{gap:24px;padding:20px 16px 28px}}
+</style>
+</head>
+<body>
+
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1d1d1f; background: #fbfbfd; padding-bottom: 56px">
+<header id="hdr" style="font-family:Inter,-apple-system,system-ui,sans-serif;position:sticky;top:0;z-index:10;background:rgba(251,251,253,0.92);border-bottom:1px solid #e5e5ea">
+<nav aria-label="Main" style="max-width:1024px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="/" style="font-weight:700;font-size:17px;color:#1d1d1f;letter-spacing:-0.02em">Pit Lane Archive</a>
+<div class="navwrap" style="display:flex;gap:4px;flex-wrap:wrap">
+<button type="button" class="navbtn" data-menu="seasons" aria-expanded="false" aria-controls="menu-seasons">Seasons</button>
+<button type="button" class="navbtn" data-menu="gp" aria-expanded="false" aria-controls="menu-gp">Grand Prix</button>
+<button type="button" class="navbtn cur" data-menu="drivers" aria-expanded="false" aria-controls="menu-drivers">Drivers</button>
+<button type="button" class="navbtn" data-menu="teams" aria-expanded="false" aria-controls="menu-teams">Teams</button>
+</div>
+<a href="/#q" aria-label="Search" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#424245">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+</a>
+</nav>
+
+<div id="menu-seasons" class="panel" hidden><div class="panel-in">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:160px"><p class="lbl">Decades</p><div id="decades" style="display:flex;flex-direction:column"></div></div>
+<div style="flex:1 1 400px"><p class="lbl"><span id="declabel">2020s</span> seasons · grey ones are coming later</p><div id="years" class="years"></div></div>
+</div></div>
+
+<div id="menu-gp" class="panel" hidden><div class="panel-in">
+<div style="flex:1 1 600px"><p class="lbl">2026 Grand Prix · grey ones get their page later</p><div id="gplist" class="gplist"></div></div>
+</div></div>
+
+<div id="menu-drivers" class="panel" hidden><div class="panel-in"><div style="flex:1 1 600px"><p class="lbl">Driver pages so far · more coming later</p><div style="display:flex;flex-wrap:wrap;gap:10px 28px"><a href="/drivers/kimi-antonelli" style="font-weight:600;font-size:17px">Kimi Antonelli ›</a><a href="/drivers/isack-hadjar" style="font-weight:600;font-size:17px">Isack Hadjar ›</a><a href="/drivers/lewis-hamilton" style="font-weight:600;font-size:17px">Lewis Hamilton ›</a><a href="/drivers/niki-lauda" style="font-weight:600;font-size:17px">Niki Lauda ›</a><a href="/drivers/charles-leclerc" style="font-weight:600;font-size:17px">Charles Leclerc ›</a><a href="/drivers/lando-norris" style="font-weight:600;font-size:17px">Lando Norris ›</a><a href="/drivers/oscar-piastri" style="font-weight:600;font-size:17px">Oscar Piastri ›</a><a href="/drivers/george-russell" style="font-weight:600;font-size:17px">George Russell ›</a><a href="/drivers/michael-schumacher" style="font-weight:600;font-size:17px">Michael Schumacher ›</a><a href="/drivers/max-verstappen" style="font-weight:600;font-size:17px">Max Verstappen ›</a></div></div></div></div>
+<div id="menu-teams" class="panel" hidden><div class="panel-in"><div style="flex:1 1 600px"><p class="lbl">Team pages so far · more coming later</p><div style="display:flex;flex-wrap:wrap;gap:10px 28px"><a href="/teams/ferrari" style="font-weight:600;font-size:17px">Ferrari ›</a></div></div></div></div>
+</header>
+<div id="dim" class="dim" aria-hidden="true" hidden></div>
+<div style="max-width: 1100px; margin: 0 auto; padding: 28px 22px 0">
+<p style="margin: 0 0 20px; font-size: 13px; color: #6e6e73"><a href="/">Drivers</a> › A › Andrea Kimi Antonelli</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+
+<aside style="flex: 1 1 300px; max-width: 340px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); padding: 16px">
+<div style="aspect-ratio: 4 / 5; border-radius: 14px; background: #f5f5f7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6e6e73">
+<span style="width: 96px; height: 96px; border-radius: 50%; background: #1FC7B0; color: #0b3b35; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800">ANT</span>
+</div>
+<h1 style="margin: 16px 4px 2px; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em">Andrea Kimi Antonelli</h1>
+<p style="margin: 0 4px; font-size: 15px; color: #6e6e73">Mercedes · #12 · 2026 World Champion</p>
+<div style="margin: 14px 4px 0; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #FFF4CC, #FFE8A3)"><p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: #7A5A00; letter-spacing: -0.01em"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3V3zm0 5H6a2 2 0 0 0 1 1.7V8zm10 0v1.7A2 2 0 0 0 18 8h-1z" fill="#C9930A"/></svg>1× World Champion</p><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px"><span style="display: inline-block; padding: 3px 8px; border-radius: 8px; background: #ffffff; border: 1px solid #EBD38A; font-size: 12px; font-weight: 700; color: #B8860B; font-variant-numeric: tabular-nums">2026</span></div></div>
+<div style="margin: 12px 4px 0"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Nationality</span><span style="font-weight: 600; text-align: right">Italian</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Born</span><span style="font-weight: 600; text-align: right">25 August 2006 (age 20)</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Birthplace</span><span style="font-weight: 600; text-align: right">Bologna, Italy</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">F1 debut</span><span style="font-weight: 600; text-align: right">2025 Australian GP</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Team</span><span style="font-weight: 600; text-align: right">Mercedes (since 2025)</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Number</span><span style="font-weight: 600; text-align: right">12</span></div></div>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04)">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Profile</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Kimi Antonelli, born in Bologna, joined the Mercedes junior programme in 2019 while still in karting. He won four single-seater titles in two seasons, then skipped Formula 3 and went straight to Formula 2 in 2024. Mercedes promoted him to Formula 1 in 2025 to replace Lewis Hamilton, and in his second season he won ten races and the 2026 title, clinching it in Mexico City at 20 years and 68 days old, the youngest champion in the history of the sport.</p>
+<p style="margin: 12px 0 0; font-size: 14px"><a href="https://en.wikipedia.org/wiki/Kimi_Antonelli">Read more on Wikipedia ›</a></p>
+</section>
+
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04)">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Career in numbers</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div style="background: #FFF8E1; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #B8860B">1</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">World titles</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">47</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Grands Prix</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">10</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Wins</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">21</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Podiums</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">7</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Pole positions</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">592</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Points</p></div></div>
+<p style="margin: 10px 0 0; font-size: 13px; color: #6e6e73">Grands Prix started, from Jolpica F1. Points include sprint races.</p>
+</section>
+
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04)">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Formula 1 seasons</h2>
+<div style="overflow-x: auto"><table>
+<thead><tr><th style="text-align: left; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 8px 10px; border-bottom: 1px solid #d2d2d7">Season</th><th style="text-align: left; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 8px 10px; border-bottom: 1px solid #d2d2d7">Team</th><th style="text-align: right; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 8px 10px; border-bottom: 1px solid #d2d2d7">Pos</th><th style="text-align: right; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 8px 10px; border-bottom: 1px solid #d2d2d7">Pts</th><th style="text-align: right; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 8px 10px; border-bottom: 1px solid #d2d2d7">Wins</th><th style="text-align: right; font-size: 12px; font-weight: 600; color: #6e6e73; padding: 8px 10px; border-bottom: 1px solid #d2d2d7">Podiums</th></tr></thead>
+<tbody><tr style="background: #FFF8E1"><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; font-weight: 600">2026</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="display: inline-flex; align-items: center; gap: 8px; margin-right: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1FC7B0"></span>Mercedes</span></td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right; white-space: nowrap"><span style="display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #B8860B"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3V3zm0 5H6a2 2 0 0 0 1 1.7V8zm10 0v1.7A2 2 0 0 0 18 8h-1z" fill="#D4A017"/></svg>Champion</span></td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums">442</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right">10</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right">18</td></tr><tr style=""><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; font-weight: 600">2025</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="display: inline-flex; align-items: center; gap: 8px; margin-right: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1FC7B0"></span>Mercedes</span></td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right; white-space: nowrap">7th</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums">150</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right">0</td><td style="padding: 9px 10px; border-bottom: 1px solid #f0f0f2; font-size: 15px; text-align: right">3</td></tr></tbody></table></div>
+
+</section>
+</main>
+</div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch; margin-top: 20px">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; gap: 20px; flex-wrap: wrap">
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); flex: 1 1 300px">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Junior career</h2>
+<ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2019</span><span style="font-size: 15px">Mercedes junior programme<span style="display: block; font-size: 13px; color: #6e6e73">Signed while still racing karts</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2022</span><span style="font-size: 15px">Italian and ADAC F4 champion<span style="display: block; font-size: 13px; color: #6e6e73">Both titles in his first full season in cars, with Prema</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2023</span><span style="font-size: 15px">Formula Regional champion<span style="display: block; font-size: 13px; color: #6e6e73">Won the Middle East series and the European series</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2024</span><span style="font-size: 15px">Formula 2 with Prema<span style="display: block; font-size: 13px; color: #6e6e73">Skipped F3; won at Silverstone and Budapest, sixth overall</span></span></li></ul>
+</section>
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); flex: 1 1 300px">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">F1 highlights</h2>
+<ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2025</span><span style="font-size: 15px">F1 debut in Melbourne<span style="display: block; font-size: 13px; color: #6e6e73">Mercedes team-mate to George Russell</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2025</span><span style="font-size: 15px">First podium<span style="display: block; font-size: 13px; color: #6e6e73">Third in the Canadian Grand Prix</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2026</span><span style="font-size: 15px">First pole and first win<span style="display: block; font-size: 13px; color: #6e6e73">Both at the Chinese Grand Prix</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2026</span><span style="font-size: 15px">Ten wins<span style="display: block; font-size: 13px; color: #6e6e73">Including Monaco, Monza and Austin</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2026</span><span style="font-size: 15px">World Champion<span style="display: block; font-size: 13px; color: #6e6e73">Clinched in Mexico City: the youngest champion ever, at 20</span></span></li></ul>
+</section>
+</div>
+</div>
+</div>
+<footer style="max-width: 1100px; margin: 40px auto 0; padding: 20px 22px 0; border-top: 1px solid #e5e5ea; font-size: 12px; color: #6e6e73">Data: Jolpica F1, after the 2026 season. Youngest-champion age from Kerbside. Not affiliated with Formula 1.</footer>
+</div>
+
+<script>
+
+</script>
+<script>
+(function () {
+  var RACES = [{"name": "Australian Grand Prix", "url": "/2026/australia"}, {"name": "Chinese Grand Prix", "url": "/2026/china"}, {"name": "Japanese Grand Prix", "url": "/2026/japan"}, {"name": "Miami Grand Prix", "url": "/2026/miami"}, {"name": "Canadian Grand Prix", "url": "/2026/canada"}, {"name": "Monaco Grand Prix", "url": "/2026/monaco"}, {"name": "Barcelona Grand Prix", "url": "/2026/barcelona"}, {"name": "Austrian Grand Prix", "url": "/2026/austria"}, {"name": "British Grand Prix", "url": "/2026/great-britain"}, {"name": "Belgian Grand Prix", "url": "/2026/belgium"}, {"name": "Hungarian Grand Prix", "url": "/2026/hungary"}, {"name": "Dutch Grand Prix", "url": "/2026/netherlands"}, {"name": "Italian Grand Prix", "url": "/2026/italy"}, {"name": "Spanish Grand Prix", "url": "/2026/madrid"}, {"name": "Azerbaijan Grand Prix", "url": "/2026/azerbaijan"}, {"name": "Bahrain Grand Prix in Malaysia", "url": "/2026/malaysia"}, {"name": "Singapore Grand Prix", "url": "/2026/singapore"}, {"name": "United States Grand Prix", "url": "/2026/united-states"}, {"name": "Mexico City Grand Prix", "url": "/2026/mexico"}, {"name": "Brazilian Grand Prix", "url": "/2026/sao-paulo"}, {"name": "Las Vegas Grand Prix", "url": "/2026/las-vegas"}, {"name": "Qatar Grand Prix", "url": "/2026/qatar"}, {"name": "Abu Dhabi Grand Prix", "url": "/2026/abu-dhabi"}];
+  // ---- menu
+  var cur = null, byHover = null, timer = null, hdr = document.getElementById('hdr'), dim = document.getElementById('dim');
+  function setMenu(m) {
+    cur = m;
+    document.querySelectorAll('[data-menu]').forEach(function (b) { b.setAttribute('aria-expanded', b.dataset.menu === m ? 'true' : 'false'); });
+    ['seasons', 'gp', 'drivers', 'teams'].forEach(function (k) { document.getElementById('menu-' + k).hidden = k !== m; });
+    dim.hidden = !m;
+  }
+  document.querySelectorAll('[data-menu]').forEach(function (b) {
+    // a click right after hovering keeps the menu open instead of closing it again
+    b.addEventListener('click', function () { var m = b.dataset.menu; if (cur === m && byHover === m) { byHover = null; return; } byHover = null; setMenu(cur === m ? null : m); });
+    // hover opens menus only for a real mouse; on touch screens a tap toggles them (iOS also fires hover events on tap)
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(timer); if (cur !== b.dataset.menu) { setMenu(b.dataset.menu); byHover = b.dataset.menu; } });
+  });
+  hdr.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') clearTimeout(timer); });
+  hdr.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(function () { setMenu(null); }, 250); });
+  dim.addEventListener('click', function () { setMenu(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) setMenu(null); });
+  // seasons: decades -> years; only seasons that are online are links
+  var ONLINE = { 2026: '/2026' }, dec = 2020;
+  function drawYears() {
+    document.getElementById('declabel').textContent = dec + 's';
+    var h = '';
+    for (var y = dec; y < dec + 10 && y <= 2026; y++) h += ONLINE[y] ? '<a class="year" href="' + ONLINE[y] + '">' + y + '</a>' : '<span class="year">' + y + '</span>';
+    document.getElementById('years').innerHTML = h;
+    document.querySelectorAll('.dec').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.dec === dec ? 'true' : 'false'); });
+  }
+  var dh = '';
+  [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(function (d) { dh += '<button type="button" class="dec" data-dec="' + d + '" aria-pressed="false">' + d + 's</button>'; });
+  document.getElementById('decades').innerHTML = dh;
+  document.querySelectorAll('.dec').forEach(function (b) { b.addEventListener('click', function () { dec = +b.dataset.dec; drawYears(); }); });
+  drawYears();
+  // grand prix list (2026)
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  document.getElementById('gplist').innerHTML = RACES.map(function (r) {
+    return r.url ? '<a class="gp" href="' + r.url + '">' + esc(r.name) + '</a>' : '<span class="gp">' + esc(r.name) + '</span>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
