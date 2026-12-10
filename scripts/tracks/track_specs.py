@@ -3,7 +3,7 @@ SPECS = {
 'monza': dict(
     id='monza', file='TrackMonza', name='Autodromo Nazionale Monza', short='Monza', country='Italy', color='#DC2B31',
     sub='Monza, Italy · “The Temple of Speed”', tz='Europe/Rome', bbox='9.2700,45.6040,9.2990,45.6330',
-    site='https://www.monzanet.it/en/',
+    site='https://www.monzanet.it/',
     map=('/_blob/9aca289b852bf67e76017d796aa97d86', 'Monza track map with the 11 corners numbered and named, from the start straight through the Variante del Rettifilo, Curva Grande, Lesmo, Ascari to the Parabolica',
          'Map <a href="https://commons.wikimedia.org/wiki/File:Monza_track_map.svg">Will Pittenger</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons. The old banked oval is shown in grey.'),
     facts=[('Opened', '3 September 1922'), ('Length', '5.793 km'), ('Turns', '11 (7 right, 4 left)'),
