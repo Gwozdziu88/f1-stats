@@ -26,7 +26,7 @@ SPECS = {
     logo=('/_blob/213e43c9db834cfb72f771e1fea62b84', 'Scuderia Ferrari logo', 'Logo: Wikimedia Commons (de.wikipedia), trademark of Ferrari S.p.A.'),
     # Car gallery: (year, car, who drove it / why it matters, image or None, photo credit)
     cars=[('1952', '500 F2', 'Ascari’s first title car', None, ''),
-          ('1961', '156 “Sharknose”', 'Phil Hill champion; first constructors’ title', None, ''),
+          ('1961', '156 “Sharknose”', 'Phil Hill champion; first constructors’ title', 'getty:getty_ferrari_1961.html', ''),
           ('1964', '158', 'John Surtees, champion on two and four wheels', 'getty:getty_ferrari_1964.html', ''),
           ('1975', '312T', 'Niki Lauda’s first title', '/_blob/0693b72c92a2e59ca1ef7d7a2b78730a', 'Photo <a href="https://www.flickr.com/people/23739231@N00">edvvc</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ferrari_312T_1975.jpg">Wikimedia Commons</a>, cropped'),
           ('1979', '312T4', 'Jody Scheckter champion; Ferrari’s first ground-effect car', 'getty:getty_ferrari_1979.html', ''),
@@ -39,6 +39,8 @@ SPECS = {
     # Car specs for "Compare": year -> rows of (label, value, score). score = number to rank on (higher is better), or None
     spec_rows=['Engine', 'Power', 'Max revs', 'Turbo', 'Hybrid', 'Weight', 'Gearbox', 'Fuel tank', 'Refuelling', 'Halo', 'Tyres', 'Downforce'],
     specs={
+      '1961': ['1.5 L V6', ('190 hp', 190), ('9,500 rpm', 9500), 'No', 'No', '≈470 kg⁶', '5-speed manual', '150 L',
+               'No', 'No', 'Dunlop', 'Not published'],
       '1964': ['1.5 L V8', ('210 hp', 210), ('11,000 rpm', 11000), 'No', 'No', '468 kg⁵', '5-speed manual', '125 L',
                'No', 'No', 'Dunlop, 13″', 'Not published'],
       '1975': ['3.0 L flat-12', ('495 hp', 495), ('12,200 rpm', 12200), 'No', 'No', '575 kg¹', '5-speed manual', '200 L',
@@ -62,7 +64,8 @@ SPECS = {
                 '³ About 400 kW (≈536 hp) from the engine plus 350 kW (≈470 hp) from the electric motor.',
                 '⁴ Ferrari does not publish total power; about 1,000 hp is the usual estimate (engine plus 120 kW electric).',
                 '⁵ Dry weight: without water, oil, fuel or driver.',
+                '⁶ Ferrari’s own approximate figure. The 1961 minimum weight was 450 kg with liquids but without fuel.',
                 'The highest power and revs among the selected cars are shown in team red. Teams rarely publish fuel tank size or downforce.',
-                'Sources: Ferrari car pages and launch specs (158, 312T, 312T4, 641, F1-2000, F2004, F2007, SF-24, SF-26), Wikipedia, F1Technical.'],
+                'Sources: Ferrari car pages and launch specs (156, 158, 312T, 312T4, 641, F1-2000, F2004, F2007, SF-24, SF-26), Wikipedia, F1Technical.'],
     footer='Data: Jolpica F1, after the 2026 season.', height=4100),
 }
