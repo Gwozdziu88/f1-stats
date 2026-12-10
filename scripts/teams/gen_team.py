@@ -127,7 +127,7 @@ def build(key):
             box = f'<div class="carframe" style="border-radius: 16px; background: #f5f5f7; overflow: hidden">{pic}</div>'
         slides += (f'<sc-if value="{{{{car_{i}}}}}" hint-placeholder-val="{{{{ {"true" if i == len(cars) - 1 else "false"} }}}}">'
                    f'{box}'
-                   f'<div style="height: 92px; overflow: hidden"><p style="margin: 14px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{y} · Ferrari {E(car)}</p>'
+                   f'<div class="carcap" style="overflow: hidden"><p style="margin: 14px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{y} · Ferrari {E(car)}</p>'
                    f'<p style="margin: 2px 0 0; font-size: 15px; color: #6e6e73">{note}{cap}</p></div></sc-if>')
     arrow = lambda d, h: (f'<button type="button" onClick="{{{{{h}}}}}" aria-label="{"Previous" if d < 0 else "Next"} car" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d2d2d7; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit">'
                           f'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 5l-7 7 7 7" if d < 0 else "M9 5l7 7-7 7"}" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
@@ -191,7 +191,7 @@ def build(key):
 body{{margin:0;background:#fbfbfd}}
 a{{color:#0066cc;text-decoration:none}}a:hover{{color:#004499}}
 table{{border-collapse:collapse;width:100%}}
-.carframe{{aspect-ratio:16/9}}@media (max-width:600px){{.carframe{{aspect-ratio:4/3}}}}
+.carframe{{aspect-ratio:16/9}}.carcap{{height:92px}}@media (max-width:600px){{.carframe{{aspect-ratio:4/3}}.carcap{{height:136px}}}}
 </style>
 </helmet>
 <div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1d1d1f; background: #fbfbfd; padding-bottom: 56px">
