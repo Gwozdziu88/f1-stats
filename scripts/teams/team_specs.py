@@ -25,7 +25,7 @@ SPECS = {
                 ('2026', 'Runner-up to Mercedes', 'Wins for Hamilton (Barcelona, his first for Ferrari) and Leclerc (Silverstone)')],
     logo=('/_blob/213e43c9db834cfb72f771e1fea62b84', 'Scuderia Ferrari logo', 'Logo: Wikimedia Commons (de.wikipedia), trademark of Ferrari S.p.A.'),
     # Car gallery: (year, car, who drove it / why it matters, image or None, photo credit)
-    cars=[('1952', '500 F2', 'Ascari’s first title car', None, ''),
+    cars=[('1952', '500 F2', 'Ascari’s first title car; engine in the front', 'getty:getty_ferrari_1952.html', ''),
           ('1961', '156 “Sharknose”', 'Phil Hill champion; first constructors’ title', 'getty:getty_ferrari_1961.html', ''),
           ('1964', '158', 'John Surtees, champion on two and four wheels', 'getty:getty_ferrari_1964.html', ''),
           ('1975', '312T', 'Niki Lauda’s first title', '/_blob/0693b72c92a2e59ca1ef7d7a2b78730a', 'Photo <a href="https://www.flickr.com/people/23739231@N00">edvvc</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ferrari_312T_1975.jpg">Wikimedia Commons</a>, cropped'),
@@ -39,6 +39,8 @@ SPECS = {
     # Car specs for "Compare": year -> rows of (label, value, score). score = number to rank on (higher is better), or None
     spec_rows=['Engine', 'Power', 'Max revs', 'Turbo', 'Hybrid', 'Weight', 'Gearbox', 'Fuel tank', 'Refuelling', 'Halo', 'Tyres', 'Downforce'],
     specs={
+      '1952': ['2.0 L inline-4 (front)', ('185 hp', 185), ('7,500 rpm', 7500), 'No', 'No', '560 kg⁵', '4-speed manual', '150 L',
+               'No', 'No', 'Pirelli', 'Not published'],
       '1961': ['1.5 L V6', ('190 hp', 190), ('9,500 rpm', 9500), 'No', 'No', '≈470 kg⁶', '5-speed manual', '150 L',
                'No', 'No', 'Dunlop', 'Not published'],
       '1964': ['1.5 L V8', ('210 hp', 210), ('11,000 rpm', 11000), 'No', 'No', '468 kg⁵', '5-speed manual', '125 L',
@@ -66,6 +68,6 @@ SPECS = {
                 '⁵ Dry weight: without water, oil, fuel or driver.',
                 '⁶ Ferrari’s own approximate figure. The 1961 minimum weight was 450 kg with liquids but without fuel.',
                 'The highest power and revs among the selected cars are shown in team red. Teams rarely publish fuel tank size or downforce.',
-                'Sources: Ferrari car pages and launch specs (156, 158, 312T, 312T4, 641, F1-2000, F2004, F2007, SF-24, SF-26), Wikipedia, F1Technical.'],
+                'Sources: Ferrari car pages and launch specs (500 F2, 156, 158, 312T, 312T4, 641, F1-2000, F2004, F2007, SF-24, SF-26), Wikipedia, F1Technical.'],
     footer='Data: Jolpica F1, after the 2026 season.', height=4100),
 }
