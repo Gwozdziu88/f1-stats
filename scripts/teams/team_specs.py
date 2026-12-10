@@ -29,7 +29,7 @@ SPECS = {
           ('1961', '156 “Sharknose”', 'Phil Hill champion; first constructors’ title', None, ''),
           ('1964', '158', 'John Surtees, champion on two and four wheels', None, ''),
           ('1975', '312T', 'Niki Lauda’s first title', '/_blob/0693b72c92a2e59ca1ef7d7a2b78730a', 'Photo <a href="https://www.flickr.com/people/23739231@N00">edvvc</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ferrari_312T_1975.jpg">Wikimedia Commons</a>, cropped'),
-          ('1979', '312T4', 'Jody Scheckter champion', None, ''),
+          ('1979', '312T4', 'Jody Scheckter champion; Ferrari’s first ground-effect car', 'getty:getty_ferrari_1979.html', ''),
           ('1990', '641', 'Alain Prost’s title fight with Senna', 'getty:getty_ferrari_1990.html', ''),
           ('2000', 'F1-2000', 'Schumacher’s first Ferrari title, ending a 21-year wait for a drivers’ crown', 'getty:getty_ferrari_2000.html', ''),
           ('2004', 'F2004', 'So fast in testing that Ferrari checked it for 12 hours; then won 15 of 18 races', 'getty:getty_ferrari_2004.html', ''),
@@ -41,6 +41,8 @@ SPECS = {
     specs={
       '1975': ['3.0 L flat-12', ('495 hp', 495), ('12,200 rpm', 12200), 'No', 'No', '575 kg¹', '5-speed manual', '200 L',
                'No', 'No', 'Goodyear, 13″', 'Not published'],
+      '1979': ['3.0 L flat-12', ('515 hp', 515), ('12,300 rpm', 12300), 'No', 'No', '590 kg¹', '5-speed manual', '175–190 L',
+               'No', 'No', 'Michelin, 13″', 'Not published'],
       '1990': ['3.5 L V12', ('680 hp', 680), ('12,750 rpm', 12750), 'No (banned from 1989)', 'No', '503 kg¹', '7-speed semi-automatic', 'Not published',
                'No (banned 1984–1993)', 'No', 'Goodyear, 13″', 'Not published'],
       '2000': ['3.0 L V10', ('805 hp', 805), ('17,300 rpm', 17300), 'No', 'No', '600 kg²', '7-speed semi-automatic', 'Not published',
@@ -58,6 +60,6 @@ SPECS = {
                 '³ About 400 kW (≈536 hp) from the engine plus 350 kW (≈470 hp) from the electric motor.',
                 '⁴ Ferrari does not publish total power; about 1,000 hp is the usual estimate (engine plus 120 kW electric).',
                 'The highest power and revs among the selected cars are shown in team red. Teams rarely publish fuel tank size or downforce.',
-                'Sources: Ferrari car pages and launch specs (312T, 641, F1-2000, F2004, F2007, SF-24, SF-26), Wikipedia, F1Technical.'],
+                'Sources: Ferrari car pages and launch specs (312T, 312T4, 641, F1-2000, F2004, F2007, SF-24, SF-26), Wikipedia, F1Technical.'],
     footer='Data: Jolpica F1, after the 2026 season.', height=4100),
 }
