@@ -22,8 +22,10 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar'), 23: ('Race2026_23_AbuDhabi', 'abu-dhabi')}
 DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda", "DriverAntonelli": "kimi-antonelli", "DriverVerstappen": "max-verstappen", "DriverRussell": "george-russell", "DriverLeclerc": "charles-leclerc", "DriverHadjar": "isack-hadjar"}
 TEAMS = {'TeamFerrari': 'ferrari'}
+TRACKS = {'TrackMonza': 'monza'}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/teams/' + slug for f, slug in TEAMS.items()})
+URL.update({f: '/tracks/' + slug for f, slug in TRACKS.items()})
 URL.update({f: '/drivers/' + slug for f, slug in DRIVERS.items()})
 GETTY = {'DriverPiastri': 'getty_piastri.html', 'DriverHamilton': 'getty_hamilton.html', 'DriverNorris': 'getty_norris.html', 'DriverSchumacher': 'getty_schumacher.html', 'DriverLauda': 'getty_lauda.html', 'DriverAntonelli': 'getty_antonelli.html', 'DriverVerstappen': 'getty_verstappen.html', 'DriverRussell': 'getty_russell.html', 'DriverLeclerc': 'getty_leclerc.html', 'DriverHadjar': 'getty_hadjar.html'}  # driver page -> Getty Images embed code in templates/
 BLOBS = {
@@ -35,7 +37,8 @@ BLOBS = {
  "cef459ffe6e1fa3c4fc3be52e07a7581": "/img/norris-signature.png",
  "b44b16e9c5fee0f6d93411d8f8e81023": "/img/schumacher-signature.png",
  "213e43c9db834cfb72f771e1fea62b84": "/img/teams/ferrari-logo.svg",
- "0693b72c92a2e59ca1ef7d7a2b78730a": "/img/teams/ferrari-312t-1975.webp"
+ "0693b72c92a2e59ca1ef7d7a2b78730a": "/img/teams/ferrari-312t-1975.webp",
+ "9aca289b852bf67e76017d796aa97d86": "/img/tracks/monza-track-map.svg"
 }  # canvas uploads -> files in static/img
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 
@@ -312,6 +315,48 @@ def team(name, desc):
     return page(title + ' · Pit Lane Archive', helmet, b, TEAM_JS.replace('__COL__', col).replace('__HAS__', has.group(1) if has else '[]').replace('__SCORES__', sc.group(1) if sc else '{}'), desc)
 
 
+TRACK_JS = r"""(function () {
+  // Live weather from Open-Meteo (free, no key) and an OpenStreetMap view of the circuit
+  var w = document.querySelector('[data-weather]');
+  var CODES = {0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Freezing fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle',
+    56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow',
+    75: 'Heavy snow', 77: 'Snow grains', 80: 'Rain showers', 81: 'Rain showers', 82: 'Violent rain showers', 85: 'Snow showers', 86: 'Snow showers',
+    95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with hail'};
+  function set(k, t) { var e = w.querySelector('[data-w="' + k + '"]'); if (e) e.textContent = t; }
+  if (w) {
+    var ll = w.getAttribute('data-weather').split(','), tz = w.getAttribute('data-tz');
+    set('sky', 'Loading…');
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + ll[0] + '&longitude=' + ll[1] +
+          '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=' + encodeURIComponent(tz))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var c = d.current;
+        set('temp', Math.round(c.temperature_2m) + ' °C');
+        set('sky', CODES[c.weather_code] || 'Weather code ' + c.weather_code);
+        set('more', 'Wind ' + Math.round(c.wind_speed_10m) + ' km/h · Humidity ' + c.relative_humidity_2m + '%' + (c.precipitation ? ' · Rain ' + c.precipitation + ' mm' : ''));
+        set('time', 'Local time ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: tz}) + ' · updated ' + c.time.slice(11, 16));
+      })
+      .catch(function () { set('sky', 'Weather is not available right now'); });
+  }
+  var m = document.querySelector('[data-osm]');
+  if (m) {
+    var p = m.getAttribute('data-osm'), bb = m.getAttribute('data-bbox');
+    m.innerHTML = '<iframe title="Map of the circuit" loading="lazy" style="display:block;width:100%;height:100%;min-height:260px;border:0" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
+      encodeURIComponent(bb) + '&layer=mapnik&marker=' + encodeURIComponent(p) + '"></iframe>' +
+      '<p style="margin:0;padding:6px 10px;font-size:11px;color:#86868b;background:#f5f5f7">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/?mlat=' + p.split(',')[0] + '&mlon=' + p.split(',')[1] + '#map=15/' + p.replace(',', '/') + '">Open larger map</a></p>';
+  }
+})();"""
+
+
+def track(name, desc):
+    s = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    title, helmet, body, script = split_page(s)
+    b = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: BLOBS[m.group(1)], body)
+    b = fix_links(b)
+    check(name, b)
+    return page(title + ' · Pit Lane Archive', helmet, b, TRACK_JS, desc)
+
+
 def nav_parts(active=None):
     """The home page menu (hover to open, click to select) for every page; active = 'seasons' | 'gp' | 'drivers' | 'teams'."""
     t = open(os.path.join(ROOT, 'templates', 'nav.html'), encoding='utf-8').read()
@@ -368,6 +413,10 @@ def build():
         nm = ' '.join(w.capitalize() for w in slug.split('-'))
         open(os.path.join(OUT, 'drivers', slug + '.html'), 'w', encoding='utf-8').write(
             with_nav(driver(f, f'{nm}: career numbers, titles, every Formula 1 season, F1 highlights and helmet.'), 'drivers'))
+    os.makedirs(os.path.join(OUT, 'tracks'), exist_ok=True)
+    for f, slug in TRACKS.items():
+        open(os.path.join(OUT, 'tracks', slug + '.html'), 'w', encoding='utf-8').write(
+            with_nav(track(f, f'{slug.capitalize()}: circuit map, live weather, history, records and every Formula 1 winner.'), 'tracks'))
     os.makedirs(os.path.join(OUT, 'teams'), exist_ok=True)
     for f, slug in TEAMS.items():
         open(os.path.join(OUT, 'teams', slug + '.html'), 'w', encoding='utf-8').write(
