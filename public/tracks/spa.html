@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit de Spa-Francorchamps — Track profile · Pit Lane Archive</title>
+<meta name="description" content="Spa: circuit map, live weather, history, records and every Formula 1 winner.">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:#fbfbfd}
+a{color:#0066cc;text-decoration:none}a:hover{color:#004499}
+</style>
+<style>
+@keyframes menuGrow{from{opacity:0;transform:scaleY(0.92)}to{opacity:1;transform:none}}
+.navbtn{background:none;border:0;font-size:14px;padding:0 14px;height:44px;border-radius:22px;color:#424245}
+.navbtn[aria-expanded="true"]{color:#1d1d1f;font-weight:600;background:#ececf0}
+.panel{position:absolute;top:100%;left:0;right:0;background:#ffffff;border-top:1px solid #f0f0f2;box-shadow:0 24px 40px rgba(0,0,0,0.08);transform-origin:top center;animation:menuGrow 240ms cubic-bezier(0.2,0.8,0.2,1)}
+.panel-in{max-width:1024px;margin:0 auto;padding:32px 22px 40px;display:flex;gap:48px;flex-wrap:wrap}
+.lbl{margin:0 0 10px;font-size:12px;color:#6e6e73}
+.dec{text-align:left;background:none;border:0;font-size:21px;padding:6px 0;min-height:44px;font-weight:500;color:#6e6e73}
+.dec[aria-pressed="true"]{font-weight:700;color:#1d1d1f}
+.years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.year{font-size:24px;font-weight:600;padding:10px 0;color:#c7c7cc}
+a.year{color:#0066cc}
+.gplist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px}
+.gp{font-size:15px;padding:6px 0;min-height:24px;color:#8e8e93}
+a.gp{color:#1d1d1f;font-weight:500}a.gp:hover{color:#0066cc}
+.dim{position:fixed;inset:0;z-index:5;background:rgba(29,29,31,0.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.navbtn.cur{color:#1d1d1f;font-weight:600}
+#hdr button{font-family:inherit;cursor:pointer}
+#hdr a{text-decoration:none}
+@media (max-width:700px){#hdr nav{flex-wrap:wrap;height:auto!important;padding:4px 12px!important;gap:0!important}#hdr .navwrap{order:3;width:100%;justify-content:space-between;gap:0!important}.navbtn{padding:0 10px;height:40px}.years{grid-template-columns:repeat(3,minmax(0,1fr))}.gplist{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-in{gap:24px;padding:20px 16px 28px}}
+</style>
+</head>
+<body>
+
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1d1d1f; background: #fbfbfd; padding-bottom: 56px">
+<header id="hdr" style="font-family:Inter,-apple-system,system-ui,sans-serif;position:sticky;top:0;z-index:10;background:rgba(251,251,253,0.92);border-bottom:1px solid #e5e5ea">
+<nav aria-label="Main" style="max-width:1024px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="/" style="font-weight:700;font-size:17px;color:#1d1d1f;letter-spacing:-0.02em">Pit Lane Archive</a>
+<div class="navwrap" style="display:flex;gap:4px;flex-wrap:wrap">
+<button type="button" class="navbtn" data-menu="seasons" aria-expanded="false" aria-controls="menu-seasons">Seasons</button>
+<button type="button" class="navbtn" data-menu="gp" aria-expanded="false" aria-controls="menu-gp">Grand Prix</button>
+<button type="button" class="navbtn" data-menu="drivers" aria-expanded="false" aria-controls="menu-drivers">Drivers</button>
+<button type="button" class="navbtn" data-menu="teams" aria-expanded="false" aria-controls="menu-teams">Teams</button>
+<button type="button" class="navbtn cur" data-menu="tracks" aria-expanded="false" aria-controls="menu-tracks">Tracks</button>
+</div>
+<a href="/#q" aria-label="Search" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#424245">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+</a>
+</nav>
+
+<div id="menu-seasons" class="panel" hidden><div class="panel-in">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:160px"><p class="lbl">Decades</p><div id="decades" style="display:flex;flex-direction:column"></div></div>
+<div style="flex:1 1 400px"><p class="lbl"><span id="declabel">2020s</span> seasons · grey ones are coming later</p><div id="years" class="years"></div></div>
+</div></div>
+
+<div id="menu-gp" class="panel" hidden><div class="panel-in">
+<div style="flex:1 1 600px"><p class="lbl">2026 Grand Prix · grey ones get their page later</p><div id="gplist" class="gplist"></div></div>
+</div></div>
+
+<div id="menu-drivers" class="panel" hidden><div class="panel-in"><div style="flex:1 1 600px"><p class="lbl">Driver pages so far · more coming later</p><div style="display:flex;flex-wrap:wrap;gap:10px 28px"><a href="/drivers/kimi-antonelli" style="font-weight:600;font-size:17px">Kimi Antonelli ›</a><a href="/drivers/isack-hadjar" style="font-weight:600;font-size:17px">Isack Hadjar ›</a><a href="/drivers/lewis-hamilton" style="font-weight:600;font-size:17px">Lewis Hamilton ›</a><a href="/drivers/niki-lauda" style="font-weight:600;font-size:17px">Niki Lauda ›</a><a href="/drivers/charles-leclerc" style="font-weight:600;font-size:17px">Charles Leclerc ›</a><a href="/drivers/lando-norris" style="font-weight:600;font-size:17px">Lando Norris ›</a><a href="/drivers/oscar-piastri" style="font-weight:600;font-size:17px">Oscar Piastri ›</a><a href="/drivers/george-russell" style="font-weight:600;font-size:17px">George Russell ›</a><a href="/drivers/michael-schumacher" style="font-weight:600;font-size:17px">Michael Schumacher ›</a><a href="/drivers/max-verstappen" style="font-weight:600;font-size:17px">Max Verstappen ›</a></div></div></div></div>
+<div id="menu-teams" class="panel" hidden><div class="panel-in"><div style="flex:1 1 600px"><p class="lbl">Team pages so far · more coming later</p><div style="display:flex;flex-wrap:wrap;gap:10px 28px"><a href="/teams/ferrari" style="font-weight:600;font-size:17px">Ferrari ›</a></div></div></div></div>
+<div id="menu-tracks" class="panel" hidden><div class="panel-in"><div style="flex:1 1 600px"><p class="lbl">Track pages so far · more coming later</p><div style="display:flex;flex-wrap:wrap;gap:10px 28px"><a href="/tracks/monza" style="font-weight:600;font-size:17px">Monza ›</a><a href="/tracks/spa" style="font-weight:600;font-size:17px">Spa-Francorchamps ›</a></div></div></div></div>
+</header>
+<div id="dim" class="dim" aria-hidden="true" hidden></div>
+<div style="max-width: 1100px; margin: 0 auto; padding: 28px 22px 0">
+<p style="margin: 0 0 20px; font-size: 13px; color: #6e6e73"><a href="/">Tracks</a> › Belgium › Spa</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+<aside style="flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); padding: 16px">
+<div style="border-radius: 14px; background: #f5f5f7; padding: 10px"><img src="/img/tracks/spa-track-map.svg" alt="Spa-Francorchamps track map with the corners named, from La Source down through Eau Rouge and Raidillon, along the Kemmel straight to Les Combes, Pouhon, Stavelot, Blanchimont and the Bus Stop chicane" style="display: block; width: 100%; height: auto"></div><p style="margin: 6px 4px 0; font-size: 12px; color: #6e6e73">Map <a href="https://commons.wikimedia.org/wiki/File:Spa-Francorchamps_of_Belgium.svg">Will Pittenger</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons.</p>
+<h1 style="margin: 16px 4px 2px; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em">Circuit de Spa-Francorchamps</h1>
+<p style="margin: 0 4px; font-size: 15px; color: #6e6e73">Stavelot, Belgium · deep in the Ardennes forest</p>
+<div style="margin: 12px 4px 0"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Built</span><span style="font-weight: 600; text-align: right">1921</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Length</span><span style="font-weight: 600; text-align: right">7.004 km, the longest on the calendar</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Turns</span><span style="font-weight: 600; text-align: right">19</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Race laps</span><span style="font-weight: 600; text-align: right">44</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Race distance</span><span style="font-weight: 600; text-align: right">308.052 km</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Direction</span><span style="font-weight: 600; text-align: right">Clockwise</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">First F1 Grand Prix</span><span style="font-weight: 600; text-align: right">1950</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px"><span style="color: #6e6e73">Lap record</span><span style="font-weight: 600; text-align: right">1:44.701, Sergio Pérez (2024)</span></div></div>
+<p style="margin: 14px 4px 0"><a href="https://www.spa-francorchamps.be/en/" style="display: inline-block; padding: 9px 14px; border-radius: 10px; background: #C8102E; color: #ffffff; font-weight: 600; font-size: 14px">Official website ›</a></p>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04)">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Profile</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Spa was laid out in 1921 on public roads between the villages of Francorchamps, Malmedy and Stavelot, a triangle almost 15 km long. That old circuit was so fast and so dangerous that F1 left after 1970; it came back in 1983 to today’s layout, which keeps the best of the original, including the climb through Eau Rouge and Raidillon. At 7 km it is still the longest track of the season, and big enough for its own weather: it can rain at one end of the lap while the other end stays dry.</p>
+<p style="margin: 12px 0 0; font-size: 14px"><a href="https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps">Read more on Wikipedia ›</a></p>
+</section>
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04)">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Right now at Spa</h2>
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<div style="flex: 1 1 220px; border-radius: 14px; background: #f5f5f7; padding: 16px; box-sizing: border-box" data-weather="50.4372,5.97139" data-tz="Europe/Brussels">
+<p style="margin: 0; font-size: 13px; color: #6e6e73">Weather at the circuit</p>
+<p data-w="temp" style="margin: 6px 0 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em">–</p>
+<p data-w="sky" style="margin: 2px 0 0; font-size: 16px; font-weight: 600">Live weather loads on the website</p>
+<p data-w="more" style="margin: 8px 0 0; font-size: 13px; color: #6e6e73"></p>
+<p data-w="time" style="margin: 2px 0 0; font-size: 13px; color: #6e6e73"></p>
+<p style="margin: 10px 0 0; font-size: 11px; color: #86868b">Weather: <a href="https://open-meteo.com/">Open-Meteo</a></p>
+</div>
+<div style="flex: 2 1 320px; border-radius: 14px; overflow: hidden; background: #f5f5f7; display: flex; flex-direction: column"><div data-player style="aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 15px; text-align: center; padding: 20px">Webcam timelapse of today<br>(loads on the website)</div><p data-camcap style="margin: 0; padding: 8px 12px; font-size: 12px; color: #6e6e73">Webcam Bérinzenne, near Spa, about 7 km north-west of the circuit · today’s timelapse</p></div>
+</div>
+<div style="margin-top: 16px; height: 360px; border-radius: 14px; overflow: hidden; background: #f5f5f7" data-osm="50.4372,5.97139" data-name="Spa" data-cams="[{&quot;id&quot;: &quot;1793896777&quot;, &quot;name&quot;: &quot;B\u00e9rinzenne, near Spa&quot;, &quot;lat&quot;: 50.46, &quot;lon&quot;: 5.885, &quot;km&quot;: 7, &quot;dir&quot;: &quot;north-west&quot;}, {&quot;id&quot;: &quot;1577992890&quot;, &quot;name&quot;: &quot;Xhoffraix, near Malmedy&quot;, &quot;lat&quot;: 50.459, &quot;lon&quot;: 6.08, &quot;km&quot;: 8, &quot;dir&quot;: &quot;east&quot;}, {&quot;id&quot;: &quot;1581361459&quot;, &quot;name&quot;: &quot;High Fens, Waimes&quot;, &quot;lat&quot;: 50.511, &quot;lon&quot;: 6.073, &quot;km&quot;: 11, &quot;dir&quot;: &quot;north-east&quot;}, {&quot;id&quot;: &quot;1585820141&quot;, &quot;name&quot;: &quot;Laboru, Verviers&quot;, &quot;lat&quot;: 50.553, &quot;lon&quot;: 5.856, &quot;km&quot;: 15, &quot;dir&quot;: &quot;north-west&quot;}]">
+<div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 15px; text-align: center; padding: 20px">Map of the circuit and the webcams<br>(loads on the website)</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><button type="button" data-cam="0" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid #d2d2d7; background: #ffffff; font-family: inherit; font-size: 14px; cursor: pointer"><span style="display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1d1d1f; color: #ffffff; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; flex: none">1</span>Bérinzenne, near Spa <span style="color: #6e6e73">7 km north-west</span></button><button type="button" data-cam="1" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid #d2d2d7; background: #ffffff; font-family: inherit; font-size: 14px; cursor: pointer"><span style="display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1d1d1f; color: #ffffff; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; flex: none">2</span>Xhoffraix, near Malmedy <span style="color: #6e6e73">8 km east</span></button><button type="button" data-cam="2" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid #d2d2d7; background: #ffffff; font-family: inherit; font-size: 14px; cursor: pointer"><span style="display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1d1d1f; color: #ffffff; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; flex: none">3</span>High Fens, Waimes <span style="color: #6e6e73">11 km north-east</span></button><button type="button" data-cam="3" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid #d2d2d7; background: #ffffff; font-family: inherit; font-size: 14px; cursor: pointer"><span style="display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1d1d1f; color: #ffffff; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; flex: none">4</span>Laboru, Verviers <span style="color: #6e6e73">15 km north-west</span></button></div>
+<p style="margin: 10px 0 0; font-size: 13px; color: #6e6e73">There is no public webcam at the circuit itself, so these are four nearby cameras in the Ardennes. Click a camera on the map, or a button below it, to watch today’s timelapse. Webcams provided by <a href="https://www.windy.com/">windy.com</a> (<a href="https://www.windy.com/webcams/add">add a webcam</a>).</p>
+</section>
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04)">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Spa in numbers</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">59</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Grands Prix</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">30</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Different winners</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">1950</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">First Grand Prix</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">6</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Most wins: Schumacher</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">14</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Most wins: Ferrari</p></div><div style="background: #f5f5f7; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">6</p><p style="margin: 2px 0 0; font-size: 13px; color: #6e6e73">Most poles: Hamilton</p></div></div>
+<p style="margin: 10px 0 0; font-size: 13px; color: #6e6e73">World Championship Grands Prix 1950–2026, from Jolpica F1. Drivers and teams tied at the top are all named.</p>
+</section>
+</main>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; margin-top: 20px">
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); flex: 1 1 300px"><h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Recent winners</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2026</span><span>Andrea Kimi Antonelli <span style="color: #6e6e73; font-size: 13px">Mercedes</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2025</span><span>Oscar Piastri <span style="color: #6e6e73; font-size: 13px">McLaren</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2024</span><span>Lewis Hamilton <span style="color: #6e6e73; font-size: 13px">Mercedes</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2023</span><span>Max Verstappen <span style="color: #6e6e73; font-size: 13px">Red Bull</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2022</span><span>Max Verstappen <span style="color: #6e6e73; font-size: 13px">Red Bull</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2021</span><span>Max Verstappen <span style="color: #6e6e73; font-size: 13px">Red Bull</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2020</span><span>Lewis Hamilton <span style="color: #6e6e73; font-size: 13px">Mercedes</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2019</span><span>Charles Leclerc <span style="color: #6e6e73; font-size: 13px">Ferrari</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2018</span><span>Sebastian Vettel <span style="color: #6e6e73; font-size: 13px">Ferrari</span></span></li><li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2017</span><span>Lewis Hamilton <span style="color: #6e6e73; font-size: 13px">Mercedes</span></span></li></ul></section>
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); flex: 1 1 300px"><h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Most wins</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">1</span><span>Michael Schumacher</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">6 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2</span><span>Ayrton Senna</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">5 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">3</span><span>Lewis Hamilton</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">5 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">4</span><span>Jim Clark</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">4 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">5</span><span>Kimi Räikkönen</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">4 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">6</span><span>Juan Fangio</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">3 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li></ul><h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73; margin-top: 18px">Most wins by team</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">1</span><span>Ferrari</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">14 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2</span><span>McLaren</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">12 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">3</span><span>Mercedes</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">7 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">4</span><span>Red Bull</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">6 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">5</span><span>Lotus-Climax</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">4 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">wins</span></span></li></ul></section>
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); flex: 1 1 300px"><h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">Records</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1:44.701</span><span style="font-size: 15px">Race lap record<span style="display: block; font-size: 13px; color: #6e6e73">Sergio Pérez, Red Bull, 2024</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">6</span><span style="font-size: 15px">Most wins<span style="display: block; font-size: 13px; color: #6e6e73">Michael Schumacher, who also made his F1 debut here in 1991</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">6</span><span style="font-size: 15px">Most poles<span style="display: block; font-size: 13px; color: #6e6e73">Lewis Hamilton</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1 lap</span><span style="font-size: 15px">Shortest race<span style="display: block; font-size: 13px; color: #6e6e73">2021: rain kept the cars behind the safety car, and half points were given</span></span></li></ul><h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73; margin-top: 18px">Most pole positions</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">1</span><span>Lewis Hamilton</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">6 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">poles</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">2</span><span>Juan Fangio</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">4 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">poles</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">3</span><span>Ayrton Senna</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">4 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">poles</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">4</span><span>Graham Hill</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">3 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">poles</span></span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px"><span style="color: #6e6e73; font-variant-numeric: tabular-nums">5</span><span>Alain Prost</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">3 <span style="font-weight: 400; color: #6e6e73; font-size: 13px">poles</span></span></li></ul></section>
+</div>
+<section style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-top: 20px"><h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">History</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1921</span><span style="font-size: 15px">A road circuit is born<span style="display: block; font-size: 13px; color: #6e6e73">Almost 15 km of public roads through the Ardennes</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1950</span><span style="font-size: 15px">In the first World Championship<span style="display: block; font-size: 13px; color: #6e6e73">Juan Manuel Fangio won for Alfa Romeo</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1970</span><span style="font-size: 15px">Farewell to the old circuit<span style="display: block; font-size: 13px; color: #6e6e73">Pedro Rodríguez won the last race on the 14 km layout</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1983</span><span style="font-size: 15px">F1 comes back<span style="display: block; font-size: 13px; color: #6e6e73">On today’s shorter layout; Alain Prost won for Renault</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1991</span><span style="font-size: 15px">A star arrives<span style="display: block; font-size: 13px; color: #6e6e73">Michael Schumacher’s F1 debut for Jordan; a year later his first win</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">1998</span><span style="font-size: 15px">Chaos in the rain<span style="display: block; font-size: 13px; color: #6e6e73">A huge first-lap crash; only 8 cars finished and Damon Hill gave Jordan its first win</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2021</span><span style="font-size: 15px">The race that wasn’t<span style="display: block; font-size: 13px; color: #6e6e73">One lap behind the safety car; Max Verstappen was classified first</span></span></li><li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0f0f2"><span style="font-size: 14px; font-weight: 700; color: #1d1d1f">2026</span><span style="font-size: 15px">Mercedes wins again<span style="display: block; font-size: 13px; color: #6e6e73">Kimi Antonelli won on his way to the title</span></span></li></ul></section>
+</div>
+<footer style="max-width: 1100px; margin: 40px auto 0; padding: 20px 22px 0; border-top: 1px solid #e5e5ea; font-size: 12px; color: #6e6e73">Data: Jolpica F1, Circuit de Spa-Francorchamps (spa-francorchamps.be), FIA, Formula1.com. Not affiliated with Formula 1 or the circuit.</footer>
+</div>
+
+<script>
+(function () {
+  // Live weather from Open-Meteo (free, no key) and an OpenStreetMap view of the circuit
+  var w = document.querySelector('[data-weather]');
+  var CODES = {0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Freezing fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle',
+    56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow',
+    75: 'Heavy snow', 77: 'Snow grains', 80: 'Rain showers', 81: 'Rain showers', 82: 'Violent rain showers', 85: 'Snow showers', 86: 'Snow showers',
+    95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with hail'};
+  function set(k, t) { var e = w.querySelector('[data-w="' + k + '"]'); if (e) e.textContent = t; }
+  if (w) {
+    var ll = w.getAttribute('data-weather').split(','), tz = w.getAttribute('data-tz');
+    set('sky', 'Loading…');
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + ll[0] + '&longitude=' + ll[1] +
+          '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=' + encodeURIComponent(tz))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var c = d.current;
+        set('temp', Math.round(c.temperature_2m) + ' °C');
+        set('sky', CODES[c.weather_code] || 'Weather code ' + c.weather_code);
+        set('more', 'Wind ' + Math.round(c.wind_speed_10m) + ' km/h · Humidity ' + c.relative_humidity_2m + '%' + (c.precipitation ? ' · Rain ' + c.precipitation + ' mm' : ''));
+        set('time', 'Local time ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: tz}) + ' · updated ' + c.time.slice(11, 16));
+      })
+      .catch(function () { set('sky', 'Weather is not available right now'); });
+  }
+  // map (Leaflet + OpenStreetMap) with the circuit and the nearby webcams; a camera pin or button switches the player
+  var m = document.querySelector('[data-osm]'), player = document.querySelector('[data-player]'), cap = document.querySelector('[data-camcap]');
+  var cams = m && m.getAttribute('data-cams') ? JSON.parse(m.getAttribute('data-cams')) : [], pins = [], cur = -1;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-cam]'));
+  function pinIcon(n, on) {
+    return L.divIcon({className: '', iconSize: [28, 28], iconAnchor: [14, 14],
+      html: '<div style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Inter,system-ui,sans-serif;' +
+            'color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);background:' + (on ? '#0066cc' : '#1d1d1f') + '">' + n + '</div>'});
+  }
+  function pick(i) {
+    if (i === cur || !cams[i]) return;
+    cur = i; var c = cams[i];
+    if (player) player.innerHTML = '<iframe title="Webcam ' + c.name + '" allowfullscreen style="display:block;width:100%;height:100%;border:0" src="https://webcams.windy.com/webcams/public/embed/player?webcamId=' +
+      c.id + '&playerType=day&loop=0&autoPlay=0&autoFullScreenOnOverlayPlay=0&interactive=1&referrer=' + encodeURIComponent(encodeURIComponent(location.href)) + '"></iframe>';
+    if (cap) cap.innerHTML = 'Webcam ' + c.name + ', about ' + c.km + ' km ' + c.dir + ' of the circuit · today’s timelapse · <a href="https://windy.com/webcams/' + c.id + '">open on Windy</a>';
+    buttons.forEach(function (b) { var on = +b.getAttribute('data-cam') === i; b.style.borderColor = on ? '#0066cc' : '#d2d2d7'; b.style.background = on ? '#eef5ff' : '#ffffff'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    pins.forEach(function (p, k) { p.setIcon(pinIcon(k + 1, k === i)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-cam')); }); });
+  if (cams.length) pick(0);
+  if (m) {
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    js.onload = function () {
+      m.innerHTML = '';
+      var ll = m.getAttribute('data-osm').split(',').map(Number);
+      var map = L.map(m, {scrollWheelZoom: false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      var track = L.marker(ll, {title: m.getAttribute('data-name'), icon: L.divIcon({className: '', iconSize: [34, 34], iconAnchor: [17, 17],
+        html: '<div style="width:34px;height:34px;border-radius:50%;background:#DC2B31;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:16px">🏁</div>'})})
+        .addTo(map).bindTooltip(m.getAttribute('data-name') + ' circuit');
+      var pts = [ll];
+      cams.forEach(function (c, k) {
+        var p = L.marker([c.lat, c.lon], {title: c.name, icon: pinIcon(k + 1, k === cur)}).addTo(map).bindTooltip(c.name + ' · ' + c.km + ' km ' + c.dir);
+        p.on('click', function () { pick(k); });
+        pins.push(p); pts.push([c.lat, c.lon]);
+      });
+      map.fitBounds(pts, {padding: [30, 30]});
+    };
+    js.onerror = function () { m.innerHTML = '<p style="padding:20px;color:#86868b">The map could not be loaded.</p>'; };
+    document.head.appendChild(js);
+  }
+})();
+</script>
+<script>
+(function () {
+  var RACES = [{"name": "Australian Grand Prix", "url": "/2026/australia"}, {"name": "Chinese Grand Prix", "url": "/2026/china"}, {"name": "Japanese Grand Prix", "url": "/2026/japan"}, {"name": "Miami Grand Prix", "url": "/2026/miami"}, {"name": "Canadian Grand Prix", "url": "/2026/canada"}, {"name": "Monaco Grand Prix", "url": "/2026/monaco"}, {"name": "Barcelona Grand Prix", "url": "/2026/barcelona"}, {"name": "Austrian Grand Prix", "url": "/2026/austria"}, {"name": "British Grand Prix", "url": "/2026/great-britain"}, {"name": "Belgian Grand Prix", "url": "/2026/belgium"}, {"name": "Hungarian Grand Prix", "url": "/2026/hungary"}, {"name": "Dutch Grand Prix", "url": "/2026/netherlands"}, {"name": "Italian Grand Prix", "url": "/2026/italy"}, {"name": "Spanish Grand Prix", "url": "/2026/madrid"}, {"name": "Azerbaijan Grand Prix", "url": "/2026/azerbaijan"}, {"name": "Bahrain Grand Prix in Malaysia", "url": "/2026/malaysia"}, {"name": "Singapore Grand Prix", "url": "/2026/singapore"}, {"name": "United States Grand Prix", "url": "/2026/united-states"}, {"name": "Mexico City Grand Prix", "url": "/2026/mexico"}, {"name": "Brazilian Grand Prix", "url": "/2026/sao-paulo"}, {"name": "Las Vegas Grand Prix", "url": "/2026/las-vegas"}, {"name": "Qatar Grand Prix", "url": "/2026/qatar"}, {"name": "Abu Dhabi Grand Prix", "url": "/2026/abu-dhabi"}];
+  // ---- menu
+  var cur = null, byHover = null, timer = null, hdr = document.getElementById('hdr'), dim = document.getElementById('dim');
+  function setMenu(m) {
+    cur = m;
+    document.querySelectorAll('[data-menu]').forEach(function (b) { b.setAttribute('aria-expanded', b.dataset.menu === m ? 'true' : 'false'); });
+    document.querySelectorAll('[data-menu]').forEach(function (b) { var p = document.getElementById('menu-' + b.dataset.menu); if (p) p.hidden = b.dataset.menu !== m; });
+    dim.hidden = !m;
+  }
+  document.querySelectorAll('[data-menu]').forEach(function (b) {
+    // a click right after hovering keeps the menu open instead of closing it again
+    b.addEventListener('click', function () { var m = b.dataset.menu; if (cur === m && byHover === m) { byHover = null; return; } byHover = null; setMenu(cur === m ? null : m); });
+    // hover opens menus only for a real mouse; on touch screens a tap toggles them (iOS also fires hover events on tap)
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(timer); if (cur !== b.dataset.menu) { setMenu(b.dataset.menu); byHover = b.dataset.menu; } });
+  });
+  hdr.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') clearTimeout(timer); });
+  hdr.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(function () { setMenu(null); }, 250); });
+  dim.addEventListener('click', function () { setMenu(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) setMenu(null); });
+  // seasons: decades -> years; only seasons that are online are links
+  var ONLINE = { 2026: '/2026' }, dec = 2020;
+  function drawYears() {
+    document.getElementById('declabel').textContent = dec + 's';
+    var h = '';
+    for (var y = dec; y < dec + 10 && y <= 2026; y++) h += ONLINE[y] ? '<a class="year" href="' + ONLINE[y] + '">' + y + '</a>' : '<span class="year">' + y + '</span>';
+    document.getElementById('years').innerHTML = h;
+    document.querySelectorAll('.dec').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.dec === dec ? 'true' : 'false'); });
+  }
+  var dh = '';
+  [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(function (d) { dh += '<button type="button" class="dec" data-dec="' + d + '" aria-pressed="false">' + d + 's</button>'; });
+  document.getElementById('decades').innerHTML = dh;
+  document.querySelectorAll('.dec').forEach(function (b) { b.addEventListener('click', function () { dec = +b.dataset.dec; drawYears(); }); });
+  drawYears();
+  // grand prix list (2026)
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  document.getElementById('gplist').innerHTML = RACES.map(function (r) {
+    return r.url ? '<a class="gp" href="' + r.url + '">' + esc(r.name) + '</a>' : '<span class="gp">' + esc(r.name) + '</span>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

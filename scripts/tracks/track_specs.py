@@ -32,4 +32,36 @@ SPECS = {
              ('2026', 'An Italian wins at home', 'Kimi Antonelli, the first Italian winner at Monza since 1966')],
     numbers_note='Drivers and teams tied at the top are all named.',
     footer='Data: Jolpica F1, Monza circuit (monzanet.it), FIA, Formula1.com.', height=2600),
+
+'spa': dict(
+    id='spa', file='TrackSpa', name='Circuit de Spa-Francorchamps', short='Spa', country='Belgium', color='#C8102E',
+    sub='Stavelot, Belgium · deep in the Ardennes forest', tz='Europe/Brussels', bbox='5.9550,50.4250,5.9850,50.4480',
+    site='https://www.spa-francorchamps.be/en/',
+    map=('/_blob/aaf7fb6302a93f056b472d03c87b0ac3', 'Spa-Francorchamps track map with the corners named, from La Source down through Eau Rouge and Raidillon, along the Kemmel straight to Les Combes, Pouhon, Stavelot, Blanchimont and the Bus Stop chicane',
+         'Map <a href="https://commons.wikimedia.org/wiki/File:Spa-Francorchamps_of_Belgium.svg">Will Pittenger</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons.'),
+    facts=[('Built', '1921'), ('Length', '7.004 km, the longest on the calendar'), ('Turns', '19'),
+           ('Race laps', '44'), ('Race distance', '308.052 km'), ('Direction', 'Clockwise'),
+           ('First F1 Grand Prix', '1950'), ('Lap record', '1:44.701, Sergio Pérez (2024)')],
+    profile=('Spa was laid out in 1921 on public roads between the villages of Francorchamps, Malmedy and Stavelot, a triangle almost 15 km long. '
+             'That old circuit was so fast and so dangerous that F1 left after 1970; it came back in 1983 to today’s layout, which keeps the best of the '
+             'original, including the climb through Eau Rouge and Raidillon. At 7 km it is still the longest track of the season, and big enough for its own '
+             'weather: it can rain at one end of the lap while the other end stays dry.'),
+    wiki='https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps',
+    webcams=[('1793896777', 'Bérinzenne, near Spa', 50.460, 5.885), ('1577992890', 'Xhoffraix, near Malmedy', 50.459, 6.080),
+             ('1581361459', 'High Fens, Waimes', 50.511, 6.073), ('1585820141', 'Laboru, Verviers', 50.553, 5.856)],
+    webcam_note='There is no public webcam at the circuit itself, so these are four nearby cameras in the Ardennes. Click a camera on the map, or a button below it, to watch today’s timelapse. Webcams provided by <a href="https://www.windy.com/">windy.com</a> (<a href="https://www.windy.com/webcams/add">add a webcam</a>).',
+    records=[('1:44.701', 'Race lap record', 'Sergio Pérez, Red Bull, 2024'),
+             ('6', 'Most wins', 'Michael Schumacher, who also made his F1 debut here in 1991'),
+             ('6', 'Most poles', 'Lewis Hamilton'),
+             ('1 lap', 'Shortest race', '2021: rain kept the cars behind the safety car, and half points were given')],
+    history=[('1921', 'A road circuit is born', 'Almost 15 km of public roads through the Ardennes'),
+             ('1950', 'In the first World Championship', 'Juan Manuel Fangio won for Alfa Romeo'),
+             ('1970', 'Farewell to the old circuit', 'Pedro Rodríguez won the last race on the 14 km layout'),
+             ('1983', 'F1 comes back', 'On today’s shorter layout; Alain Prost won for Renault'),
+             ('1991', 'A star arrives', 'Michael Schumacher’s F1 debut for Jordan; a year later his first win'),
+             ('1998', 'Chaos in the rain', 'A huge first-lap crash; only 8 cars finished and Damon Hill gave Jordan its first win'),
+             ('2021', 'The race that wasn’t', 'One lap behind the safety car; Max Verstappen was classified first'),
+             ('2026', 'Mercedes wins again', 'Kimi Antonelli won on his way to the title')],
+    numbers_note='Drivers and teams tied at the top are all named.',
+    footer='Data: Jolpica F1, Circuit de Spa-Francorchamps (spa-francorchamps.be), FIA, Formula1.com.', height=2600),
 }

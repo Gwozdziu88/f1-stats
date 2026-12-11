@@ -22,7 +22,7 @@ RACES = {1: ('Race2026_01_Australia', 'australia'), 2: ('Race2026_02_China', 'ch
          21: ('Race2026_21_LasVegas', 'las-vegas'), 22: ('Race2026_22_Qatar', 'qatar'), 23: ('Race2026_23_AbuDhabi', 'abu-dhabi')}
 DRIVERS = {"DriverPiastri": "oscar-piastri", "DriverHamilton": "lewis-hamilton", "DriverNorris": "lando-norris", "DriverSchumacher": "michael-schumacher", "DriverLauda": "niki-lauda", "DriverAntonelli": "kimi-antonelli", "DriverVerstappen": "max-verstappen", "DriverRussell": "george-russell", "DriverLeclerc": "charles-leclerc", "DriverHadjar": "isack-hadjar"}
 TEAMS = {'TeamFerrari': 'ferrari'}
-TRACKS = {'TrackMonza': 'monza'}
+TRACKS = {'TrackMonza': 'monza', 'TrackSpa': 'spa'}
 URL = {'Main': '/', 'Season2026': '/2026'}
 URL.update({f: '/teams/' + slug for f, slug in TEAMS.items()})
 URL.update({f: '/tracks/' + slug for f, slug in TRACKS.items()})
@@ -38,7 +38,8 @@ BLOBS = {
  "b44b16e9c5fee0f6d93411d8f8e81023": "/img/schumacher-signature.png",
  "213e43c9db834cfb72f771e1fea62b84": "/img/teams/ferrari-logo.svg",
  "0693b72c92a2e59ca1ef7d7a2b78730a": "/img/teams/ferrari-312t-1975.webp",
- "9aca289b852bf67e76017d796aa97d86": "/img/tracks/monza-track-map.svg"
+ "9aca289b852bf67e76017d796aa97d86": "/img/tracks/monza-track-map.svg",
+ "aaf7fb6302a93f056b472d03c87b0ac3": "/img/tracks/spa-track-map.svg"
 }  # canvas uploads -> files in static/img
 URL.update({f: f'/2026/{slug}' for f, slug in RACES.values()})
 
