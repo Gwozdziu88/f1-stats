@@ -60,8 +60,12 @@ SPECS = {
              ('1983', 'F1 comes back', 'On today’s shorter layout; Alain Prost won for Renault'),
              ('1991', 'A star arrives', 'Michael Schumacher’s F1 debut for Jordan; a year later his first win'),
              ('1998', 'Chaos in the rain', 'A huge first-lap crash; only 8 cars finished and Damon Hill gave Jordan its first win'),
+             ('2000', 'The pass of the century', 'Mika Häkkinen passed Michael Schumacher around a backmarker and won'),
              ('2021', 'The race that wasn’t', 'One lap behind the safety car; Max Verstappen was classified first'),
              ('2026', 'Mercedes wins again', 'Kimi Antonelli won on his way to the title')],
+    moment=dict(year='2000', title='Häkkinen’s pass on Schumacher', yt='hyW1aT2utc0', by='FORMULA 1',
+                text='Lap 41, flat out up the Kemmel straight towards Les Combes. Schumacher and Häkkinen came up behind the BAR of Ricardo Zonta; '
+                     'Schumacher went left, Häkkinen dived right, and he came out in front to take the lead and the win. Still one of the greatest overtakes F1 has ever seen.'),
     numbers_note='Drivers and teams tied at the top are all named.',
-    footer='Data: Jolpica F1, Circuit de Spa-Francorchamps (spa-francorchamps.be), FIA, Formula1.com.', height=2600),
+    footer='Data: Jolpica F1, Circuit de Spa-Francorchamps (spa-francorchamps.be), FIA, Formula1.com.', height=2800),
 }

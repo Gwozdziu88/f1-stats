@@ -109,12 +109,27 @@ def build(key):
 </main>'''
     recent = ''.join(f'<li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f2; font-size: 15px">'
                      f'<span style="color: #6e6e73; font-variant-numeric: tabular-nums">{y}</span><span>{E(d)} <span style="color: #6e6e73; font-size: 13px">{E(c)}</span></span></li>' for y, d, c in t['recent'])
+    mo = sp.get('moment')  # a favourite moment with a video: dict(year, title, text, yt, by)
+    if mo:
+        vid = (f'<a data-yt="{mo["yt"]}" href="https://www.youtube.com/watch?v={mo["yt"]}" style="display: flex; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; '
+               f'background: #1d1d1f; color: #ffffff; align-items: center; justify-content: center; flex-direction: column; gap: 8px; text-decoration: none">'
+               f'<span style="width: 64px; height: 44px; border-radius: 12px; background: #e30613; display: flex; align-items: center; justify-content: center; font-size: 20px">▶</span>'
+               f'<span style="font-size: 14px; font-weight: 600">Watch on YouTube</span></a>')
+        moment = (f'<div style="flex: 1 1 380px; border-radius: 14px; background: #f5f5f7; padding: 16px; box-sizing: border-box; align-self: flex-start">'
+                  f'<p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: {sp["color"]}">Moment to remember · {mo["year"]}</p>'
+                  f'<p style="margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em">{E(mo["title"])}</p>'
+                  f'<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.5">{E(mo["text"])}</p>{vid}'
+                  f'<p style="margin: 8px 0 0; font-size: 12px; color: #6e6e73">Video: {E(mo["by"])} on YouTube</p></div>')
+        history = (f'<section style="{CARD}; margin-top: 20px"><h2 style="{H2}">History</h2><div style="display: flex; gap: 24px; flex-wrap: wrap">'
+                   f'<div style="flex: 1 1 380px; min-width: 0">{tl(sp["history"])}</div>{moment}</div></section>')
+    else:
+        history = f'<section style="{CARD}; margin-top: 20px"><h2 style="{H2}">History</h2>{tl(sp["history"])}</section>'
     bottom = f'''<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; margin-top: 20px">
 <section style="{CARD}; flex: 1 1 300px"><h2 style="{H2}">Recent winners</h2><ul style="list-style: none; margin: 0; padding: 0">{recent}</ul></section>
 <section style="{CARD}; flex: 1 1 300px"><h2 style="{H2}">Most wins</h2>{ranked(t["topw"][:6], "wins")}<h2 style="{H2}; margin-top: 18px">Most wins by team</h2>{ranked(t["topt"][:5], "wins")}</section>
 <section style="{CARD}; flex: 1 1 300px"><h2 style="{H2}">Records</h2>{tl(sp["records"])}<h2 style="{H2}; margin-top: 18px">Most pole positions</h2>{ranked(t["topp"][:5], "poles")}</section>
 </div>
-<section style="{CARD}; margin-top: 20px"><h2 style="{H2}">History</h2>{tl(sp["history"])}</section>'''
+{history}'''
     page = f'''<!doctype html>
 <html lang="en">
 <head>
