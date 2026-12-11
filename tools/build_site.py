@@ -338,12 +338,48 @@ TRACK_JS = r"""(function () {
       })
       .catch(function () { set('sky', 'Weather is not available right now'); });
   }
-  var m = document.querySelector('[data-osm]');
+  // map (Leaflet + OpenStreetMap) with the circuit and the nearby webcams; a camera pin or button switches the player
+  var m = document.querySelector('[data-osm]'), player = document.querySelector('[data-player]'), cap = document.querySelector('[data-camcap]');
+  var cams = m && m.getAttribute('data-cams') ? JSON.parse(m.getAttribute('data-cams')) : [], pins = [], cur = -1;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-cam]'));
+  function pinIcon(n, on) {
+    return L.divIcon({className: '', iconSize: [28, 28], iconAnchor: [14, 14],
+      html: '<div style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Inter,system-ui,sans-serif;' +
+            'color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);background:' + (on ? '#0066cc' : '#1d1d1f') + '">' + n + '</div>'});
+  }
+  function pick(i) {
+    if (i === cur || !cams[i]) return;
+    cur = i; var c = cams[i];
+    if (player) player.innerHTML = '<iframe title="Webcam ' + c.name + '" allowfullscreen style="display:block;width:100%;height:100%;border:0" src="https://webcams.windy.com/webcams/public/embed/player?webcamId=' +
+      c.id + '&playerType=day&loop=0&autoPlay=0&autoFullScreenOnOverlayPlay=0&interactive=1&referrer=' + encodeURIComponent(encodeURIComponent(location.href)) + '"></iframe>';
+    if (cap) cap.innerHTML = 'Webcam ' + c.name + ', about ' + c.km + ' km ' + c.dir + ' of the circuit · today’s timelapse · <a href="https://windy.com/webcams/' + c.id + '">open on Windy</a>';
+    buttons.forEach(function (b) { var on = +b.getAttribute('data-cam') === i; b.style.borderColor = on ? '#0066cc' : '#d2d2d7'; b.style.background = on ? '#eef5ff' : '#ffffff'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    pins.forEach(function (p, k) { p.setIcon(pinIcon(k + 1, k === i)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-cam')); }); });
+  if (cams.length) pick(0);
   if (m) {
-    var p = m.getAttribute('data-osm'), bb = m.getAttribute('data-bbox');
-    m.innerHTML = '<iframe title="Map of the circuit" loading="lazy" style="display:block;width:100%;height:100%;min-height:260px;border:0" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
-      encodeURIComponent(bb) + '&layer=mapnik&marker=' + encodeURIComponent(p) + '"></iframe>' +
-      '<p style="margin:0;padding:6px 10px;font-size:11px;color:#86868b;background:#f5f5f7">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/?mlat=' + p.split(',')[0] + '&mlon=' + p.split(',')[1] + '#map=15/' + p.replace(',', '/') + '">Open larger map</a></p>';
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    js.onload = function () {
+      m.innerHTML = '';
+      var ll = m.getAttribute('data-osm').split(',').map(Number);
+      var map = L.map(m, {scrollWheelZoom: false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      var track = L.marker(ll, {title: m.getAttribute('data-name'), icon: L.divIcon({className: '', iconSize: [34, 34], iconAnchor: [17, 17],
+        html: '<div style="width:34px;height:34px;border-radius:50%;background:#DC2B31;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:16px">🏁</div>'})})
+        .addTo(map).bindTooltip(m.getAttribute('data-name') + ' circuit');
+      var pts = [ll];
+      cams.forEach(function (c, k) {
+        var p = L.marker([c.lat, c.lon], {title: c.name, icon: pinIcon(k + 1, k === cur)}).addTo(map).bindTooltip(c.name + ' · ' + c.km + ' km ' + c.dir);
+        p.on('click', function () { pick(k); });
+        pins.push(p); pts.push([c.lat, c.lon]);
+      });
+      map.fitBounds(pts, {padding: [30, 30]});
+    };
+    js.onerror = function () { m.innerHTML = '<p style="padding:20px;color:#86868b">The map could not be loaded.</p>'; };
+    document.head.appendChild(js);
   }
 })();"""
 
