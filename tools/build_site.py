@@ -339,18 +339,11 @@ TRACK_JS = r"""(function () {
       })
       .catch(function () { set('sky', 'Weather is not available right now'); });
   }
-  // a "moment to remember" video: shows the YouTube thumbnail, and the player replaces it on a click
+  // a "moment to remember" video: shows the YouTube thumbnail and opens the video on YouTube
+  // (official F1 videos can't be embedded: Formula One Management blocks them on other websites)
   Array.prototype.forEach.call(document.querySelectorAll('a[data-yt]'), function (a) {
-    var id = a.getAttribute('data-yt');
-    a.style.background = '#1d1d1f url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg) center / cover no-repeat';
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var f = document.createElement('iframe');
-      f.title = 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px';
-      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-      a.replaceWith(f);
-    });
+    a.style.background = '#1d1d1f url(https://i.ytimg.com/vi/' + a.getAttribute('data-yt') + '/hqdefault.jpg) center / cover no-repeat';
+    a.target = '_blank'; a.rel = 'noopener';
   });
   // map (Leaflet + OpenStreetMap) with the circuit and the nearby webcams; a camera pin or button switches the player
   var m = document.querySelector('[data-osm]'), player = document.querySelector('[data-player]'), cap = document.querySelector('[data-camcap]');

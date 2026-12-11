@@ -119,7 +119,7 @@ def build(key):
                   f'<p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: {sp["color"]}">Moment to remember · {mo["year"]}</p>'
                   f'<p style="margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em">{E(mo["title"])}</p>'
                   f'<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.5">{E(mo["text"])}</p>{vid}'
-                  f'<p style="margin: 8px 0 0; font-size: 12px; color: #6e6e73">Video: {E(mo["by"])} on YouTube</p></div>')
+                  f'<p style="margin: 8px 0 0; font-size: 12px; color: #6e6e73">Video: {E(mo["by"])} · opens on YouTube</p></div>')
         history = (f'<section style="{CARD}; margin-top: 20px"><h2 style="{H2}">History</h2><div style="display: flex; gap: 24px; flex-wrap: wrap">'
                    f'<div style="flex: 1 1 380px; min-width: 0">{tl(sp["history"])}</div>{moment}</div></section>')
     else:
