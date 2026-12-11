@@ -47,9 +47,9 @@ SPECS = {
              'original, including the climb through Eau Rouge and Raidillon. At 7 km it is still the longest track of the season, and big enough for its own '
              'weather: it can rain at one end of the lap while the other end stays dry.'),
     wiki='https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps',
-    webcams=[('1793896777', 'Bérinzenne, near Spa', 50.460, 5.885), ('1577992890', 'Xhoffraix, near Malmedy', 50.459, 6.080),
+    webcams=[('yt:GJERAQsmd70', 'Official circuit stream', None, None), ('1793896777', 'Bérinzenne, near Spa', 50.460, 5.885), ('1577992890', 'Xhoffraix, near Malmedy', 50.459, 6.080),
              ('1581361459', 'High Fens, Waimes', 50.511, 6.073), ('1585820141', 'Laboru, Verviers', 50.553, 5.856)],
-    webcam_note='There is no public webcam at the circuit itself, so these are four nearby cameras in the Ardennes. Click a camera on the map, or a button below it, to watch today’s timelapse. Webcams provided by <a href="https://www.windy.com/">windy.com</a> (<a href="https://www.windy.com/webcams/add">add a webcam</a>).',
+    webcam_note='The circuit streams live from the track on YouTube (the same stream as on <a href="https://www.spa-francorchamps.be/en/events/webcam/webcam">spa-francorchamps.be</a>); the four numbered cameras around it show the Ardennes weather. Click the flag or a camera on the map, or a button below it, to switch. Webcams provided by <a href="https://www.windy.com/">windy.com</a> (<a href="https://www.windy.com/webcams/add">add a webcam</a>).',
     records=[('1:44.701', 'Race lap record', 'Sergio Pérez, Red Bull, 2024'),
              ('6', 'Most wins', 'Michael Schumacher, who also made his F1 debut here in 1991'),
              ('6', 'Most poles', 'Lewis Hamilton'),

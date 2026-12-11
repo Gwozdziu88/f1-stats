@@ -146,7 +146,7 @@ a.gp{color:#1d1d1f;font-weight:500}a.gp:hover{color:#0066cc}
   }
   // map (Leaflet + OpenStreetMap) with the circuit and the nearby webcams; a camera pin or button switches the player
   var m = document.querySelector('[data-osm]'), player = document.querySelector('[data-player]'), cap = document.querySelector('[data-camcap]');
-  var cams = m && m.getAttribute('data-cams') ? JSON.parse(m.getAttribute('data-cams')) : [], pins = [], cur = -1;
+  var cams = m && m.getAttribute('data-cams') ? JSON.parse(m.getAttribute('data-cams')) : [], pins = [], cur = -1, track = null;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-cam]'));
   function pinIcon(n, on) {
     return L.divIcon({className: '', iconSize: [28, 28], iconAnchor: [14, 14],
@@ -156,11 +156,18 @@ a.gp{color:#1d1d1f;font-weight:500}a.gp:hover{color:#0066cc}
   function pick(i) {
     if (i === cur || !cams[i]) return;
     cur = i; var c = cams[i];
+    if (c.yt) {
+      if (player) player.innerHTML = '<iframe title="' + c.name + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="display:block;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/' +
+        c.id + '?autoplay=1&mute=1&playsinline=1&rel=0"></iframe>';
+      if (cap) cap.innerHTML = c.name + ' · live from the track, by Circuit de Spa-Francorchamps · <a href="https://www.youtube.com/watch?v=' + c.id + '">open on YouTube</a>';
+    } else {
     if (player) player.innerHTML = '<iframe title="Webcam ' + c.name + '" allowfullscreen style="display:block;width:100%;height:100%;border:0" src="https://webcams.windy.com/webcams/public/embed/player?webcamId=' +
       c.id + '&playerType=day&loop=0&autoPlay=0&autoFullScreenOnOverlayPlay=0&interactive=1&referrer=' + encodeURIComponent(encodeURIComponent(location.href)) + '"></iframe>';
     if (cap) cap.innerHTML = 'Webcam ' + c.name + ', about ' + c.km + ' km ' + c.dir + ' of the circuit · today’s timelapse · <a href="https://windy.com/webcams/' + c.id + '">open on Windy</a>';
+    }
     buttons.forEach(function (b) { var on = +b.getAttribute('data-cam') === i; b.style.borderColor = on ? '#0066cc' : '#d2d2d7'; b.style.background = on ? '#eef5ff' : '#ffffff'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    pins.forEach(function (p, k) { p.setIcon(pinIcon(k + 1, k === i)); });
+    pins.forEach(function (p) { p.setIcon(pinIcon(p.n, p.k === i)); });
+    if (track) track.getElement() && (track.getElement().firstChild.style.boxShadow = cams[i].yt ? '0 0 0 4px #0066cc' : '0 1px 5px rgba(0,0,0,.4)');
   }
   buttons.forEach(function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-cam')); }); });
   if (cams.length) pick(0);
@@ -173,15 +180,20 @@ a.gp{color:#1d1d1f;font-weight:500}a.gp:hover{color:#0066cc}
       var map = L.map(m, {scrollWheelZoom: false});
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18,
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-      var track = L.marker(ll, {title: m.getAttribute('data-name'), icon: L.divIcon({className: '', iconSize: [34, 34], iconAnchor: [17, 17],
+      track = L.marker(ll, {title: m.getAttribute('data-name'), icon: L.divIcon({className: '', iconSize: [34, 34], iconAnchor: [17, 17],
         html: '<div style="width:34px;height:34px;border-radius:50%;background:#DC2B31;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:16px">🏁</div>'})})
         .addTo(map).bindTooltip(m.getAttribute('data-name') + ' circuit');
+      var live = cams.findIndex(function (c) { return c.yt; });
+      if (live >= 0) { track.bindTooltip(m.getAttribute('data-name') + ' circuit · live stream'); track.on('click', function () { pick(live); }); }
       var pts = [ll];
       cams.forEach(function (c, k) {
-        var p = L.marker([c.lat, c.lon], {title: c.name, icon: pinIcon(k + 1, k === cur)}).addTo(map).bindTooltip(c.name + ' · ' + c.km + ' km ' + c.dir);
+        if (c.yt) return;
+        var n = c.n || k + 1;
+        var p = L.marker([c.lat, c.lon], {title: c.name, icon: pinIcon(n, k === cur)}).addTo(map).bindTooltip(c.name + ' · ' + c.km + ' km ' + c.dir);
         p.on('click', function () { pick(k); });
-        pins.push(p); pts.push([c.lat, c.lon]);
+        p.n = n; p.k = k; pins.push(p); pts.push([c.lat, c.lon]);
       });
+      if (cur >= 0 && cams[cur].yt && track.getElement()) track.getElement().firstChild.style.boxShadow = '0 0 0 4px #0066cc';
       map.fitBounds(pts, {padding: [30, 30]});
     };
     js.onerror = function () { m.innerHTML = '<p style="padding:20px;color:#86868b">The map could not be loaded.</p>'; };

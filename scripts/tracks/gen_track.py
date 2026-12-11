@@ -51,19 +51,26 @@ def build(key):
         dy = (la - float(lat)) * 111.2; dx = (lo - float(lon)) * 111.2 * math.cos(math.radians(float(lat)))
         dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
         return round(math.hypot(dx, dy)), dirs[round((math.degrees(math.atan2(dx, dy)) % 360) / 45) % 8]
-    cams = [dict(id=c[0], name=c[1], lat=c[2], lon=c[3], km=where(c[2], c[3])[0], dir=where(c[2], c[3])[1]) for c in sp.get('webcams', [])]
-    cams.sort(key=lambda c: c['km'])
+    # a webcam is (windy id, name, lat, lon); a live stream is ('yt:<YouTube id>', name, None, None), shown first and pinned on the circuit flag
+    cams = [dict(id=c[0][3:], name=c[1], yt=True, lat=float(lat), lon=float(lon), km=0, dir='') if c[0].startswith('yt:') else
+            dict(id=c[0], name=c[1], lat=c[2], lon=c[3], km=where(c[2], c[3])[0], dir=where(c[2], c[3])[1]) for c in sp.get('webcams', [])]
+    cams.sort(key=lambda c: (not c.get('yt'), c['km']))
+    for k, c in enumerate([c for c in cams if not c.get('yt')]): c['n'] = k + 1
+    dist = lambda c: 'live at the circuit' if c.get('yt') else f'{c["km"]} km {c["dir"]}'
+    LIVE = ('<span style="display: inline-flex; height: 20px; padding: 0 6px; border-radius: 10px; background: #e30613; color: #ffffff; font-size: 10px; font-weight: 700; '
+            'letter-spacing: 0.04em; align-items: center; flex: none">LIVE</span>')
     camjson = html.escape(json.dumps(cams), quote=True)
     if cams:
         c0 = cams[0]
         webcam = (f'<div style="flex: 2 1 320px; border-radius: 14px; overflow: hidden; background: #f5f5f7; display: flex; flex-direction: column">'
                   f'<div data-player style="aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 15px; text-align: center; padding: 20px">'
-                  f'Webcam timelapse of today<br>(loads on the website)</div>'
-                  f'<p data-camcap style="margin: 0; padding: 8px 12px; font-size: 12px; color: #6e6e73">Webcam {E(c0["name"])}, about {c0["km"]} km {c0["dir"]} of the circuit · today’s timelapse</p></div>')
+                  + ('Live stream from the circuit<br>(plays on the website)</div>' if c0.get('yt') else 'Webcam timelapse of today<br>(loads on the website)</div>')
+                  + f'<p data-camcap style="margin: 0; padding: 8px 12px; font-size: 12px; color: #6e6e73">'
+                  + (f'{E(c0["name"])} · live' if c0.get('yt') else f'Webcam {E(c0["name"])}, about {c0["km"]} km {c0["dir"]} of the circuit · today’s timelapse') + '</p></div>')
         camnum = lambda n: (f'<span style="display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1d1d1f; color: #ffffff; font-size: 11px; font-weight: 700; '
                             f'align-items: center; justify-content: center; flex: none">{n}</span>')
         buttons = ''.join(f'<button type="button" data-cam="{i}" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid #d2d2d7; '
-                          f'background: #ffffff; font-family: inherit; font-size: 14px; cursor: pointer">{camnum(i + 1)}{E(c["name"])} <span style="color: #6e6e73">{c["km"]} km {c["dir"]}</span></button>'
+                          f'background: #ffffff; font-family: inherit; font-size: 14px; cursor: pointer">{LIVE if c.get("yt") else camnum(c["n"])}{E(c["name"])} <span style="color: #6e6e73">{dist(c)}</span></button>'
                           for i, c in enumerate(cams))
         buttons = f'<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">{buttons}</div>'
     else:
