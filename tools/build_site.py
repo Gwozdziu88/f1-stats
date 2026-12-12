@@ -459,6 +459,35 @@ def home():
     return t.replace('__NAVCSS__', css + '\n').replace('__NAVHTML__', hdr).replace('__NAVJS__', js).replace('__RACES__', json.dumps(out, ensure_ascii=False))
 
 
+SITE = 'https://f1-stats.ynpsjhr65y.workers.dev'
+
+
+def add_previews():
+    """Link previews (WhatsApp, iMessage, Slack, Teams...): Open Graph tags on every page, pointing to the card
+    tools/make_og.py drew for it in static/og/, or the home card when a page has none."""
+    for d, _, fs in os.walk(OUT):
+        for f in fs:
+            if not f.endswith('.html') or f in ('404.html', 'soon.html'):
+                continue
+            path = os.path.join(d, f); rel = os.path.relpath(path, OUT)[:-5].replace(os.sep, '/')
+            s = open(path, encoding='utf-8').read()
+            if 'property="og:' in s:
+                continue
+            img = rel if os.path.exists(os.path.join(OUT, 'og', rel + '.png')) else 'index'
+            title = re.search(r'<title>(.*?)</title>', s, re.S); title = html.unescape(title.group(1)) if title else 'Pit Lane Archive'
+            desc = re.search(r'<meta name="description" content="([^"]*)"', s); desc = html.unescape(desc.group(1)) if desc else ''
+            url = SITE + ('/' if rel == 'index' else '/' + rel)
+            e = lambda v: html.escape(v, quote=True)
+            tags = (f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Pit Lane Archive">\n'
+                    f'<meta property="og:title" content="{e(title.split(" · Pit Lane Archive")[0])}">\n'
+                    + (f'<meta property="og:description" content="{e(desc)}">\n' if desc else '')
+                    + f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/og/{img}.png">\n'
+                    f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                    f'<meta property="og:image:alt" content="{e(title.split(" · Pit Lane Archive")[0])}">\n'
+                    f'<meta name="twitter:card" content="summary_large_image">\n')
+            open(path, 'w', encoding='utf-8').write(s.replace('</head>', tags + '</head>', 1))
+
+
 def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -481,6 +510,7 @@ def build():
             with_nav(team(f, f'{slug.capitalize()}: every Formula 1 season, titles, wins, champions and cars through the eras.'), 'teams'))
     for f, slug in RACES.values():
         open(os.path.join(OUT, '2026', slug + '.html'), 'w', encoding='utf-8').write(with_nav(race(f), 'gp'))
+    add_previews()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f'built {n} files into {OUT}')
 
